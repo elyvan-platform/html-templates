@@ -15,6 +15,7 @@ import { isSiteUrlConfigured, siteUrl } from "./site-config.mjs";
 import { hasEnglishDescription } from "./showcase/i18n.mjs";
 import { auditAll } from "./license-audit.mjs";
 import { buildDownloads } from "./template-package.mjs";
+import { customizerModules, loadCustomizerManifests, renderCustomizerPage } from "./customizer-page.mjs";
 
 // Limites do plano Free do Cloudflare Workers Static Assets.
 export const CF_MAX_FILES = 20000;
@@ -81,14 +82,26 @@ export async function buildStatic({ outDir = "dist" } = {}) {
   await fs.mkdir(path.join(out, "en"), { recursive: true });
   await fs.writeFile(path.join(out, "en", "index.html"), renderShowcasePage(templates, { lang: "en" }));
 
+  const customizers = await loadCustomizerManifests();
   for (const template of templates) {
     const dir = path.join(out, "templates", template.slug);
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, "index.html"), renderTemplateViewerPage(templates, template));
+    const manifest = customizers.get(template.slug);
+    if (manifest) {
+      const customizerDir = path.join(out, "personalizar", template.slug);
+      await fs.mkdir(customizerDir, { recursive: true });
+      await fs.writeFile(path.join(customizerDir, "index.html"), renderCustomizerPage(template, manifest));
+    }
     const enDir = path.join(out, "en", "templates", template.slug);
     await fs.mkdir(enDir, { recursive: true });
     await fs.writeFile(path.join(enDir, "index.html"), renderTemplateViewerPage(templates, template, { lang: "en" }));
   }
+
+  const modulesDir = path.join(out, "customizer");
+  await fs.mkdir(modulesDir, { recursive: true });
+  await Promise.all(customizerModules.map(file =>
+    fs.copyFile(new URL(`./customizer/${file}`, import.meta.url), path.join(modulesDir, file))));
 
   // Sem SITE_URL os canonicals seriam falsos: o site fica não indexável (ver docs/montra-i18n-seo.md).
   const allowIndexing = isSiteUrlConfigured();

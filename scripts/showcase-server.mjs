@@ -14,6 +14,7 @@ import {
 } from "./showcase-lib.mjs";
 import { isSiteUrlConfigured } from "./site-config.mjs";
 import { buildTemplateZip } from "./template-package.mjs";
+import { customizerModules, loadCustomizerManifests, renderCustomizerPage } from "./customizer-page.mjs";
 
 const port = Number(process.env.PORT || 4321);
 const host = process.env.HOST || "0.0.0.0";
@@ -80,6 +81,20 @@ const server = http.createServer(async (request, response) => {
       }
 
       return sendHtml(response, 200, renderTemplateViewerPage(templates, currentTemplate));
+    }
+
+    const customizer = pathname.match(/^\/personalizar\/([a-z0-9-]+)\/?$/);
+    if (customizer) {
+      const manifest = (await loadCustomizerManifests()).get(customizer[1]);
+      const template = manifest && (await listTemplateDirectories()).find(item => item.slug === manifest.slug);
+      if (template) return sendHtml(response, 200, renderCustomizerPage(template, manifest));
+      return sendHtml(response, 404, renderNotFoundPage("Personalizador não encontrado."));
+    }
+
+    const moduleName = pathname.slice("/customizer/".length);
+    if (pathname.startsWith("/customizer/") && customizerModules.includes(moduleName)) {
+      return sendText(response, "text/javascript; charset=utf-8",
+        await fs.readFile(new URL(`./customizer/${moduleName}`, import.meta.url)));
     }
 
     if (pathname.startsWith("/downloads/")) {

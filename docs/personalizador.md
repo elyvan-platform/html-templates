@@ -1,0 +1,30 @@
+# Personalizador de templates
+
+O botão **Personalizar** na página portuguesa do Café Aurora, da Farmácia do Jardim ou da Estrato abre o editor. Este funciona no browser, tanto com `npm run dev` como no build estático. O preview tem vistas mobile, tablet e desktop. Enquanto houver erros, mantém a última pré-visualização válida.
+
+Use **Exportar configuração (.json)** para guardar os valores e os metadados dos ficheiros. Ao importar a configuração, volte a selecionar as imagens indicadas. Use **Descarregar ZIP personalizado** para obter o site e os seus ficheiros. Extraia o ZIP e abra `index.html`. O HTML, o CSS, o JavaScript e as imagens carregadas acompanham o pacote. Os recursos remotos do template continuam a depender da rede. Num browser sem suporte para descompactar deflate raw, o preview e o JSON continuam disponíveis.
+
+## Contrato do manifesto
+
+Cada ficheiro `distribution/customizer/<slug>.json` tem `schemaVersion: 1`, `slug`, `title`, `fields` e `contrast`. O slug corresponde a um template em `src/`. Os campos têm um identificador estável, `type`, `label`, `default` e `targets`. Podem indicar `required`, `help` e `maxLength`.
+
+| Tipo | Valores e alvos |
+| --- | --- |
+| `text` | Uma linha de texto com escape HTML na saída |
+| `email` | Endereço validado. Use `{{email}}` em ligações `mailto:` e `{{value}}` no texto visível |
+| `tel` | Número com espaços e pontuação opcionais. Use `{{tel}}` em ligações `tel:` |
+| `url` | URL HTTP ou HTTPS, apenas em atributos `href` entre aspas |
+| `color` | Cor sRGB em formato `#RRGGBB`. Use um alvo `cssVar` no primeiro bloco `:root` |
+| `image` | PNG, JPEG ou WebP. Defina `maxBytes` e use `{{src}}`. Indique `altField` para imagens de conteúdo. O texto alternativo personalizado é aplicado quando a imagem é substituída |
+
+Um alvo literal indica `file`, `find` e, opcionalmente, `replace` e `count`. O caminho é relativo à pasta do template. Por omissão, espera-se uma ocorrência e usa-se `{{value}}`. Os alvos de cada ficheiro são localizados no original e não se podem sobrepor. Use alvos HTML apenas em texto ou atributos entre aspas, fora de scripts e estilos. Em CSS, use variáveis para cores e `{{src}}` para caminhos de imagens gerados pelo editor.
+
+Em `contrast`, cada par tem `fg`, `bg` e `min`. Use os identificadores dos campos de cor ou uma cor hexadecimal fixa. Para texto de tamanho normal, use pelo menos 4,5:1. Escolha os pares a partir das combinações efetivas do template, incluindo texto fixo sobre um fundo editável. Os pares declarados são validados antes da exportação.
+
+Para acrescentar um template de uma página com `assets/style.css` e o script clássico `assets/main.js`, crie o manifesto e atualize a lista de templates no teste `test/customizer.test.mjs`. Corra esse teste para confirmar as contagens, os contextos e a identidade dos valores originais sobre o ZIP criado pelo pipeline de distribuição.
+
+## Imagens, isolamento e licenças
+
+Os ficheiros são lidos no browser. O editor verifica tamanho, assinatura e capacidade de descodificar a imagem. Os nomes de origem não são usados no ZIP. O iframe de preview tem origem opaca, usa `sandbox="allow-scripts"` e recebe as imagens carregadas como URLs `data:`.
+
+O ZIP personalizado parte do ZIP de distribuição. Preserva `LICENSE.txt` e as atribuições em `THIRD-PARTY.md` e inclui `personalizacao.json`. Se houver imagens próprias, exige uma declaração de direitos e regista os respetivos caminhos em `THIRD-PARTY.md`. A licença do código continua a ser **Todos os direitos reservados**. Os dados e serviços de demonstração devem ser confirmados antes de usar o template.

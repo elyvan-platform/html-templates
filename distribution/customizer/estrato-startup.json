@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "slug": "estrato-startup",
+  "title": "Estrato",
+  "fields": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Nome",
+      "required": true,
+      "default": "Estrato",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Estrato",
+          "replace": "<title>{{value}}"
+        },
+        {
+          "file": "index.html",
+          "find": "aria-label=\"Estrato — início\"",
+          "replace": "aria-label=\"{{value}} — início\""
+        },
+        {
+          "file": "index.html",
+          "find": "© 2026 Estrato",
+          "replace": "© 2026 {{value}}"
+        },
+        {
+          "file": "index.html",
+          "find": " estrato<span class=\"brand-dot\">.</span>",
+          "replace": " {{value}}<span class=\"brand-dot\">.</span>"
+        },
+        {
+          "file": "index.html",
+          "find": "≋ estrato.</a>",
+          "replace": "≋ {{value}}.</a>"
+        },
+        {
+          "file": "index.html",
+          "find": "<b>estrato</b>",
+          "replace": "<b>{{value}}</b>"
+        },
+        {
+          "file": "index.html",
+          "find": "A Estrato propõe",
+          "replace": "{{value}} propõe"
+        }
+      ],
+      "maxLength": 60
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "label": "Título principal",
+      "required": true,
+      "default": "O próximo ciclo começa aqui.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "O próximo ciclo<br>começa <em>aqui.</em>"
+        }
+      ],
+      "maxLength": 140
+    },
+    {
+      "id": "lead",
+      "type": "text",
+      "label": "Texto introdutório",
+      "required": true,
+      "default": "Transformamos excedentes industriais em novas possibilidades. Uma plataforma que liga materiais, empresas e decisões melhores.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Transformamos excedentes industriais em novas possibilidades. Uma plataforma que liga materiais, empresas e decisões melhores."
+        }
+      ],
+      "maxLength": 240
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "E-mail",
+      "required": false,
+      "default": "",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Investidores, parceiros industriais ou pessoas com uma boa pergunta. As melhores ligações começam com uma conversa.</p>",
+          "replace": "Investidores, parceiros industriais ou pessoas com uma boa pergunta. As melhores ligações começam com uma conversa.</p><p><a href=\"mailto:{{email}}\">{{value}}</a></p>"
+        }
+      ],
+      "maxLength": 254
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "Cor do texto e das secções escuras",
+      "required": true,
+      "default": "#233f35",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "cssVar": "--ink"
+        }
+      ]
+    },
+    {
+      "id": "lime",
+      "type": "color",
+      "label": "Cor de destaque",
+      "required": true,
+      "default": "#d5e788",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "cssVar": "--lime"
+        }
+      ]
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "label": "Logótipo",
+      "required": false,
+      "default": "",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<span class=\"brand-icon\" aria-hidden=\"true\">≋</span>",
+          "replace": "<img src=\"{{src}}\" alt=\"\" width=\"44\" height=\"44\" style=\"width:44px;height:44px;object-fit:contain\">"
+        }
+      ],
+      "maxBytes": 300000
+    }
+  ],
+  "contrast": [
+    {
+      "fg": "ink",
+      "bg": "#f5f3ec",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "lime",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#ffffff",
+      "min": 4.5
+    },
+    {
+      "fg": "#9c642c",
+      "bg": "lime",
+      "min": 3
+    },
+    {
+      "fg": "ink",
+      "bg": "#e6e8dc",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#e9ebdf",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#e8ebdf",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#fcfcf6",
+      "min": 4.5
+    },
+    {
+      "fg": "#b9c8b8",
+      "bg": "ink",
+      "min": 4.5
+    },
+    {
+      "fg": "#c5d0c1",
+      "bg": "ink",
+      "min": 4.5
+    },
+    {
+      "fg": "#c4cfbf",
+      "bg": "ink",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#e4f0af",
+      "min": 4.5
+    },
+    {
+      "fg": "lime",
+      "bg": "#2e493c",
+      "min": 4.5
+    }
+  ]
+}

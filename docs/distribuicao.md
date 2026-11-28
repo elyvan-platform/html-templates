@@ -15,3 +15,5 @@ Corre no build. Falha se: houver ficheiro que não seja html/css/js/md/svg sem d
 
 ## Testar
 `node scripts/template-package.mjs <slug> --out /tmp/x` e `npm test` (`test/template-downloads.test.mjs` extrai cada ZIP e abre-o via `file://` sem rede).
+
+Para editar os templates compatíveis no browser e descarregar um ZIP personalizado, consulte o [guia do personalizador](personalizador.md).

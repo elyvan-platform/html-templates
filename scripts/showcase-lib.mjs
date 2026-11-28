@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
@@ -36,7 +36,7 @@ export async function listTemplateDirectories() {
 }
 
 // Editorial selection is explicit; unlisted templates are never featured.
-const downloadLicenseLabel = JSON.parse(
+export const downloadLicenseLabel = JSON.parse(
   readFileSync(path.join(rootDir, "distribution", "manifest.json"), "utf8"),
 ).licenses["todos-os-direitos-reservados"].label;
 
@@ -57,6 +57,7 @@ export async function extractTemplateMeta(slug, html) {
   return {
     slug,
     featured: featuredSlugs.has(slug),
+    customizable: existsSync(path.join(rootDir, "distribution", "customizer", `${slug}.json`)),
     name,
     description,
     previewHref,
@@ -205,7 +206,7 @@ const canonicalPath = (lang, ptPath) => {
 };
 
 // meta: { lang, siteUrl, title, description, ptPath, image?, imageAlt?, robots? }
-function page(meta, body) {
+export function page(meta, body) {
   const lang = normalizeLang(meta.lang);
   const site = meta.siteUrl;
   const canonical = `${site}${canonicalPath(lang, meta.ptPath)}`;
@@ -221,14 +222,14 @@ function page(meta, body) {
   return `<!DOCTYPE html>
 <html lang="${t(lang, 'htmlLang')}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title}</title><meta name="description" content="${description}">
-<meta name="robots" content="index,follow"><link rel="canonical" href="${escapeHtml(canonical)}">
-<link rel="alternate" hreflang="pt-PT" href="${escapeHtml(urlFor('pt-PT'))}"><link rel="alternate" hreflang="en" href="${escapeHtml(urlFor('en'))}"><link rel="alternate" hreflang="x-default" href="${escapeHtml(urlFor('pt-PT'))}">
-${og('og:type', 'website')}${og('og:site_name', SITE_NAME)}${og('og:title', meta.title)}${og('og:description', truncateDescription(meta.description))}${og('og:url', canonical)}${og('og:locale', locales[lang])}${og('og:locale:alternate', locales[otherLang])}${image}<meta name="twitter:card" content="${meta.image ? 'summary_large_image' : 'summary'}">
+<meta name="robots" content="${escapeHtml(meta.robots ?? "index,follow")}"><link rel="canonical" href="${escapeHtml(canonical)}">
+${meta.alternates === false ? "" : `<link rel="alternate" hreflang="pt-PT" href="${escapeHtml(urlFor('pt-PT'))}"><link rel="alternate" hreflang="en" href="${escapeHtml(urlFor('en'))}"><link rel="alternate" hreflang="x-default" href="${escapeHtml(urlFor('pt-PT'))}">`}
+${og('og:type', 'website')}${og('og:site_name', SITE_NAME)}${og('og:title', meta.title)}${og('og:description', truncateDescription(meta.description))}${og('og:url', canonical)}${og('og:locale', locales[lang])}${meta.alternates === false ? '' : og('og:locale:alternate', locales[otherLang])}${image}<meta name="twitter:card" content="${meta.image ? 'summary_large_image' : 'summary'}">
 <style>${styles}</style>
 <script>try{const t=localStorage.getItem('showcase-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
 </head><body><a class="skip-link" href="#main">${t(lang, 'skip')}</a><div class="shell">
 <header class="topbar"><a class="brand" href="${localPath(lang, '/')}" aria-label="${escapeHtml(t(lang, 'brandAria'))}"><span class="brand-mark" aria-hidden="true">✦</span>template.space</a>
-<div class="topbar-controls"><a class="lang-switch" href="${escapeHtml(canonicalPath(otherLang, meta.ptPath))}" hreflang="${t(otherLang, 'htmlLang')}" lang="${t(otherLang, 'htmlLang')}" aria-label="${escapeHtml(t(otherLang, 'langSwitchName'))}">${t(otherLang, 'langSwitchLabel')}</a>
+<div class="topbar-controls">${meta.alternates === false ? "" : `<a class="lang-switch" href="${escapeHtml(canonicalPath(otherLang, meta.ptPath))}" hreflang="${t(otherLang, 'htmlLang')}" lang="${t(otherLang, 'htmlLang')}" aria-label="${escapeHtml(t(otherLang, 'langSwitchName'))}">${t(otherLang, 'langSwitchLabel')}</a>`}
 <label class="theme-control" for="theme">${t(lang, 'appearance')} <select id="theme"><option value="system" selected>${t(lang, 'system')}</option><option value="light">${t(lang, 'light')}</option><option value="dark">${t(lang, 'dark')}</option></select></label></div></header>
 ${body}
 <footer class="footer"><span>${t(lang, 'footerLeft')}</span><span>${t(lang, 'footerRight')}</span></footer></div><script type="application/json" id="ui-strings">${JSON.stringify(clientStrings(lang)).replace(/</g, '\\u003c')}</script><script>${clientScript}</script></body></html>`;
@@ -247,13 +248,13 @@ export function renderThumbnail(template, index = 0, lang = DEFAULT_LANG) {
   return `<span class="thumb-frame">${fallback}<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img class="thumbnail" src="${escapeHtml(template.thumbnail)}-${Math.min(...THUMBNAIL_WIDTHS)}.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="${THUMBNAIL_SIZE.width}" height="${THUMBNAIL_SIZE.height}" alt="${t(lang, 'thumbAlt', { name })}" ${loading} decoding="async"></picture></span>`;
 }
 
-function previewStage(lang) {
+export function previewStage(lang) {
   return `<div class="devices" role="group" aria-label="${t(lang, 'previewDevice')}">
 ${[['mobile','Mobile'],['tablet','Tablet'],['desktop','Desktop']].map(([key,label]) => `<button type="button" data-device="${key}" aria-pressed="${key === 'desktop'}">${label}</button>`).join('')}
 </div>`;
 }
-function stage(lang, href = 'about:blank', name = '') {
-  return `<section class="preview-stage" aria-label="${t(lang, 'simulation')}"><p class="viewport-label" id="viewport-label" aria-live="polite"></p><div class="frame-wrap"><iframe class="device-frame" id="device-frame" src="${escapeHtml(href)}" title="${escapeHtml(t(lang, 'iframeTitle', { name }))}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div></section>`;
+export function stage(lang, href = 'about:blank', name = '', sandbox = 'allow-scripts allow-same-origin allow-forms allow-popups') {
+  return `<section class="preview-stage" aria-label="${t(lang, 'simulation')}"><p class="viewport-label" id="viewport-label" aria-live="polite"></p><div class="frame-wrap"><iframe class="device-frame" id="device-frame" src="${escapeHtml(href)}" title="${escapeHtml(t(lang, 'iframeTitle', { name }))}" sandbox="${escapeHtml(sandbox)}"></iframe></div></section>`;
 }
 
 // The thumbnail's widest JPG is the Open Graph image: crawlers do not reliably support AVIF/WebP.
@@ -308,7 +309,7 @@ export function renderTemplateViewerPage(templates, currentTemplate, { lang = DE
   const licenseLabel = lang === 'en' ? 'all rights reserved' : downloadLicenseLabel;
   const copy = description.text ? `<p class="template-description"${description.fallback ? ' lang="pt-PT"' : ''}>${escapeHtml(description.text)}</p>` : '';
   const note = t(lang, 'contentNote') ? `<p class="license-note">${t(lang, 'contentNote')}</p>` : '';
-  return page(meta, `<main id="main" class="viewer-shell"><a href="${localPath(lang, '/')}">${t(lang, 'backToShowcase')}</a><p class="eyebrow">${escapeHtml(area)}</p><h1>${escapeHtml(currentTemplate.name)}</h1>${copy}${note}<nav class="viewer-nav" aria-label="${t(lang, 'viewerNav')}"><a class="button" href="${escapeHtml(viewerLink(previous))}">${t(lang, 'prev')}</a><a class="button" href="${escapeHtml(viewerLink(next))}">${t(lang, 'next')}</a><a class="button" href="${escapeHtml(currentTemplate.href)}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><a class="button" href="${escapeHtml(`/downloads/${currentTemplate.slug}.zip`)}" download>${t(lang, 'downloadZip')}</a></nav><p class="license-note">${t(lang, 'license', { label: escapeHtml(licenseLabel) })}</p><div class="preview-toolbar"><span>${t(lang, 'explorePrompt')}</span>${previewStage(lang)}</div>${stage(lang, currentTemplate.href, currentTemplate.name)}</main>`);
+  return page(meta, `<main id="main" class="viewer-shell"><a href="${localPath(lang, '/')}">${t(lang, 'backToShowcase')}</a><p class="eyebrow">${escapeHtml(area)}</p><h1>${escapeHtml(currentTemplate.name)}</h1>${copy}${note}<nav class="viewer-nav" aria-label="${t(lang, 'viewerNav')}"><a class="button" href="${escapeHtml(viewerLink(previous))}">${t(lang, 'prev')}</a><a class="button" href="${escapeHtml(viewerLink(next))}">${t(lang, 'next')}</a><a class="button" href="${escapeHtml(currentTemplate.href)}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><a class="button" href="${escapeHtml(`/downloads/${currentTemplate.slug}.zip`)}" download>${t(lang, 'downloadZip')}</a>${lang === DEFAULT_LANG && currentTemplate.customizable ? `<a class="button" href="/personalizar/${escapeHtml(currentTemplate.slug)}/">Personalizar</a>` : ''}</nav><p class="license-note">${t(lang, 'license', { label: escapeHtml(licenseLabel) })}</p><div class="preview-toolbar"><span>${t(lang, 'explorePrompt')}</span>${previewStage(lang)}</div>${stage(lang, currentTemplate.href, currentTemplate.name)}</main>`);
 }
 
 const xmlEscape = value => escapeHtml(value);

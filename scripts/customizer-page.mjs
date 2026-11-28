@@ -1,0 +1,75 @@
+import { readFile, readdir } from "node:fs/promises";
+import { downloadLicenseLabel, escapeHtml, page, previewStage, stage } from "./showcase-lib.mjs";
+import { siteUrl } from "./site-config.mjs";
+
+const manifestDir = new URL("../distribution/customizer/", import.meta.url);
+export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "zip-core.mjs"];
+
+export async function loadCustomizerManifests() {
+  const files = (await readdir(manifestDir)).filter(file => /^[a-z0-9-]+\.json$/.test(file));
+  return new Map(await Promise.all(files.map(async file => {
+    const manifest = JSON.parse(await readFile(new URL(file, manifestDir), "utf8"));
+    if (file !== `${manifest.slug}.json` || manifest.schemaVersion !== 1) {
+      throw new Error(`Manifesto de personalização inválido: ${file}.`);
+    }
+    return [manifest.slug, manifest];
+  })));
+}
+
+function renderField(field) {
+  const id = `field-${escapeHtml(field.id)}`;
+  const image = field.type === "image";
+  const type = ["image", "url", "tel", "email"].includes(field.type)
+    ? (image ? "file" : field.type) : "text";
+  const help = field.help ?? (image
+    ? `PNG, JPEG ou WebP, até ${field.maxBytes / 1000} kB.`
+    : field.type === "color" ? "Formato #RRGGBB." : "");
+  return `<div class="custom-field">
+<label for="${id}">${escapeHtml(field.label)}</label>
+<input id="${id}" type="${type}" aria-invalid="false" aria-describedby="${id}-help ${id}-error"${image
+    ? ' accept="image/png,image/jpeg,image/webp"'
+    : ` value="${escapeHtml(field.default)}"${field.required ? " required" : ""}`}>
+${image ? `<button type="button" data-remove="${escapeHtml(field.id)}" hidden>Remover ${escapeHtml(field.label.toLowerCase())}</button>` : ""}
+<small id="${id}-help">${escapeHtml(help)}</small><small id="${id}-error" class="custom-error"></small>
+</div>`;
+}
+
+export function renderCustomizerPage(template, manifest) {
+  const lang = "pt-PT";
+  const name = escapeHtml(manifest.title);
+  return page({
+    lang, siteUrl: siteUrl(), ptPath: `/personalizar/${manifest.slug}/`,
+    title: `Personalizar ${manifest.title} | template.space`,
+    description: "Edite o template no browser e descarregue a versão personalizada.",
+    robots: "noindex", alternates: false,
+  }, `<main id="main" class="viewer-shell">
+<style>
+.custom-layout{display:grid;grid-template-columns:minmax(17rem,23rem) minmax(0,1fr);gap:24px;align-items:start;margin:24px 0}
+.custom-form{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+.custom-field{margin-bottom:14px}.custom-field label,.custom-field small{display:block}
+.custom-form input:not([type="checkbox"]){display:block;box-sizing:border-box;width:100%;min-width:0;margin:5px 0;padding:8px;background:var(--bg);color:var(--text);border:1px solid var(--muted);border-radius:6px;font:inherit}
+.custom-field small,.custom-form button{font-size:.875rem}.custom-error{font-weight:700}
+.custom-actions{display:grid;gap:8px}.custom-actions button:disabled{opacity:.65}
+.custom-preview{min-width:0}.custom-preview h2{margin:0;font-size:1.125rem}
+@media(min-width:901px){.custom-preview{position:sticky;top:12px}}
+@media(max-width:900px){.custom-layout{grid-template-columns:minmax(0,1fr)}}
+</style>
+<a href="${escapeHtml(template.viewerHref)}">Voltar ao template</a><h1>Personalizar ${name}</h1>
+<p>Edite os campos para atualizar a pré-visualização. A personalização é feita neste browser.</p>
+<noscript><p>Ative o JavaScript para utilizar o editor.</p></noscript>
+<div class="custom-layout">
+<form id="customizer-form" class="custom-form" novalidate aria-label="Campos do template">
+${manifest.fields.map(renderField).join("\n")}
+<p id="customizer-rights" hidden><label><input type="checkbox" id="image-rights" aria-describedby="image-rights-error"> Tenho direitos sobre as imagens carregadas</label><small id="image-rights-error" class="custom-error"></small></p>
+<p class="license-note">Licença do template · ${escapeHtml(downloadLicenseLabel)}</p>
+<div id="customizer-errors" role="alert"></div>
+<p id="zip-compatibility" hidden>Este browser permite pré-visualizar e exportar JSON. A exportação ZIP requer suporte para descompactar ficheiros neste browser.</p>
+<div class="custom-actions"><button type="submit" id="export-zip" disabled>Descarregar ZIP personalizado</button>
+<button type="button" id="export-json" disabled>Exportar configuração (.json)</button>
+<div><label for="import-json">Importar configuração (.json)</label><input id="import-json" type="file" accept=".json,application/json"></div></div>
+<p id="customizer-status" role="status"></p></form>
+<section class="custom-preview" aria-labelledby="customizer-preview-title"><div class="preview-toolbar"><h2 id="customizer-preview-title">Pré-visualização</h2>${previewStage(lang)}</div>
+${stage(lang, "about:blank", manifest.title, "allow-scripts")}</section></div>
+<script type="application/json" id="customizer-manifest">${JSON.stringify(manifest).replace(/</g, "\\u003c")}</script>
+<script type="module" src="/customizer/editor.mjs"></script></main>`);
+}
