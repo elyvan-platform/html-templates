@@ -10,6 +10,47 @@ import {
   srcDir,
 } from "./showcase-lib.mjs";
 
+// Limites do plano Free do Cloudflare Workers Static Assets.
+export const CF_MAX_FILES = 20000;
+export const CF_MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+// Paridade com vercel.json. Ao mudar rotas/headers, atualizar também o servidor Node,
+// vercel.json, wrangler.jsonc e estas constantes (_redirects/_headers do Cloudflare).
+export const THUMBNAIL_CACHE_CONTROL = "public, max-age=3600, stale-while-revalidate=86400";
+export const REDIRECTS = "/health /health.json 200\n";
+export const HEADERS = `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/src/_thumbnails/*
+  Cache-Control: ${THUMBNAIL_CACHE_CONTROL}
+`;
+
+export async function checkAssetLimits(dir, { maxFiles = CF_MAX_FILES, maxBytes = CF_MAX_FILE_BYTES } = {}) {
+  let fileCount = 0;
+  let totalBytes = 0;
+  const walk = async (current) => {
+    for (const entry of await fs.readdir(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) {
+        await walk(full);
+        continue;
+      }
+      const { size } = await fs.stat(full);
+      fileCount += 1;
+      totalBytes += size;
+      if (fileCount > maxFiles) {
+        throw new Error(`Demasiados ficheiros em ${dir}: mais de ${maxFiles}.`);
+      }
+      if (size > maxBytes) {
+        throw new Error(`Ficheiro acima do limite de ${maxBytes} bytes: ${full}`);
+      }
+    }
+  };
+  await walk(dir);
+  return { fileCount, totalBytes };
+}
+
 export async function buildStatic({ outDir = "dist" } = {}) {
   const out = path.resolve(rootDir, outDir);
   const isSameOrParent = (target) => {
@@ -37,6 +78,9 @@ export async function buildStatic({ outDir = "dist" } = {}) {
   await fs.writeFile(path.join(out, "404.html"), renderNotFoundPage("Página não encontrada."));
   await fs.writeFile(path.join(out, "health.json"), JSON.stringify({ ok: true }));
 
+  await fs.writeFile(path.join(out, "_redirects"), REDIRECTS);
+  await fs.writeFile(path.join(out, "_headers"), HEADERS);
+
   await fs.cp(srcDir, path.join(out, "src"), {
     recursive: true,
     filter: (source) => !/\.tmp\./.test(path.basename(source)) && path.basename(source) !== ".DS_Store",
@@ -48,8 +92,9 @@ export async function buildStatic({ outDir = "dist" } = {}) {
     }
   }
 
-  console.log(`[build-static] ${templates.length} templates -> ${out}`);
-  return { out, templates };
+  const { fileCount, totalBytes } = await checkAssetLimits(out);
+  console.log(`[build-static] ${templates.length} templates, ${fileCount} ficheiros, ${totalBytes} bytes -> ${out}`);
+  return { out, templates, fileCount, totalBytes };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -1,9 +1,10 @@
 const args = process.argv.slice(2);
 const skipHealth = args.includes("--skip-health");
+const cloudflare = args.includes("--cloudflare");
 const base = args.find((a) => !a.startsWith("--"))?.replace(/\/+$/, "");
 
 if (!base) {
-  console.error("Uso: node scripts/smoke-deploy.mjs <baseUrl> [--skip-health]");
+  console.error("Uso: node scripts/smoke-deploy.mjs <baseUrl> [--skip-health] [--cloudflare]");
   process.exit(2);
 }
 
@@ -12,6 +13,7 @@ const check = (ok, message) => {
   if (!ok) failures.push(message);
 };
 
+// fetch segue redirects: no Cloudflare Workers há 307 para o URL com barra final.
 async function get(pathname) {
   const response = await fetch(base + pathname);
   const body = await response.text();
@@ -24,6 +26,17 @@ check(home.type.includes("text/html"), "/ não é text/html");
 check(home.body.includes('data-href="/src/'), "/ sem data-href=/src/");
 check(home.body.includes("preview-dialog"), "/ sem #preview-dialog");
 check(!/deny/i.test(home.response.headers.get("x-frame-options") || ""), "X-Frame-Options: DENY");
+
+if (home.response.headers.get("x-content-type-options") !== "nosniff") {
+  console.warn("Aviso: X-Content-Type-Options: nosniff em falta em /");
+}
+
+if (cloudflare) {
+  for (const p of ["/_headers", "/_redirects"]) {
+    const res = await get(p);
+    check(!(res.response.status === 200 && /X-Content-Type-Options|\/health\.json/.test(res.body)), `${p} está a ser servido publicamente`);
+  }
+}
 
 if (!skipHealth) {
   const health = await get("/health").catch(() => null);

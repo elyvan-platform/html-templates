@@ -29,3 +29,5 @@ O plano **Hobby** é gratuito mas restrito a uso pessoal/não comercial (Fair Us
 ## Estado da publicação
 
 Não foi publicado: não há credenciais Vercel autorizadas. Seguir os passos acima e registar o URL depois do smoke test.
+
+Alternativa: ver [deploy-cloudflare.md](deploy-cloudflare.md) (Cloudflare Workers).
