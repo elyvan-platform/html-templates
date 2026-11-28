@@ -34,6 +34,10 @@ export async function listTemplateDirectories() {
 }
 
 // Editorial selection is explicit; unlisted templates are never featured.
+const downloadLicenseLabel = JSON.parse(
+  readFileSync(path.join(rootDir, "distribution", "manifest.json"), "utf8"),
+).licenses["todos-os-direitos-reservados"].label;
+
 const featuredSlugs = new Set(['architecture-studio', 'cafe-aurora', 'estrato-startup']);
 
 export async function extractTemplateMeta(slug, html) {
@@ -57,6 +61,7 @@ export async function extractTemplateMeta(slug, html) {
     thumbnail,
     href: `/src/${slug}/index.html`,
     viewerHref: `/templates/${slug}`,
+    downloadHref: `/downloads/${slug}.zip`,
   };
 }
 
@@ -224,7 +229,7 @@ export function renderShowcasePage(templates) {
     return `<article class="template-card" data-area="${area}" data-name="${name}" data-slug="${escapeHtml(template.slug)}" data-search="${escapeHtml([template.name, templateArea(template), template.description || ''].join(' '))}">
 <button type="button" class="template-preview" ${preview}>${renderThumbnail(template, index)}<span class="preview-tag">Explorar template ↗<span class="sr-only"> ${name}</span></span></button>
 <div class="template-body">${template.featured === true ? '<span class="featured-badge">Em destaque</span>' : ''}<p class="template-kicker">${area}</p><h2>${name}</h2><p class="template-copy">${escapeHtml(template.description || 'Explore este template e descubra uma nova possibilidade para o seu projeto.')}</p>
-<div class="selection-actions"><button type="button" data-favorite aria-pressed="false">♡ Favorito</button><button type="button" data-compare aria-pressed="false">Comparar</button></div><div class="card-actions"><a href="${href}" target="_blank" rel="noopener">Abrir site ↗</a><button type="button" class="preview-action" ${preview} aria-label="Preview → ${name}">Preview →</button></div></div></article>`;
+<div class="selection-actions"><button type="button" data-favorite aria-pressed="false">♡ Favorito</button><button type="button" data-compare aria-pressed="false">Comparar</button></div><div class="card-actions"><a href="${href}" target="_blank" rel="noopener">Abrir site ↗</a><a href="${escapeHtml(`/downloads/${template.slug}.zip`)}" download class="download-action">Descarregar ZIP<span class="sr-only"> ${name}</span></a><button type="button" class="preview-action" ${preview} aria-label="Preview → ${name}">Preview →</button></div></div></article>`;
   };
   const featured = ordered.filter(template => template.featured === true);
   const regular = ordered.filter(template => template.featured !== true);
@@ -240,7 +245,7 @@ export function renderTemplateViewerPage(templates, currentTemplate) {
   const index = templates.findIndex(template => template.slug === currentTemplate.slug);
   const previous = templates[(index - 1 + templates.length) % templates.length];
   const next = templates[(index + 1) % templates.length];
-  return page(`${currentTemplate.name} | Preview`, `<main id="main" class="viewer-shell"><a href="/">← Voltar à montra</a><p class="eyebrow">${escapeHtml(templateArea(currentTemplate))}</p><h1>${escapeHtml(currentTemplate.name)}</h1><nav class="viewer-nav" aria-label="Navegação entre templates"><a class="button" href="${escapeHtml(previous.viewerHref)}">← Anterior</a><a class="button" href="${escapeHtml(next.viewerHref)}">Seguinte →</a><a class="button" href="${escapeHtml(currentTemplate.href)}" target="_blank" rel="noopener">Abrir site ↗</a></nav><div class="preview-toolbar"><span>Explore em diferentes ecrãs</span>${previewStage()}</div>${stage(currentTemplate.href,currentTemplate.name)}</main>`);
+  return page(`${currentTemplate.name} | Preview`, `<main id="main" class="viewer-shell"><a href="/">← Voltar à montra</a><p class="eyebrow">${escapeHtml(templateArea(currentTemplate))}</p><h1>${escapeHtml(currentTemplate.name)}</h1><nav class="viewer-nav" aria-label="Navegação entre templates"><a class="button" href="${escapeHtml(previous.viewerHref)}">← Anterior</a><a class="button" href="${escapeHtml(next.viewerHref)}">Seguinte →</a><a class="button" href="${escapeHtml(currentTemplate.href)}" target="_blank" rel="noopener">Abrir site ↗</a><a class="button" href="${escapeHtml(`/downloads/${currentTemplate.slug}.zip`)}" download>Descarregar ZIP</a></nav><p class="license-note">Licença: ${escapeHtml(downloadLicenseLabel)} — ver LICENSE.txt no ZIP.</p><div class="preview-toolbar"><span>Explore em diferentes ecrãs</span>${previewStage()}</div>${stage(currentTemplate.href,currentTemplate.name)}</main>`);
 }
 
 export function renderNotFoundPage(message) {

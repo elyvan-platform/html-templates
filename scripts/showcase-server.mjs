@@ -10,6 +10,7 @@ import {
   rootDir,
   srcDir,
 } from "./showcase-lib.mjs";
+import { buildTemplateZip } from "./template-package.mjs";
 
 const port = Number(process.env.PORT || 4321);
 const host = process.env.HOST || "0.0.0.0";
@@ -51,6 +52,25 @@ const server = http.createServer(async (request, response) => {
       }
 
       return sendHtml(response, 200, renderTemplateViewerPage(templates, currentTemplate));
+    }
+
+    if (pathname.startsWith("/downloads/")) {
+      const match = pathname.match(/^\/downloads\/([a-z0-9][a-z0-9-]*)\.zip$/);
+      const templates = await listTemplateDirectories();
+      const template = match && templates.find((item) => item.slug === match[1]);
+
+      if (!template) {
+        return sendHtml(response, 404, renderNotFoundPage("Download não encontrado."));
+      }
+
+      const zip = await buildTemplateZip(template);
+      response.writeHead(200, {
+        "content-type": "application/zip",
+        "content-disposition": `attachment; filename="${template.slug}.zip"`,
+        "content-length": zip.length,
+      });
+      response.end(zip);
+      return;
     }
 
     if (pathname === "/health") {

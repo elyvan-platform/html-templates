@@ -9,6 +9,8 @@ import {
   rootDir,
   srcDir,
 } from "./showcase-lib.mjs";
+import { auditAll } from "./license-audit.mjs";
+import { buildDownloads } from "./template-package.mjs";
 
 // Limites do plano Free do Cloudflare Workers Static Assets.
 export const CF_MAX_FILES = 20000;
@@ -86,6 +88,10 @@ export async function buildStatic({ outDir = "dist" } = {}) {
     filter: (source) => !/\.tmp\./.test(path.basename(source)) && path.basename(source) !== ".DS_Store",
   });
 
+  // Os ZIPs entram antes de checkAssetLimits para contarem na quota do Cloudflare.
+  const audits = await auditAll();
+  const zipCount = await buildDownloads({ templates, outDir: path.join(out, "downloads"), audits });
+
   for (const template of templates) {
     if (template.thumbnail === null) {
       console.warn(`[build-static] thumbnail em falta: ${template.slug}`);
@@ -93,7 +99,7 @@ export async function buildStatic({ outDir = "dist" } = {}) {
   }
 
   const { fileCount, totalBytes } = await checkAssetLimits(out);
-  console.log(`[build-static] ${templates.length} templates, ${fileCount} ficheiros, ${totalBytes} bytes -> ${out}`);
+  console.log(`[build-static] ${templates.length} templates, ${zipCount} ZIPs, ${fileCount} ficheiros, ${totalBytes} bytes -> ${out}`);
   return { out, templates, fileCount, totalBytes };
 }
 

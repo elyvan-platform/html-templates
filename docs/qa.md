@@ -36,3 +36,5 @@ Apenas o mesmo origin local é bloqueante. Não se consultam serviços externos 
 ## Limites e verificações manuais
 
 Testes automáticos não demonstram conformidade WCAG total. Rever com leitor de ecrã (NVDA/VoiceOver), ordem e visibilidade de foco, navegação completa e ausência de armadilhas no iframe, qualidade dos textos alternativos/nomes, mensagens e erros de formulários, zoom/reflow a 200–400%, contraste de estados/imagens/gradientes que axe não resolve, movimento reduzido e todos os estados interativos dos templates. Validar temas do sistema nos dois modos e conteúdo após fontes/serviços externos reais carregarem. As páginas e estados fora da lista representativa permanecem por auditar.
+
+O catálogo e o viewer incluem o link `/downloads/<slug>.zip`; o QA de links pede-o ao servidor Node.

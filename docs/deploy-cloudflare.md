@@ -15,7 +15,7 @@ Só assets estáticos: o `wrangler.jsonc` não tem `main`, por isso não há Wor
 Localmente: `npm run build:static && npm run preview:cf` (porta 8787); `npm run smoke -- http://localhost:8787 --cloudflare`.
 
 ## Limites (plano Free)
-20 000 ficheiros e 25 MiB por ficheiro; `build:static` falha se excedidos (hoje ~577 ficheiros em `src/`, 8,3 MB). Pedidos a assets são gratuitos. Não ativar Workers Paid nem add-ons.
+20 000 ficheiros e 25 MiB por ficheiro; `build:static` falha se excedidos (hoje ~577 ficheiros em `src/`, 8,3 MB, mais 46 ZIPs em `dist/downloads/`, ver `docs/distribuicao.md`). Pedidos a assets são gratuitos. Não ativar Workers Paid nem add-ons.
 
 ## Comportamento
 - `/health` é um rewrite 200 para `/health.json` (`_redirects`); headers em `_headers` (paridade com `vercel.json`, sem `X-Frame-Options` por causa dos iframes).

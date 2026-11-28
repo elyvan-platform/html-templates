@@ -1,6 +1,6 @@
 # Deploy no Vercel (site estático)
 
-O Vercel serve um site 100% estático gerado por `npm run build:static` em `dist/`, com as mesmas funções de render (`scripts/showcase-lib.mjs`) usadas pelo servidor Node do Railway (`npm start`, inalterado). Os URLs são idênticos: `/`, `/templates/<slug>` (com ou sem barra final), `/src/<slug>/index.html`, `/src/_thumbnails/…`, `/health` (rewrite para `health.json`) e 404 em pt-PT.
+O Vercel serve um site 100% estático gerado por `npm run build:static` em `dist/`, com as mesmas funções de render (`scripts/showcase-lib.mjs`) usadas pelo servidor Node do Railway (`npm start`, inalterado). Os URLs são idênticos: `/`, `/templates/<slug>` (com ou sem barra final), `/src/<slug>/index.html`, `/downloads/<slug>.zip`, `/src/_thumbnails/…`, `/health` (rewrite para `health.json`) e 404 em pt-PT.
 
 Se forem criadas rotas novas no servidor, atualizar também `scripts/build-static.mjs`.
 

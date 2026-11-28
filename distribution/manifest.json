@@ -1,0 +1,201 @@
+{
+  "licenses": {
+    "todos-os-direitos-reservados": {
+      "label": "todos os direitos reservados",
+      "file": "todos-os-direitos-reservados.txt"
+    }
+  },
+  "remoteHosts": {
+    "images.unsplash.com": {
+      "category": "asset",
+      "name": "Unsplash",
+      "licenseUrl": "https://unsplash.com/license",
+      "note": "Fotografias carregadas por URL remoto; não incluídas no ZIP."
+    },
+    "fonts.googleapis.com": {
+      "category": "asset",
+      "name": "Google Fonts",
+      "licenseUrl": "https://fonts.google.com/knowledge/glossary/open_source",
+      "note": "Folhas de estilo de fontes carregadas por URL remoto; não incluídas no ZIP."
+    },
+    "fonts.gstatic.com": {
+      "category": "asset",
+      "name": "Google Fonts",
+      "licenseUrl": "https://fonts.google.com/knowledge/glossary/open_source",
+      "note": "Ficheiros de fontes carregados por URL remoto; não incluídos no ZIP."
+    },
+    "www.w3.org": {
+      "category": "link"
+    },
+    "pinterest.com": {
+      "category": "link"
+    },
+    "instagram.com": {
+      "category": "link"
+    },
+    "facebook.com": {
+      "category": "link"
+    },
+    "maps.google.com": {
+      "category": "link"
+    },
+    "www.google.com": {
+      "category": "link"
+    },
+    "www.farmaciasdeservico.net": {
+      "category": "link"
+    },
+    "wa.me": {
+      "category": "link"
+    },
+    "www.openstreetmap.org": {
+      "category": "link"
+    },
+    "www.linkedin.com": {
+      "category": "link"
+    },
+    "github.com": {
+      "category": "link"
+    }
+  },
+  "templates": {
+    "admin-dashboard": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "agencia-criativa": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "agrupamento-horizonte": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "ai-chat-interface": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "architecture-studio": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "atelie-digital": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "atelier-tesoura": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "atlantico-fc": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "aurea-stay": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "automotive-showcase": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "cafe-aurora": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "casa-da-mesa": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "centro-saude-ribeira-clara": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "clinica-alvorada-dashboard": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "clinica-movimento": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "crypto-dashboard": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "entrelinhas": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "estrato-startup": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "farmacia-do-jardim": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "finance-dashboard": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "fitness-dashboard": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "forma-norte": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "gaming-community": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "junta-vila-serena": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "learning-platform": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "limiar-imobiliaria": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "lume-configurator": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "lume-hair-studio": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "maison-albor": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "margem-revista": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "mercado-da-vila": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "mercearia-da-esquina": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "music-player": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "nexo-ai": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "oportuna-vagas": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "orbit-saas": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "pastelaria-doce": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "portfolio-developer": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "project-management": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "pulso-conference": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "rota-norte": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "sentinela-cyber": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "solar-do-sossego": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "travel-explorer": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "vertice-training-club": {
+      "codeLicense": "todos-os-direitos-reservados"
+    },
+    "weather-app": {
+      "codeLicense": "todos-os-direitos-reservados"
+    }
+  }
+}

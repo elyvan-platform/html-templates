@@ -263,4 +263,4 @@ Template criado para montra comercial de templates premium. Dados, nomes de club
 
 ---
 
-© 2025 Atlântico FC Template — Uso comercial permitido com licença de template.
+© 2025 Atlântico FC Template — Licença: ver `LICENSE.txt` no pacote de distribuição.
