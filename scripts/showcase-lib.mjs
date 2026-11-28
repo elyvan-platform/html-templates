@@ -242,3 +242,44 @@ export function renderTemplateViewerPage(templates, currentTemplate) {
   const next = templates[(index + 1) % templates.length];
   return page(`${currentTemplate.name} | Preview`, `<main id="main" class="viewer-shell"><a href="/">← Voltar à montra</a><p class="eyebrow">${escapeHtml(templateArea(currentTemplate))}</p><h1>${escapeHtml(currentTemplate.name)}</h1><nav class="viewer-nav" aria-label="Navegação entre templates"><a class="button" href="${escapeHtml(previous.viewerHref)}">← Anterior</a><a class="button" href="${escapeHtml(next.viewerHref)}">Seguinte →</a><a class="button" href="${escapeHtml(currentTemplate.href)}" target="_blank" rel="noopener">Abrir site ↗</a></nav><div class="preview-toolbar"><span>Explore em diferentes ecrãs</span>${previewStage()}</div>${stage(currentTemplate.href,currentTemplate.name)}</main>`);
 }
+
+export function renderNotFoundPage(message) {
+  return `<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Not Found</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #111;
+      color: #f2ece4;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    main {
+      padding: 32px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    a {
+      color: #d4a373;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>${message}</h1>
+    <p><a href="/">Voltar à montra</a></p>
+  </main>
+</body>
+</html>`;
+}

@@ -4,6 +4,7 @@ import http from "node:http";
 import path from "node:path";
 import {
   listTemplateDirectories,
+  renderNotFoundPage,
   renderShowcasePage,
   renderTemplateViewerPage,
   rootDir,
@@ -23,6 +24,7 @@ const mimeTypes = new Map([
   [".jpg", "image/jpeg"],
   [".jpeg", "image/jpeg"],
   [".webp", "image/webp"],
+  [".avif", "image/avif"],
   [".gif", "image/gif"],
   [".ico", "image/x-icon"],
   [".woff", "font/woff"],
@@ -113,45 +115,4 @@ async function serveStaticFile(pathname, response) {
   });
 
   createReadStream(absolutePath).pipe(response);
-}
-
-function renderNotFoundPage(message) {
-  return `<!DOCTYPE html>
-<html lang="pt-PT">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Not Found</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #111;
-      color: #f2ece4;
-      font-family: "Segoe UI", sans-serif;
-    }
-
-    main {
-      padding: 32px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: center;
-    }
-
-    a {
-      color: #d4a373;
-      text-decoration: none;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>${message}</h1>
-    <p><a href="/">Voltar à montra</a></p>
-  </main>
-</body>
-</html>`;
 }
