@@ -14,7 +14,7 @@ let vercel;
 before(async () => {
   tmp = await fs.mkdtemp(path.join(os.tmpdir(), "cf-deploy-"));
   out = path.join(tmp, "dist");
-  await buildStatic({ outDir: out });
+  await buildStatic({ outDir: out, origin: "" });
   wrangler = JSON.parse(await fs.readFile(path.join(rootDir, "wrangler.jsonc"), "utf8"));
   vercel = JSON.parse(await fs.readFile(path.join(rootDir, "vercel.json"), "utf8"));
 });
@@ -23,6 +23,11 @@ after(() => fs.rm(tmp, { recursive: true, force: true }));
 
 test("wrangler.jsonc: só assets, alinhado com o Vercel", () => {
   assert.equal(wrangler.main, undefined);
+  assert.equal(wrangler.workers_dev, false);
+  assert.equal(wrangler.preview_urls, false);
+  assert.notEqual(wrangler.env.preview.name, wrangler.name);
+  assert.equal(wrangler.env.preview.workers_dev, true);
+  assert.equal(wrangler.env.preview.preview_urls, true);
   assert.equal(path.normalize(wrangler.assets.directory), vercel.outputDirectory);
   assert.equal(wrangler.assets.not_found_handling, "404-page");
   assert.equal(wrangler.assets.html_handling, "auto-trailing-slash");
@@ -35,6 +40,11 @@ test("_redirects, _headers e 404 na raiz", async () => {
   await fs.stat(path.join(out, "404.html"));
   const headers = await fs.readFile(path.join(out, "_headers"), "utf8");
   assert.match(headers, /X-Content-Type-Options: nosniff/);
+  assert.match(headers.split("\n\n")[0], /X-Robots-Tag: noindex/);
+  assert.equal(await fs.readFile(path.join(out, "robots.txt"), "utf8"), "User-agent: *\nDisallow: /\n");
+  const html = await fs.readFile(path.join(out, "index.html"), "utf8");
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.ok(html.includes('rel="canonical" href="http://localhost:4321/"'));
   assert.match(headers, /Referrer-Policy: strict-origin-when-cross-origin/);
   assert.doesNotMatch(headers, /deny|frame-ancestors|x-frame-options/i);
   const cache = vercel.headers.flatMap((h) => h.headers).find((h) => h.key === "Cache-Control");

@@ -222,7 +222,7 @@ export function page(meta, body) {
   return `<!DOCTYPE html>
 <html lang="${t(lang, 'htmlLang')}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title}</title><meta name="description" content="${description}">
-<meta name="robots" content="${escapeHtml(meta.robots ?? "index,follow")}"><link rel="canonical" href="${escapeHtml(canonical)}">
+<meta name="robots" content="${escapeHtml(meta.robots ?? "noindex")}"><link rel="canonical" href="${escapeHtml(canonical)}">
 ${meta.alternates === false ? "" : `<link rel="alternate" hreflang="pt-PT" href="${escapeHtml(urlFor('pt-PT'))}"><link rel="alternate" hreflang="en" href="${escapeHtml(urlFor('en'))}"><link rel="alternate" hreflang="x-default" href="${escapeHtml(urlFor('pt-PT'))}">`}
 ${og('og:type', 'website')}${og('og:site_name', SITE_NAME)}${og('og:title', meta.title)}${og('og:description', truncateDescription(meta.description))}${og('og:url', canonical)}${og('og:locale', locales[lang])}${meta.alternates === false ? '' : og('og:locale:alternate', locales[otherLang])}${image}<meta name="twitter:card" content="${meta.image ? 'summary_large_image' : 'summary'}">
 <style>${styles}</style>
@@ -260,7 +260,7 @@ export function stage(lang, href = 'about:blank', name = '', sandbox = 'allow-sc
 // The thumbnail's widest JPG is the Open Graph image: crawlers do not reliably support AVIF/WebP.
 const ogImage = template => template?.thumbnail ? `${template.thumbnail}-${Math.max(...THUMBNAIL_WIDTHS)}.jpg` : null;
 
-export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl() } = {}) {
+export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false } = {}) {
   lang = normalizeLang(lang);
   const sortLocale = t(lang, 'sortLocale');
   const areas = [...new Set(templates.map(templateArea))].map(pt => [pt, areaLabel(pt, lang)]).sort((a, b) => a[1].localeCompare(b[1], sortLocale));
@@ -281,7 +281,7 @@ export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = d
   const regular = ordered.filter(template => template.featured !== true);
   const heroTemplate = featured.find(template => template.thumbnail) || ordered.find(template => template.thumbnail);
   const meta = {
-    lang, siteUrl, ptPath: '/', title: t(lang, 'homeTitle'), description: t(lang, 'homeDescription'),
+    lang, siteUrl, robots: allowIndexing ? "index,follow" : "noindex", ptPath: '/', title: t(lang, 'homeTitle'), description: t(lang, 'homeDescription'),
     image: ogImage(heroTemplate), imageAlt: heroTemplate ? t(lang, 'thumbAlt', { name: heroTemplate.name }) : '',
   };
   return page(meta, `<main id="main"><section class="hero"><p class="eyebrow">${t(lang, 'heroEyebrow')}</p><h1>${t(lang, 'heroTitle')}</h1><p class="hero-copy">${t(lang, 'heroCopy')}</p><div class="hero-bottom"><span class="collection-label">${t(lang, 'collection', { count: String(templates.length).padStart(2,'0') })}</span><span class="results"><span class="status-dot"></span>${t(lang, 'ready')}</span></div></section>
@@ -292,7 +292,7 @@ export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = d
 <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title"><div class="preview-toolbar"><h2 class="preview-title" id="preview-title">${t(lang, 'preview')}</h2>${previewStage(lang)}<div class="preview-links"><a id="preview-direct" href="#" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><button type="button" id="close-preview" aria-label="${t(lang, 'closeAria')}">${t(lang, 'close')}</button></div></div>${stage(lang)}</dialog>`);
 }
 
-export function renderTemplateViewerPage(templates, currentTemplate, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl() } = {}) {
+export function renderTemplateViewerPage(templates, currentTemplate, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false } = {}) {
   lang = normalizeLang(lang);
   const index = templates.findIndex(template => template.slug === currentTemplate.slug);
   const previous = templates[(index - 1 + templates.length) % templates.length];
@@ -301,7 +301,7 @@ export function renderTemplateViewerPage(templates, currentTemplate, { lang = DE
   const area = areaLabel(templateArea(currentTemplate), lang);
   const description = templateDescription(currentTemplate, lang);
   const meta = {
-    lang, siteUrl, ptPath: `/templates/${currentTemplate.slug}/`,
+    lang, siteUrl, robots: allowIndexing ? "index,follow" : "noindex", ptPath: `/templates/${currentTemplate.slug}/`,
     title: t(lang, 'templateTitle', { name: currentTemplate.name, area }),
     description: description.text || t(lang, 'defaultCopy'),
     image: ogImage(currentTemplate), imageAlt: t(lang, 'thumbAlt', { name: currentTemplate.name }),
@@ -328,7 +328,7 @@ ${paths.map(entry).join('\n')}
 `;
 }
 
-export function renderRobots({ siteUrl = defaultSiteUrl(), allowIndexing = true } = {}) {
+export function renderRobots({ siteUrl = defaultSiteUrl(), allowIndexing = false } = {}) {
   if (!allowIndexing) return 'User-agent: *\nDisallow: /\n';
   return `User-agent: *\nAllow: /\nDisallow: /downloads/\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
 }

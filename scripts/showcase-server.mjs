@@ -12,12 +12,14 @@ import {
   rootDir,
   srcDir,
 } from "./showcase-lib.mjs";
-import { isSiteUrlConfigured } from "./site-config.mjs";
+import { resolveSiteConfig } from "./site-config.mjs";
 import { buildTemplateZip } from "./template-package.mjs";
 import { customizerModules, loadCustomizerManifests, renderCustomizerPage } from "./customizer-page.mjs";
 
 const port = Number(process.env.PORT || 4321);
 const host = process.env.HOST || "0.0.0.0";
+
+const seo = resolveSiteConfig();
 
 const mimeTypes = new Map([
   [".html", "text/html; charset=utf-8"],
@@ -37,18 +39,19 @@ const mimeTypes = new Map([
 ]);
 
 const server = http.createServer(async (request, response) => {
+  response.setHeader("X-Robots-Tag", "noindex");
   try {
     const requestUrl = new URL(request.url || "/", `http://${request.headers.host || `${host}:${port}`}`);
     const pathname = decodeURIComponent(requestUrl.pathname);
 
     if (pathname === "/") {
       const templates = await listTemplateDirectories();
-      return sendHtml(response, 200, renderShowcasePage(templates));
+      return sendHtml(response, 200, renderShowcasePage(templates, seo));
     }
 
     if (pathname === "/en" || pathname === "/en/") {
       const templates = await listTemplateDirectories();
-      return sendHtml(response, 200, renderShowcasePage(templates, { lang: "en" }));
+      return sendHtml(response, 200, renderShowcasePage(templates, { ...seo, lang: "en" }));
     }
 
     if (pathname.startsWith("/en/templates/")) {
@@ -60,15 +63,15 @@ const server = http.createServer(async (request, response) => {
         return sendHtml(response, 404, renderNotFoundPage("Template not found.", { lang: "en" }));
       }
 
-      return sendHtml(response, 200, renderTemplateViewerPage(templates, currentTemplate, { lang: "en" }));
+      return sendHtml(response, 200, renderTemplateViewerPage(templates, currentTemplate, { ...seo, lang: "en" }));
     }
 
     if (pathname === "/robots.txt") {
-      return sendText(response, "text/plain; charset=utf-8", renderRobots({ allowIndexing: isSiteUrlConfigured() }));
+      return sendText(response, "text/plain; charset=utf-8", renderRobots(seo));
     }
 
     if (pathname === "/sitemap.xml") {
-      return sendText(response, "application/xml; charset=utf-8", renderSitemap(await listTemplateDirectories()));
+      return sendText(response, "application/xml; charset=utf-8", renderSitemap(await listTemplateDirectories(), seo));
     }
 
     if (pathname.startsWith("/templates/")) {
@@ -80,14 +83,14 @@ const server = http.createServer(async (request, response) => {
         return sendHtml(response, 404, renderNotFoundPage("Template não encontrado."));
       }
 
-      return sendHtml(response, 200, renderTemplateViewerPage(templates, currentTemplate));
+      return sendHtml(response, 200, renderTemplateViewerPage(templates, currentTemplate, seo));
     }
 
     const customizer = pathname.match(/^\/personalizar\/([a-z0-9-]+)\/?$/);
     if (customizer) {
       const manifest = (await loadCustomizerManifests()).get(customizer[1]);
       const template = manifest && (await listTemplateDirectories()).find(item => item.slug === manifest.slug);
-      if (template) return sendHtml(response, 200, renderCustomizerPage(template, manifest));
+      if (template) return sendHtml(response, 200, renderCustomizerPage(template, manifest, seo));
       return sendHtml(response, 404, renderNotFoundPage("Personalizador não encontrado."));
     }
 

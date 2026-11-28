@@ -11,7 +11,7 @@ import {
   rootDir,
   srcDir,
 } from "./showcase-lib.mjs";
-import { isSiteUrlConfigured, siteUrl } from "./site-config.mjs";
+import { resolveSiteConfig } from "./site-config.mjs";
 import { hasEnglishDescription } from "./showcase/i18n.mjs";
 import { auditAll } from "./license-audit.mjs";
 import { buildDownloads } from "./template-package.mjs";
@@ -25,16 +25,16 @@ export const CF_MAX_FILE_BYTES = 25 * 1024 * 1024;
 // vercel.json, wrangler.jsonc e estas constantes (_redirects/_headers do Cloudflare).
 export const THUMBNAIL_CACHE_CONTROL = "public, max-age=3600, stale-while-revalidate=86400";
 export const REDIRECTS = "/health /health.json 200\n";
-export const HEADERS = `/*
+function renderHeaders({ allowIndexing }) {
+  return `/*
   X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-
-/src/*
+  Referrer-Policy: strict-origin-when-cross-origin${allowIndexing ? "\n\n/src/*" : ""}
   X-Robots-Tag: noindex
 
 /src/_thumbnails/*
   Cache-Control: ${THUMBNAIL_CACHE_CONTROL}
 `;
+}
 
 export async function checkAssetLimits(dir, { maxFiles = CF_MAX_FILES, maxBytes = CF_MAX_FILE_BYTES } = {}) {
   let fileCount = 0;
@@ -61,7 +61,8 @@ export async function checkAssetLimits(dir, { maxFiles = CF_MAX_FILES, maxBytes 
   return { fileCount, totalBytes };
 }
 
-export async function buildStatic({ outDir = "dist" } = {}) {
+export async function buildStatic({ outDir = "dist", publicBuild = false, origin } = {}) {
+  const seo = resolveSiteConfig({ publicBuild, origin });
   const out = path.resolve(rootDir, outDir);
   const isSameOrParent = (target) => {
     const rel = path.relative(out, target);
@@ -77,25 +78,25 @@ export async function buildStatic({ outDir = "dist" } = {}) {
 
   const templates = await listTemplateDirectories();
 
-  await fs.writeFile(path.join(out, "index.html"), renderShowcasePage(templates));
+  await fs.writeFile(path.join(out, "index.html"), renderShowcasePage(templates, seo));
 
   await fs.mkdir(path.join(out, "en"), { recursive: true });
-  await fs.writeFile(path.join(out, "en", "index.html"), renderShowcasePage(templates, { lang: "en" }));
+  await fs.writeFile(path.join(out, "en", "index.html"), renderShowcasePage(templates, { ...seo, lang: "en" }));
 
   const customizers = await loadCustomizerManifests();
   for (const template of templates) {
     const dir = path.join(out, "templates", template.slug);
     await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(path.join(dir, "index.html"), renderTemplateViewerPage(templates, template));
+    await fs.writeFile(path.join(dir, "index.html"), renderTemplateViewerPage(templates, template, seo));
     const manifest = customizers.get(template.slug);
     if (manifest) {
       const customizerDir = path.join(out, "personalizar", template.slug);
       await fs.mkdir(customizerDir, { recursive: true });
-      await fs.writeFile(path.join(customizerDir, "index.html"), renderCustomizerPage(template, manifest));
+      await fs.writeFile(path.join(customizerDir, "index.html"), renderCustomizerPage(template, manifest, seo));
     }
     const enDir = path.join(out, "en", "templates", template.slug);
     await fs.mkdir(enDir, { recursive: true });
-    await fs.writeFile(path.join(enDir, "index.html"), renderTemplateViewerPage(templates, template, { lang: "en" }));
+    await fs.writeFile(path.join(enDir, "index.html"), renderTemplateViewerPage(templates, template, { ...seo, lang: "en" }));
   }
 
   const modulesDir = path.join(out, "customizer");
@@ -103,19 +104,14 @@ export async function buildStatic({ outDir = "dist" } = {}) {
   await Promise.all(customizerModules.map(file =>
     fs.copyFile(new URL(`./customizer/${file}`, import.meta.url), path.join(modulesDir, file))));
 
-  // Sem SITE_URL os canonicals seriam falsos: o site fica não indexável (ver docs/montra-i18n-seo.md).
-  const allowIndexing = isSiteUrlConfigured();
-  if (!allowIndexing) {
-    console.warn("[build-static] SITE_URL não definido: robots.txt com 'Disallow: /' e canonicals para " + siteUrl());
-  }
-  await fs.writeFile(path.join(out, "sitemap.xml"), renderSitemap(templates));
-  await fs.writeFile(path.join(out, "robots.txt"), renderRobots({ allowIndexing }));
+  await fs.writeFile(path.join(out, "sitemap.xml"), renderSitemap(templates, seo));
+  await fs.writeFile(path.join(out, "robots.txt"), renderRobots(seo));
 
   await fs.writeFile(path.join(out, "404.html"), renderNotFoundPage("Página não encontrada."));
   await fs.writeFile(path.join(out, "health.json"), JSON.stringify({ ok: true }));
 
   await fs.writeFile(path.join(out, "_redirects"), REDIRECTS);
-  await fs.writeFile(path.join(out, "_headers"), HEADERS);
+  await fs.writeFile(path.join(out, "_headers"), renderHeaders(seo));
 
   await fs.cp(srcDir, path.join(out, "src"), {
     recursive: true,
@@ -143,7 +139,7 @@ export async function buildStatic({ outDir = "dist" } = {}) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const outIndex = process.argv.indexOf("--out");
   const outDir = outIndex > -1 ? process.argv[outIndex + 1] : "dist";
-  buildStatic({ outDir }).catch((error) => {
+  buildStatic({ outDir, publicBuild: process.argv.includes("--public") }).catch((error) => {
     console.error(error.message);
     process.exit(1);
   });

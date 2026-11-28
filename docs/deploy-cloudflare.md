@@ -1,18 +1,19 @@
 # Deploy no Cloudflare Workers (Static Assets)
 
-Só assets estáticos: o `wrangler.jsonc` não tem `main`, por isso não há Worker script nem quota de invocações. O build é o mesmo do Vercel (`npm run build:static` → `dist/`).
+O Wrangler publica `dist/` como Workers Static Assets. A configuração mantém um Worker de produção e um Worker separado para previews de versões.
 
-## Passos (Workers Builds, sem tokens no GitHub)
-1. Dashboard Cloudflare → Workers & Pages → Create → Import a repository.
-2. Instalar a GitHub App da Cloudflare na organização, só para este repositório privado.
-3. Nome do Worker: `html-templates` (tem de ser igual ao `name` em `wrangler.jsonc`).
-4. Build command: `npm run build:static`. Deploy command: `npx wrangler@4 deploy`. Non-production branches: `npx wrangler@4 versions upload` (preview URL por PR). Root `/`. Variável `NODE_VERSION=22`.
-5. Se o Workers Builds tentar pnpm por causa de `packageManager`, usar como build command `npm ci && npm run build:static`.
-6. Production branch `main`. URL: `https://html-templates.<subdominio>.workers.dev`.
-7. Rollback: Deployments → Rollback. Domínio próprio é opcional.
-8. Não pôr `npm test` no build (o `pretest` instala o Chromium).
+## Workers Builds
 
-Localmente: `npm run build:static && npm run preview:cf` (porta 8787); `npm run smoke -- http://localhost:8787 --cloudflare`.
+1. Ligar o repositório ao Worker `html-templates` e escolher `main` como branch de produção. Usar a raiz `/` e Node 22.
+2. Deixar o Build command vazio se a instalação automática estiver ativa. Se for preciso escolher npm explicitamente, usar `npm ci` como Build command. Os comandos de publicação geram os assets uma vez.
+3. Em **Build variables**, definir `SITE_URL` com a origem HTTPS aprovada. Disponibilizar o mesmo valor ao build de previews para manter os metadados canónicos. Esta variável é lida pelo Node durante o build.
+4. Definir **Deploy command** da produção como `npm run deploy:cf`. O comando valida `SITE_URL`, recompila em modo público e publica com Version URLs desativados. Para um domínio próprio, configura esse domínio como única rota e desativa `workers.dev`. Se a origem aprovada for `workers.dev`, confirmar no Dashboard que o URL principal desse Worker coincide exatamente com `SITE_URL`.
+5. Criar o Worker `html-templates-preview` na mesma conta e ativar os Version URLs nesse Worker. Para o inicializar, correr `npm run build:static && npx wrangler@4 deploy --env preview` com o acesso de publicação aprovado. Definir **Non-production branch deploy command** como `npm run deploy:cf:preview`. Este comando gera um artefacto fechado e carrega uma versão no Worker de previews. A identidade usada pelo Workers Builds precisa de acesso aos dois Workers.
+6. Em **Settings → Domains & Routes**, validar que o Worker de produção só serve o host aprovado e que os Version URLs estão desativados. Para rollback, escolher uma versão do mesmo Worker e repetir o smoke.
+
+Os Version URLs do Cloudflare podem ser configurados por Worker. [Documentação dos Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/)
+
+Localmente, correr `npm run build:static && npm run preview:cf` e depois `npm run smoke -- http://localhost:8787 --cloudflare --mode=preview --canonical=http://localhost:4321`. Se o build local recebeu `SITE_URL`, passar essa origem ao smoke.
 
 ## Limites (plano Free)
 20 000 ficheiros e 25 MiB por ficheiro; `build:static` falha se excedidos (hoje ~577 ficheiros em `src/`, 8,3 MB, mais 46 ZIPs em `dist/downloads/`, ver `docs/distribuicao.md`). Pedidos a assets são gratuitos. Não ativar Workers Paid nem add-ons.
@@ -25,8 +26,15 @@ Localmente: `npm run build:static && npm run preview:cf` (porta 8787); `npm run 
 - Thumbnails: gerar localmente e fazer commit de `src/_thumbnails/` (como no guia Vercel).
 - Termos: o uso comercial no Free parece permitido; confirmar os termos atuais da Cloudflare (verificado só com conhecimento geral a 2026-11-28).
 
-## Estado da publicação
-Não publicado: não há credenciais Cloudflare nem acesso autorizado à organização GitHub neste Run. Seguir os passos acima e registar aqui o URL depois do smoke; fazer também QA manual em 390 px e 1440 px.
+## Verificação após publicação
 
-## SITE_URL e indexação
-Defina `SITE_URL` (Workers Builds → Variables, só na produção) com o domínio público. Sem ela, `robots.txt` bloqueia tudo (`Disallow: /`). Ver `docs/montra-i18n-seo.md`.
+Com as origens confirmadas, correr os dois comandos abaixo. `PUBLIC_ORIGIN` é a origem canónica aprovada. `PREVIEW_ORIGIN` é o URL de uma versão no Worker de previews.
+
+```sh
+npm run smoke -- "$PUBLIC_ORIGIN" --cloudflare --mode=public --canonical="$PUBLIC_ORIGIN"
+npm run smoke -- "$PREVIEW_ORIGIN" --cloudflare --mode=preview --canonical="$PUBLIC_ORIGIN"
+```
+
+Acrescentar `--alias=<origem>` ao smoke público para cada URL alternativo conhecido que deva estar desativado ou protegido. Confirmar a configuração de Version URLs no Dashboard e registar as origens, os IDs das versões e os resultados dos dois smokes.
+
+A origem aprovada e os URLs de versões publicadas ainda estão por confirmar.

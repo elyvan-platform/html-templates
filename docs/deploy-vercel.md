@@ -1,6 +1,6 @@
 # Deploy no Vercel (site estático)
 
-O Vercel serve um site 100% estático gerado por `npm run build:static` em `dist/`, com as mesmas funções de render (`scripts/showcase-lib.mjs`) usadas pelo servidor Node do Railway (`npm start`, inalterado). Os URLs são idênticos: `/`, `/templates/<slug>` (com ou sem barra final), `/src/<slug>/index.html`, `/downloads/<slug>.zip`, `/src/_thumbnails/…`, `/health` (rewrite para `health.json`) e 404 em pt-PT.
+O Vercel serve um site 100% estático gerado por `npm run build:static` em `dist/`, com as mesmas funções de render (`scripts/showcase-lib.mjs`) usadas pelo servidor Node do Railway (`npm start`). Os URLs são idênticos: `/`, `/templates/<slug>` (com ou sem barra final), `/src/<slug>/index.html`, `/downloads/<slug>.zip`, `/src/_thumbnails/…`, `/health` (rewrite para `health.json`) e 404 em pt-PT.
 
 Se forem criadas rotas novas no servidor, atualizar também `scripts/build-static.mjs`.
 
@@ -19,7 +19,7 @@ Não são gerados no Vercel (sem ImageMagick/Chromium). Após alterar um templat
 
 ## Verificação
 
-- `npm run smoke -- https://<projeto>.vercel.app` e o mesmo contra o Railway (`--skip-health` ao servir `dist` localmente sem rewrite).
+- `npm run smoke -- "$PREVIEW_ORIGIN" --mode=preview --canonical="$PUBLIC_ORIGIN"` com a mesma origem canónica fornecida em `SITE_URL`. Usar o mesmo modo contra o servidor Node.
 - Manual (390 px): montra, filtro, pesquisa, preview mobile/tablet/desktop, "Abrir site", anterior/seguinte, download do configurador Lume.
 
 ## Elegibilidade do plano
@@ -33,4 +33,4 @@ Não foi publicado: não há credenciais Vercel autorizadas. Seguir os passos ac
 Alternativa: ver [deploy-cloudflare.md](deploy-cloudflare.md) (Cloudflare Workers).
 
 ## SITE_URL e indexação
-Defina `SITE_URL` nas Environment Variables de Production com o domínio público. Sem ela, `robots.txt` bloqueia tudo (`Disallow: /`). Ver `docs/montra-i18n-seo.md`.
+O build do Vercel gera meta `noindex` e `robots.txt` com `Disallow: /`. Defina `SITE_URL` com a origem canónica aprovada para gerar os metadados corretos, incluindo nos previews. Ver [montra-i18n-seo.md](montra-i18n-seo.md).

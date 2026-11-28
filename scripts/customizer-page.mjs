@@ -1,6 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import { downloadLicenseLabel, escapeHtml, page, previewStage, stage } from "./showcase-lib.mjs";
-import { siteUrl } from "./site-config.mjs";
+import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
 
 const manifestDir = new URL("../distribution/customizer/", import.meta.url);
 export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "zip-core.mjs"];
@@ -34,11 +34,11 @@ ${image ? `<button type="button" data-remove="${escapeHtml(field.id)}" hidden>Re
 </div>`;
 }
 
-export function renderCustomizerPage(template, manifest) {
+export function renderCustomizerPage(template, manifest, { siteUrl = defaultSiteUrl() } = {}) {
   const lang = "pt-PT";
   const name = escapeHtml(manifest.title);
   return page({
-    lang, siteUrl: siteUrl(), ptPath: `/personalizar/${manifest.slug}/`,
+    lang, siteUrl, ptPath: `/personalizar/${manifest.slug}/`,
     title: `Personalizar ${manifest.title} | template.space`,
     description: "Edite o template no browser e descarregue a versão personalizada.",
     robots: "noindex", alternates: false,

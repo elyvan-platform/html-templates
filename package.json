@@ -15,8 +15,9 @@
     "thumbnails": "node scripts/capture-thumbnails.mjs",
     "pretest": "node scripts/ensure-qa-browser.mjs",
     "test:qa": "node scripts/ensure-qa-browser.mjs && node --test test/qa-browser.test.mjs",
-    "deploy:cf": "npx --yes wrangler@4 deploy",
-    "preview:cf": "npx --yes wrangler@4 dev"
+    "deploy:cf": "node scripts/deploy-cloudflare.mjs",
+    "preview:cf": "npx --yes wrangler@4 dev",
+    "deploy:cf:preview": "npm run build:static && npx --yes wrangler@4 versions upload --env preview"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.11.0",
