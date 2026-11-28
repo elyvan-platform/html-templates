@@ -5,11 +5,14 @@ import path from "node:path";
 import {
   listTemplateDirectories,
   renderNotFoundPage,
+  renderRobots,
+  renderSitemap,
   renderShowcasePage,
   renderTemplateViewerPage,
   rootDir,
   srcDir,
 } from "./showcase-lib.mjs";
+import { isSiteUrlConfigured } from "./site-config.mjs";
 import { buildTemplateZip } from "./template-package.mjs";
 
 const port = Number(process.env.PORT || 4321);
@@ -40,6 +43,31 @@ const server = http.createServer(async (request, response) => {
     if (pathname === "/") {
       const templates = await listTemplateDirectories();
       return sendHtml(response, 200, renderShowcasePage(templates));
+    }
+
+    if (pathname === "/en" || pathname === "/en/") {
+      const templates = await listTemplateDirectories();
+      return sendHtml(response, 200, renderShowcasePage(templates, { lang: "en" }));
+    }
+
+    if (pathname.startsWith("/en/templates/")) {
+      const slug = pathname.replace(/^\/en\/templates\//, "").replace(/\/+$/, "");
+      const templates = await listTemplateDirectories();
+      const currentTemplate = templates.find((template) => template.slug === slug);
+
+      if (!currentTemplate) {
+        return sendHtml(response, 404, renderNotFoundPage("Template not found.", { lang: "en" }));
+      }
+
+      return sendHtml(response, 200, renderTemplateViewerPage(templates, currentTemplate, { lang: "en" }));
+    }
+
+    if (pathname === "/robots.txt") {
+      return sendText(response, "text/plain; charset=utf-8", renderRobots({ allowIndexing: isSiteUrlConfigured() }));
+    }
+
+    if (pathname === "/sitemap.xml") {
+      return sendText(response, "application/xml; charset=utf-8", renderSitemap(await listTemplateDirectories()));
     }
 
     if (pathname.startsWith("/templates/")) {
@@ -94,6 +122,11 @@ server.listen(port, host, () => {
   console.log(`[showcase] server running at http://${host}:${server.address().port}`);
 });
 
+function sendText(response, contentType, body) {
+  response.writeHead(200, { "content-type": contentType });
+  response.end(body);
+}
+
 function sendHtml(response, statusCode, html) {
   response.writeHead(statusCode, { "content-type": "text/html; charset=utf-8" });
   response.end(html);
@@ -132,6 +165,7 @@ async function serveStaticFile(pathname, response) {
   response.writeHead(200, {
     "content-type": contentType,
     "content-length": fileStat.size,
+    "x-robots-tag": "noindex",
   });
 
   createReadStream(absolutePath).pipe(response);

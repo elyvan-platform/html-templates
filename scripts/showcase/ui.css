@@ -25,3 +25,6 @@
 
 .card-actions .download-action{color:var(--accent)}
 .license-note{color:var(--muted);font-size:13px;margin:0 0 20px}
+
+.topbar-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}.lang-switch{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px}.lang-switch:hover{border-color:var(--accent)}.template-description{max-width:720px;color:var(--muted)}
+@media(max-width:650px){.topbar-controls{gap:8px 12px}}

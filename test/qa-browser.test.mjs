@@ -130,7 +130,7 @@ test('QA: accessibility, keyboard and local link integrity', { timeout: 180000 }
     });
     await t.test('local href, anchors, src, srcset and CSS assets', async () => {
       const { checkLinks } = await import('./qa/links.mjs');
-      await checkLinks(page, context.request, base, ['/', ...templateRoutes, ...templateRoutes.map(r => `/templates/${r.split('/')[2]}`)]);
+      await checkLinks(page, context.request, base, ['/', '/en/', '/en/templates/cafe-aurora', ...templateRoutes, ...templateRoutes.map(r => `/templates/${r.split('/')[2]}`)]);
     });
   } finally {
     await browser?.close();

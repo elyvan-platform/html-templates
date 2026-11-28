@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
+import { DEFAULT_LANG, areaLabel, clientStrings, localPath, normalizeLang, t, templateDescription } from "./showcase/i18n.mjs";
 import { THUMBNAIL_DIR, THUMBNAIL_SIZE, THUMBNAIL_WIDTHS } from "./thumbnail-lib.mjs";
 
 export const rootDir = process.cwd();
@@ -185,20 +187,54 @@ export function templateArea(template) {
   return groups.find(([, pattern]) => pattern.test(value))?.[0] || 'Outras áreas';
 }
 
-function page(title, body) {
-  return `<!DOCTYPE html>
-<html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title><meta name="description" content="Descubra templates para a sua área e explore cada detalhe em mobile, tablet e desktop.">
-<style>${styles}</style>
-<script>try{const t=localStorage.getItem('showcase-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
-</head><body><a class="skip-link" href="#main">Saltar para o conteúdo</a><div class="shell">
-<header class="topbar"><a class="brand" href="/" aria-label="template.space — Montra de templates — início"><span class="brand-mark" aria-hidden="true">✦</span>template.space</a>
-<label class="theme-control" for="theme">Aparência <select id="theme"><option value="system" selected>Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></header>
-${body}
-<footer class="footer"><span>template.space / Uma ideia. Infinitas possibilidades.</span><span>Explore. Experimente. Imagine.</span></footer></div><script>${clientScript}</script></body></html>`;
+// Cuts at a word boundary near `max` characters, for meta descriptions.
+export function truncateDescription(text, max = 160) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const boundary = cut.lastIndexOf(' ');
+  return `${(boundary > max * 0.6 ? cut.slice(0, boundary) : cut).replace(/[\s,;:.—-]+$/, '')}…`;
 }
 
-export function renderThumbnail(template, index = 0) {
+const SITE_NAME = 'template.space';
+
+// Canonical paths (always with trailing slash, the final URL on Cloudflare) for a Portuguese path.
+const canonicalPath = (lang, ptPath) => {
+  const target = localPath(lang, ptPath);
+  return target.endsWith('/') ? target : `${target}/`;
+};
+
+// meta: { lang, siteUrl, title, description, ptPath, image?, imageAlt?, robots? }
+function page(meta, body) {
+  const lang = normalizeLang(meta.lang);
+  const site = meta.siteUrl;
+  const canonical = `${site}${canonicalPath(lang, meta.ptPath)}`;
+  const urlFor = code => `${site}${canonicalPath(code, meta.ptPath)}`;
+  const description = escapeHtml(truncateDescription(meta.description));
+  const title = escapeHtml(meta.title);
+  const og = (property, content) => `<meta property="${property}" content="${escapeHtml(content)}">`;
+  const otherLang = lang === 'en' ? DEFAULT_LANG : 'en';
+  const image = meta.image
+    ? `${og('og:image', `${site}${meta.image}`)}${og('og:image:width', String(THUMBNAIL_SIZE.width))}${og('og:image:height', String(THUMBNAIL_SIZE.height))}${og('og:image:alt', meta.imageAlt || meta.title)}`
+    : '';
+  const locales = { 'pt-PT': 'pt_PT', en: 'en_GB' };
+  return `<!DOCTYPE html>
+<html lang="${t(lang, 'htmlLang')}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${title}</title><meta name="description" content="${description}">
+<meta name="robots" content="index,follow"><link rel="canonical" href="${escapeHtml(canonical)}">
+<link rel="alternate" hreflang="pt-PT" href="${escapeHtml(urlFor('pt-PT'))}"><link rel="alternate" hreflang="en" href="${escapeHtml(urlFor('en'))}"><link rel="alternate" hreflang="x-default" href="${escapeHtml(urlFor('pt-PT'))}">
+${og('og:type', 'website')}${og('og:site_name', SITE_NAME)}${og('og:title', meta.title)}${og('og:description', truncateDescription(meta.description))}${og('og:url', canonical)}${og('og:locale', locales[lang])}${og('og:locale:alternate', locales[otherLang])}${image}<meta name="twitter:card" content="${meta.image ? 'summary_large_image' : 'summary'}">
+<style>${styles}</style>
+<script>try{const t=localStorage.getItem('showcase-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
+</head><body><a class="skip-link" href="#main">${t(lang, 'skip')}</a><div class="shell">
+<header class="topbar"><a class="brand" href="${localPath(lang, '/')}" aria-label="${escapeHtml(t(lang, 'brandAria'))}"><span class="brand-mark" aria-hidden="true">✦</span>template.space</a>
+<div class="topbar-controls"><a class="lang-switch" href="${escapeHtml(canonicalPath(otherLang, meta.ptPath))}" hreflang="${t(otherLang, 'htmlLang')}" lang="${t(otherLang, 'htmlLang')}" aria-label="${escapeHtml(t(otherLang, 'langSwitchName'))}">${t(otherLang, 'langSwitchLabel')}</a>
+<label class="theme-control" for="theme">${t(lang, 'appearance')} <select id="theme"><option value="system" selected>${t(lang, 'system')}</option><option value="light">${t(lang, 'light')}</option><option value="dark">${t(lang, 'dark')}</option></select></label></div></header>
+${body}
+<footer class="footer"><span>${t(lang, 'footerLeft')}</span><span>${t(lang, 'footerRight')}</span></footer></div><script type="application/json" id="ui-strings">${JSON.stringify(clientStrings(lang)).replace(/</g, '\\u003c')}</script><script>${clientScript}</script></body></html>`;
+}
+
+export function renderThumbnail(template, index = 0, lang = DEFAULT_LANG) {
   const name = escapeHtml(template.name);
   const fallback = `<span class="thumb-fallback" aria-hidden="true">${name}</span>`;
   if (!template.thumbnail) {
@@ -208,53 +244,102 @@ export function renderThumbnail(template, index = 0) {
   const sizes = '(max-width: 650px) 100vw, (max-width: 1100px) 50vw, 460px';
   // The first row is above the fold on desktop: load it eagerly and let the browser lazy-load the rest natively.
   const loading = index < 3 ? 'loading="eager"' + (index === 0 ? ' fetchpriority="high"' : '') : 'loading="lazy"';
-  return `<span class="thumb-frame">${fallback}<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img class="thumbnail" src="${escapeHtml(template.thumbnail)}-${Math.min(...THUMBNAIL_WIDTHS)}.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="${THUMBNAIL_SIZE.width}" height="${THUMBNAIL_SIZE.height}" alt="Pré-visualização da página inicial de ${name}" ${loading} decoding="async"></picture></span>`;
+  return `<span class="thumb-frame">${fallback}<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img class="thumbnail" src="${escapeHtml(template.thumbnail)}-${Math.min(...THUMBNAIL_WIDTHS)}.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="${THUMBNAIL_SIZE.width}" height="${THUMBNAIL_SIZE.height}" alt="${t(lang, 'thumbAlt', { name })}" ${loading} decoding="async"></picture></span>`;
 }
 
-function previewStage() {
-  return `<div class="devices" role="group" aria-label="Dispositivo de preview">
+function previewStage(lang) {
+  return `<div class="devices" role="group" aria-label="${t(lang, 'previewDevice')}">
 ${[['mobile','Mobile'],['tablet','Tablet'],['desktop','Desktop']].map(([key,label]) => `<button type="button" data-device="${key}" aria-pressed="${key === 'desktop'}">${label}</button>`).join('')}
 </div>`;
 }
-function stage(href = 'about:blank', name = '') {
-  return `<section class="preview-stage" aria-label="Simulação do template"><p class="viewport-label" id="viewport-label" aria-live="polite"></p><div class="frame-wrap"><iframe class="device-frame" id="device-frame" src="${escapeHtml(href)}" title="Preview de ${escapeHtml(name)}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div></section>`;
+function stage(lang, href = 'about:blank', name = '') {
+  return `<section class="preview-stage" aria-label="${t(lang, 'simulation')}"><p class="viewport-label" id="viewport-label" aria-live="polite"></p><div class="frame-wrap"><iframe class="device-frame" id="device-frame" src="${escapeHtml(href)}" title="${escapeHtml(t(lang, 'iframeTitle', { name }))}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div></section>`;
 }
 
-export function renderShowcasePage(templates) {
-  const areas = [...new Set(templates.map(templateArea))].sort((a,b) => a.localeCompare(b,'pt'));
+// The thumbnail's widest JPG is the Open Graph image: crawlers do not reliably support AVIF/WebP.
+const ogImage = template => template?.thumbnail ? `${template.thumbnail}-${Math.max(...THUMBNAIL_WIDTHS)}.jpg` : null;
+
+export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl() } = {}) {
+  lang = normalizeLang(lang);
+  const sortLocale = t(lang, 'sortLocale');
+  const areas = [...new Set(templates.map(templateArea))].map(pt => [pt, areaLabel(pt, lang)]).sort((a, b) => a[1].localeCompare(b[1], sortLocale));
   const ordered = [...templates].sort((a, b) => a.name.localeCompare(b.name, 'pt') || a.slug.localeCompare(b.slug, 'en'));
   const renderCard = (template, index) => {
-    const name = escapeHtml(template.name), href = escapeHtml(template.href), area = escapeHtml(templateArea(template));
+    const name = escapeHtml(template.name), href = escapeHtml(template.href), areaPt = templateArea(template), area = escapeHtml(areaLabel(areaPt, lang));
+    const description = templateDescription(template, lang);
+    const copy = description.text ? escapeHtml(description.text) : t(lang, 'defaultCopy');
+    const copyAttrs = description.fallback ? ' lang="pt-PT"' : '';
+    const search = [template.name, areaLabel(areaPt, lang), areaPt, description.text].join(' ');
     const preview = `data-preview data-href="${href}" data-name="${name}"`;
-    return `<article class="template-card" data-area="${area}" data-name="${name}" data-slug="${escapeHtml(template.slug)}" data-search="${escapeHtml([template.name, templateArea(template), template.description || ''].join(' '))}">
-<button type="button" class="template-preview" ${preview}>${renderThumbnail(template, index)}<span class="preview-tag">Explorar template ↗<span class="sr-only"> ${name}</span></span></button>
-<div class="template-body">${template.featured === true ? '<span class="featured-badge">Em destaque</span>' : ''}<p class="template-kicker">${area}</p><h2>${name}</h2><p class="template-copy">${escapeHtml(template.description || 'Explore este template e descubra uma nova possibilidade para o seu projeto.')}</p>
-<div class="selection-actions"><button type="button" data-favorite aria-pressed="false">♡ Favorito</button><button type="button" data-compare aria-pressed="false">Comparar</button></div><div class="card-actions"><a href="${href}" target="_blank" rel="noopener">Abrir site ↗</a><a href="${escapeHtml(`/downloads/${template.slug}.zip`)}" download class="download-action">Descarregar ZIP<span class="sr-only"> ${name}</span></a><button type="button" class="preview-action" ${preview} aria-label="Preview → ${name}">Preview →</button></div></div></article>`;
+    return `<article class="template-card" data-area="${area}" data-name="${name}" data-slug="${escapeHtml(template.slug)}" data-search="${escapeHtml(search)}">
+<button type="button" class="template-preview" ${preview}>${renderThumbnail(template, index, lang)}<span class="preview-tag">${t(lang, 'explore')}<span class="sr-only"> ${name}</span></span></button>
+<div class="template-body">${template.featured === true ? `<span class="featured-badge">${t(lang, 'featured')}</span>` : ''}<p class="template-kicker">${area}</p><h2>${name}</h2><p class="template-copy"${copyAttrs}>${copy}</p>
+<div class="selection-actions"><button type="button" data-favorite aria-pressed="false">${t(lang, 'favoriteBtn')}</button><button type="button" data-compare aria-pressed="false">${t(lang, 'compareBtn')}</button></div><div class="card-actions"><a href="${href}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><a href="${escapeHtml(`/downloads/${template.slug}.zip`)}" download class="download-action">${t(lang, 'downloadZip')}<span class="sr-only"> ${name}</span></a><button type="button" class="preview-action" ${preview} aria-label="${escapeHtml(t(lang, 'previewAria', { name: template.name }))}">${t(lang, 'previewBtn')}</button></div></div></article>`;
   };
   const featured = ordered.filter(template => template.featured === true);
   const regular = ordered.filter(template => template.featured !== true);
-  return page('Montra de Templates', `<main id="main"><section class="hero"><p class="eyebrow">Uma nova perspetiva digital</p><h1>O próximo passo da sua marca começa <span>aqui.</span></h1><p class="hero-copy">Design com personalidade, para cada ideia. Descubra o seu template e experimente-o em qualquer ecrã.</p><div class="hero-bottom"><span class="collection-label">Coleção / ${String(templates.length).padStart(2,'0')} templates</span><span class="results"><span class="status-dot"></span>Prontos para explorar</span></div></section>
-<section class="catalogue" aria-label="Coleção de templates"><div class="selection-bar"><button type="button" id="favorites-view" aria-pressed="false">Favoritos</button><button type="button" id="open-comparison">Comparar (0/3)</button><button type="button" id="clear-comparison">Limpar comparação</button><span id="selection-status" role="status">Selecione 2 ou 3 templates para comparar.</span></div><section id="comparison" hidden aria-labelledby="comparison-title"><h2 id="comparison-title" tabindex="-1">Comparação de templates</h2><p>Remova um template e regresse ao catálogo para o substituir. Pode comparar até 3.</p><div id="comparison-items" class="comparison-items"></div><button type="button" id="back-catalogue">Regressar ao catálogo</button></section><div id="catalogue-controls"><div class="toolbar"><label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Pesquisar templates…" aria-label="Pesquisar templates"></label><label class="sort-control" for="sort">Ordenar por <select id="sort"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option></select></label><span class="results" id="result-count" role="status">${templates.length} de ${templates.length} templates</span></div>
-<div class="mobile-area-filter"><label for="area-select">Filtrar por área</label><select id="area-select"><option value="all">Todas as áreas</option>${areas.map(area => `<option value="${escapeHtml(area)}">${escapeHtml(area)}</option>`).join('')}</select></div>
-<div class="filters" role="group" aria-label="Filtrar por área"><button type="button" data-filter="all" aria-pressed="true">Todas as áreas</button>${areas.map(area => `<button type="button" data-filter="${escapeHtml(area)}" aria-pressed="false">${escapeHtml(area)}</button>`).join('')}</div>
-<section id="featured-section" aria-labelledby="featured-title" ${featured.length ? '' : 'hidden'}><h2 id="featured-title" class="section-title">Em destaque</h2><div class="templates-grid" id="featured-grid">${featured.map(renderCard).join('')}</div></section><section id="catalogue-section" aria-labelledby="catalogue-title" ${regular.length ? '' : 'hidden'}><h2 id="catalogue-title" class="section-title">Todos os templates</h2><div class="templates-grid" id="catalogue-grid">${regular.map((template, index) => renderCard(template, index + featured.length)).join('')}</div></section><div class="empty-state" id="no-results" ${templates.length ? 'hidden' : ''}><h2>Nenhum template encontrado</h2><p>Experimente outra pesquisa ou explore todas as áreas.</p><button type="button" id="reset-filters">Limpar filtros</button></div></div></section></main>
-<dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title"><div class="preview-toolbar"><h2 class="preview-title" id="preview-title">Preview</h2>${previewStage()}<div class="preview-links"><a id="preview-direct" href="#" target="_blank" rel="noopener">Abrir site ↗</a><button type="button" id="close-preview" aria-label="Fechar × preview">Fechar ×</button></div></div>${stage()}</dialog>`);
+  const heroTemplate = featured.find(template => template.thumbnail) || ordered.find(template => template.thumbnail);
+  const meta = {
+    lang, siteUrl, ptPath: '/', title: t(lang, 'homeTitle'), description: t(lang, 'homeDescription'),
+    image: ogImage(heroTemplate), imageAlt: heroTemplate ? t(lang, 'thumbAlt', { name: heroTemplate.name }) : '',
+  };
+  return page(meta, `<main id="main"><section class="hero"><p class="eyebrow">${t(lang, 'heroEyebrow')}</p><h1>${t(lang, 'heroTitle')}</h1><p class="hero-copy">${t(lang, 'heroCopy')}</p><div class="hero-bottom"><span class="collection-label">${t(lang, 'collection', { count: String(templates.length).padStart(2,'0') })}</span><span class="results"><span class="status-dot"></span>${t(lang, 'ready')}</span></div></section>
+<section class="catalogue" aria-label="${t(lang, 'catalogueLabel')}"><div class="selection-bar"><button type="button" id="favorites-view" aria-pressed="false">${t(lang, 'favorites')}</button><button type="button" id="open-comparison">${t(lang, 'compareCount')}</button><button type="button" id="clear-comparison">${t(lang, 'clearComparison')}</button><span id="selection-status" role="status">${t(lang, 'selectStatus')}</span></div><section id="comparison" hidden aria-labelledby="comparison-title"><h2 id="comparison-title" tabindex="-1">${t(lang, 'comparisonTitle')}</h2><p>${t(lang, 'comparisonCopy')}</p><div id="comparison-items" class="comparison-items"></div><button type="button" id="back-catalogue">${t(lang, 'backCatalogue')}</button></section><div id="catalogue-controls"><div class="toolbar"><label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="${t(lang, 'searchPlaceholder')}" aria-label="${t(lang, 'searchLabel')}"></label><label class="sort-control" for="sort">${t(lang, 'sortBy')} <select id="sort"><option value="az">${t(lang, 'sortAz')}</option><option value="za">${t(lang, 'sortZa')}</option></select></label><span class="results" id="result-count" role="status">${clientStrings(lang).count.replace('{count}', templates.length).replace('{total}', templates.length)}</span></div>
+<div class="mobile-area-filter"><label for="area-select">${t(lang, 'filterArea')}</label><select id="area-select"><option value="all">${t(lang, 'allAreas')}</option>${areas.map(([, label]) => `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`).join('')}</select></div>
+<div class="filters" role="group" aria-label="${t(lang, 'filterArea')}"><button type="button" data-filter="all" aria-pressed="true">${t(lang, 'allAreas')}</button>${areas.map(([, label]) => `<button type="button" data-filter="${escapeHtml(label)}" aria-pressed="false">${escapeHtml(label)}</button>`).join('')}</div>
+<section id="featured-section" aria-labelledby="featured-title" ${featured.length ? '' : 'hidden'}><h2 id="featured-title" class="section-title">${t(lang, 'featured')}</h2><div class="templates-grid" id="featured-grid">${featured.map(renderCard).join('')}</div></section><section id="catalogue-section" aria-labelledby="catalogue-title" ${regular.length ? '' : 'hidden'}><h2 id="catalogue-title" class="section-title">${t(lang, 'allTemplates')}</h2><div class="templates-grid" id="catalogue-grid">${regular.map((template, index) => renderCard(template, index + featured.length)).join('')}</div></section><div class="empty-state" id="no-results" ${templates.length ? 'hidden' : ''}><h2>${t(lang, 'noResultsTitle')}</h2><p>${t(lang, 'noResultsCopy')}</p><button type="button" id="reset-filters">${t(lang, 'resetFilters')}</button></div></div></section></main>
+<dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title"><div class="preview-toolbar"><h2 class="preview-title" id="preview-title">${t(lang, 'preview')}</h2>${previewStage(lang)}<div class="preview-links"><a id="preview-direct" href="#" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><button type="button" id="close-preview" aria-label="${t(lang, 'closeAria')}">${t(lang, 'close')}</button></div></div>${stage(lang)}</dialog>`);
 }
 
-export function renderTemplateViewerPage(templates, currentTemplate) {
+export function renderTemplateViewerPage(templates, currentTemplate, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl() } = {}) {
+  lang = normalizeLang(lang);
   const index = templates.findIndex(template => template.slug === currentTemplate.slug);
   const previous = templates[(index - 1 + templates.length) % templates.length];
   const next = templates[(index + 1) % templates.length];
-  return page(`${currentTemplate.name} | Preview`, `<main id="main" class="viewer-shell"><a href="/">← Voltar à montra</a><p class="eyebrow">${escapeHtml(templateArea(currentTemplate))}</p><h1>${escapeHtml(currentTemplate.name)}</h1><nav class="viewer-nav" aria-label="Navegação entre templates"><a class="button" href="${escapeHtml(previous.viewerHref)}">← Anterior</a><a class="button" href="${escapeHtml(next.viewerHref)}">Seguinte →</a><a class="button" href="${escapeHtml(currentTemplate.href)}" target="_blank" rel="noopener">Abrir site ↗</a><a class="button" href="${escapeHtml(`/downloads/${currentTemplate.slug}.zip`)}" download>Descarregar ZIP</a></nav><p class="license-note">Licença: ${escapeHtml(downloadLicenseLabel)} — ver LICENSE.txt no ZIP.</p><div class="preview-toolbar"><span>Explore em diferentes ecrãs</span>${previewStage()}</div>${stage(currentTemplate.href,currentTemplate.name)}</main>`);
+  const viewerLink = template => lang === 'en' ? `/en${template.viewerHref}` : template.viewerHref;
+  const area = areaLabel(templateArea(currentTemplate), lang);
+  const description = templateDescription(currentTemplate, lang);
+  const meta = {
+    lang, siteUrl, ptPath: `/templates/${currentTemplate.slug}/`,
+    title: t(lang, 'templateTitle', { name: currentTemplate.name, area }),
+    description: description.text || t(lang, 'defaultCopy'),
+    image: ogImage(currentTemplate), imageAlt: t(lang, 'thumbAlt', { name: currentTemplate.name }),
+  };
+  const licenseLabel = lang === 'en' ? 'all rights reserved' : downloadLicenseLabel;
+  const copy = description.text ? `<p class="template-description"${description.fallback ? ' lang="pt-PT"' : ''}>${escapeHtml(description.text)}</p>` : '';
+  const note = t(lang, 'contentNote') ? `<p class="license-note">${t(lang, 'contentNote')}</p>` : '';
+  return page(meta, `<main id="main" class="viewer-shell"><a href="${localPath(lang, '/')}">${t(lang, 'backToShowcase')}</a><p class="eyebrow">${escapeHtml(area)}</p><h1>${escapeHtml(currentTemplate.name)}</h1>${copy}${note}<nav class="viewer-nav" aria-label="${t(lang, 'viewerNav')}"><a class="button" href="${escapeHtml(viewerLink(previous))}">${t(lang, 'prev')}</a><a class="button" href="${escapeHtml(viewerLink(next))}">${t(lang, 'next')}</a><a class="button" href="${escapeHtml(currentTemplate.href)}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><a class="button" href="${escapeHtml(`/downloads/${currentTemplate.slug}.zip`)}" download>${t(lang, 'downloadZip')}</a></nav><p class="license-note">${t(lang, 'license', { label: escapeHtml(licenseLabel) })}</p><div class="preview-toolbar"><span>${t(lang, 'explorePrompt')}</span>${previewStage(lang)}</div>${stage(lang, currentTemplate.href, currentTemplate.name)}</main>`);
 }
 
-export function renderNotFoundPage(message) {
+const xmlEscape = value => escapeHtml(value);
+
+export function renderSitemap(templates, { siteUrl = defaultSiteUrl() } = {}) {
+  const entry = ptPath => {
+    const links = [['pt-PT', 'pt-PT'], ['en', 'en'], ['x-default', 'pt-PT']]
+      .map(([hreflang, lang]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${xmlEscape(siteUrl + canonicalPath(lang, ptPath))}"/>`).join('');
+    return ['pt-PT', 'en'].map(lang => `<url><loc>${xmlEscape(siteUrl + canonicalPath(lang, ptPath))}</loc>${links}</url>`).join('\n');
+  };
+  const paths = ['/', ...templates.map(template => `/templates/${template.slug}/`)];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${paths.map(entry).join('\n')}
+</urlset>
+`;
+}
+
+export function renderRobots({ siteUrl = defaultSiteUrl(), allowIndexing = true } = {}) {
+  if (!allowIndexing) return 'User-agent: *\nDisallow: /\n';
+  return `User-agent: *\nAllow: /\nDisallow: /downloads/\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
+}
+
+export function renderNotFoundPage(message, { lang = DEFAULT_LANG } = {}) {
   return `<!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="${t(lang, 'htmlLang')}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Not Found</title>
+  <meta name="robots" content="noindex">
   <style>
     body {
       margin: 0;
@@ -283,7 +368,7 @@ export function renderNotFoundPage(message) {
 <body>
   <main>
     <h1>${message}</h1>
-    <p><a href="/">Voltar à montra</a></p>
+    <p><a href="${localPath(lang, '/')}">${t(lang, 'backHome')}</a></p>
   </main>
 </body>
 </html>`;

@@ -27,3 +27,6 @@ Localmente: `npm run build:static && npm run preview:cf` (porta 8787); `npm run 
 
 ## Estado da publicação
 Não publicado: não há credenciais Cloudflare nem acesso autorizado à organização GitHub neste Run. Seguir os passos acima e registar aqui o URL depois do smoke; fazer também QA manual em 390 px e 1440 px.
+
+## SITE_URL e indexação
+Defina `SITE_URL` (Workers Builds → Variables, só na produção) com o domínio público. Sem ela, `robots.txt` bloqueia tudo (`Disallow: /`). Ver `docs/montra-i18n-seo.md`.

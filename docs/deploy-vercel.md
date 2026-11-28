@@ -31,3 +31,6 @@ O plano **Hobby** é gratuito mas restrito a uso pessoal/não comercial (Fair Us
 Não foi publicado: não há credenciais Vercel autorizadas. Seguir os passos acima e registar o URL depois do smoke test.
 
 Alternativa: ver [deploy-cloudflare.md](deploy-cloudflare.md) (Cloudflare Workers).
+
+## SITE_URL e indexação
+Defina `SITE_URL` nas Environment Variables de Production com o domínio público. Sem ela, `robots.txt` bloqueia tudo (`Disallow: /`). Ver `docs/montra-i18n-seo.md`.

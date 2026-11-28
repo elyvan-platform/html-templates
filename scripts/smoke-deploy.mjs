@@ -65,7 +65,20 @@ for (const slug of slugs) {
   }
 }
 
-for (const p of ["/templates/nao-existe", "/nao-existe"]) {
+check(/rel="canonical"/.test(home.body) && /hreflang="en"/.test(home.body), "/ sem canonical/hreflang");
+const en = await get("/en/");
+check(en.response.status === 200 && /<html lang="en"/.test(en.body), "/en/ não responde 200 com lang=en");
+for (const p of ["/robots.txt", "/sitemap.xml"]) {
+  const res = await get(p);
+  check(res.response.status === 200, `${p} não responde 200`);
+  if (p === "/sitemap.xml") check(res.body.includes("/en/templates/"), "sitemap sem /en/templates/");
+}
+for (const slug of slugs) {
+  const page = await get(`/en/templates/${slug}/`);
+  check(page.response.status === 200 && page.body.includes(`src="/src/${slug}/index.html"`), `/en/templates/${slug}/ inválido`);
+}
+
+for (const p of ["/templates/nao-existe", "/nao-existe", "/en/nao-existe"]) {
   const page = await get(p);
   check(page.response.status === 404 && page.type.includes("text/html"), `${p} deveria ser 404 HTML`);
 }

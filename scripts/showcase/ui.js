@@ -26,6 +26,19 @@ document.querySelectorAll('.thumbnail').forEach(image => {
   if (image.complete && image.naturalWidth === 0) markMissing(image);
 });
 let area = 'all';
+const defaultStrings = {
+  count: '{count} de {total} templates', favorite: 'Favorito', favoriteAdd: 'Adicionar aos favoritos: {name}', favoriteRemove: 'Remover dos favoritos: {name}',
+  compare: 'Comparar', compareAria: 'Comparar: {name}', favoritesCount: 'Favoritos ({count})', compareCount: 'Comparar ({count}/3)', area: 'Área: {area}',
+  label: 'Label: {label}', labelNone: 'Label: —', remove: 'Remover', removeAria: 'Remover {name} da comparação', comparisonEmpty: 'Ainda não há templates para comparar.',
+  noFavoritesTitle: 'Ainda não tem favoritos', noFavoritesCopy: 'Marque templates com ♡ para os guardar aqui.', noResultsTitle: 'Nenhum template encontrado',
+  noResultsCopy: 'Experimente outra pesquisa ou explore todas as áreas.', limit: 'Limite de 3 templates. Remova um para adicionar outro.',
+  select: 'Selecione 2 ou 3 templates para comparar.', cleared: 'Comparação limpa.', previewOf: 'Preview de {name}',
+};
+let pageStrings = null;
+try { pageStrings = JSON.parse(document.querySelector('#ui-strings')?.textContent || 'null'); } catch {}
+const ui = { ...defaultStrings, ...pageStrings };
+const text = (key, vars = {}) => ui[key].replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''));
+const sortLocale = (document.documentElement?.lang || 'pt').slice(0, 2);
 let favoritesOnly = false;
 let favorites = new Set();
 const search = document.querySelector('#search');
@@ -38,13 +51,13 @@ function filterCards() {
     card.hidden = (favoritesOnly && !favorites.has(card.dataset.slug)) || (area !== 'all' && card.dataset.area !== area) || !normalize(card.dataset.search).includes(query);
     if (!card.hidden) count++;
   }
-  document.querySelector('#result-count').textContent = `${count} de ${cards.length} templates`;
+  document.querySelector('#result-count').textContent = text('count', { count, total: cards.length });
   document.querySelector('#no-results').hidden = count !== 0;
   for (const id of ['featured', 'catalogue']) {
     const section = document.querySelector(`#${id}-section`);
     const grid = document.querySelector(`#${id}-grid`);
     const sorted = [...grid.children].sort((a, b) => {
-      const byName = a.dataset.name.localeCompare(b.dataset.name, 'pt');
+      const byName = a.dataset.name.localeCompare(b.dataset.name, sortLocale);
       return (sort.value === 'za' ? -byName : byName) || a.dataset.slug.localeCompare(b.dataset.slug, 'en');
     });
     sorted.forEach(card => grid.appendChild(card));
@@ -87,37 +100,37 @@ if (document.querySelector('#favorites-view')) {
       const compare = card.querySelector('[data-compare]');
       const isFav = favorites.has(card.dataset.slug), isSelected = selected.includes(card.dataset.slug);
       fav.setAttribute('aria-pressed', String(isFav));
-      fav.textContent = isFav ? '♥ Favorito' : '♡ Favorito';
-      fav.setAttribute('aria-label', `${isFav ? 'Remover dos' : 'Adicionar aos'} favoritos: ${card.dataset.name}`);
+      fav.textContent = `${isFav ? '♥' : '♡'} ${ui.favorite}`;
+      fav.setAttribute('aria-label', text(isFav ? 'favoriteRemove' : 'favoriteAdd', { name: card.dataset.name }));
       compare.setAttribute('aria-pressed', String(isSelected));
-      compare.textContent = isSelected ? '✓ Comparar' : 'Comparar';
-      compare.setAttribute('aria-label', `Comparar: ${card.dataset.name}`);
+      compare.textContent = isSelected ? `✓ ${ui.compare}` : ui.compare;
+      compare.setAttribute('aria-label', text('compareAria', { name: card.dataset.name }));
     }
-    favoriteView.textContent = `Favoritos (${favorites.size})`;
+    favoriteView.textContent = text('favoritesCount', { count: favorites.size });
     favoriteView.setAttribute('aria-pressed', String(favoritesOnly));
-    open.textContent = `Comparar (${selected.length}/3)`;
+    open.textContent = text('compareCount', { count: selected.length });
     open.disabled = selected.length < 2;
     items.replaceChildren();
     for (const id of selected) {
       const card = valid.get(id), column = document.createElement('article');
       column.className = 'comparison-item';
       const heading = document.createElement('h3'); heading.textContent = card.dataset.name;
-      const area = document.createElement('p'); area.textContent = `Área: ${card.dataset.area}`;
+      const area = document.createElement('p'); area.textContent = text('area', { area: card.dataset.area });
       const description = document.createElement('p'); description.textContent = card.querySelector('.template-copy').textContent;
       const badge = card.querySelector('.featured-badge');
-      const label = document.createElement('p'); label.textContent = badge ? `Label: ${badge.textContent}` : 'Label: —';
+      const label = document.createElement('p'); label.textContent = badge ? text('label', { label: badge.textContent }) : ui.labelNone;
       const link = card.querySelector('.card-actions a').cloneNode(true);
       const preview = card.querySelector('.preview-action').cloneNode(true);
-      const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = 'Remover'; remove.setAttribute('aria-label', `Remover ${card.dataset.name} da comparação`);
+      const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = ui.remove; remove.setAttribute('aria-label', text('removeAria', { name: card.dataset.name }));
       remove.addEventListener('click', () => { selected = selected.filter(item => item !== id); save(); render(); document.querySelector('#comparison-title').focus(); });
       column.append(heading, area, description, label, link, preview, remove); items.append(column);
     }
-    if (!selected.length) { const empty = document.createElement('p'); empty.textContent = 'Ainda não há templates para comparar.'; items.append(empty); }
+    if (!selected.length) { const empty = document.createElement('p'); empty.textContent = ui.comparisonEmpty; items.append(empty); }
     filterCards();
     const emptyTitle = document.querySelector('#no-results h2');
     const emptyCopy = document.querySelector('#no-results p');
-    emptyTitle.textContent = favoritesOnly && !favorites.size ? 'Ainda não tem favoritos' : 'Nenhum template encontrado';
-    emptyCopy.textContent = favoritesOnly && !favorites.size ? 'Marque templates com ♡ para os guardar aqui.' : 'Experimente outra pesquisa ou explore todas as áreas.';
+    emptyTitle.textContent = favoritesOnly && !favorites.size ? ui.noFavoritesTitle : ui.noResultsTitle;
+    emptyCopy.textContent = favoritesOnly && !favorites.size ? ui.noFavoritesCopy : ui.noResultsCopy;
   }
   for (const card of cards) {
     const id = card.dataset.slug;
@@ -125,14 +138,14 @@ if (document.querySelector('#favorites-view')) {
     card.querySelector('[data-compare]').addEventListener('click', () => {
       if (selected.includes(id)) selected = selected.filter(item => item !== id);
       else if (selected.length < 3) selected.push(id);
-      else { status.textContent = 'Limite de 3 templates. Remova um para adicionar outro.'; return; }
-      status.textContent = 'Selecione 2 ou 3 templates para comparar.'; save(); render();
+      else { status.textContent = ui.limit; return; }
+      status.textContent = ui.select; save(); render();
     });
   }
   favoriteView.addEventListener('click', () => { favoritesOnly = !favoritesOnly; render(); });
   open.addEventListener('click', () => { controls.hidden = true; panel.hidden = false; render(); document.querySelector('#comparison-title').focus(); });
   document.querySelector('#back-catalogue').addEventListener('click', () => { panel.hidden = true; controls.hidden = false; open.focus(); });
-  document.querySelector('#clear-comparison').addEventListener('click', () => { selected = []; save(); render(); status.textContent = 'Comparação limpa.'; });
+  document.querySelector('#clear-comparison').addEventListener('click', () => { selected = []; save(); render(); status.textContent = ui.cleared; });
   save(); render();
 }
 const dialog = document.querySelector('#preview-dialog');
@@ -162,7 +175,7 @@ document.addEventListener?.('click', event => {
   const button = event.target.closest('[data-preview]');
   if (!button) return;
   frame.src = button.dataset.href;
-  frame.title = `Preview de ${button.dataset.name}`;
+  frame.title = text('previewOf', { name: button.dataset.name });
   document.querySelector('#preview-title').textContent = button.dataset.name;
   document.querySelector('#preview-direct').href = button.dataset.href;
   dialog.showModal();

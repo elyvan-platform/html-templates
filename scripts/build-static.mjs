@@ -4,11 +4,15 @@ import { fileURLToPath } from "node:url";
 import {
   listTemplateDirectories,
   renderNotFoundPage,
+  renderRobots,
+  renderSitemap,
   renderShowcasePage,
   renderTemplateViewerPage,
   rootDir,
   srcDir,
 } from "./showcase-lib.mjs";
+import { isSiteUrlConfigured, siteUrl } from "./site-config.mjs";
+import { hasEnglishDescription } from "./showcase/i18n.mjs";
 import { auditAll } from "./license-audit.mjs";
 import { buildDownloads } from "./template-package.mjs";
 
@@ -23,6 +27,9 @@ export const REDIRECTS = "/health /health.json 200\n";
 export const HEADERS = `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+/src/*
+  X-Robots-Tag: noindex
 
 /src/_thumbnails/*
   Cache-Control: ${THUMBNAIL_CACHE_CONTROL}
@@ -71,11 +78,25 @@ export async function buildStatic({ outDir = "dist" } = {}) {
 
   await fs.writeFile(path.join(out, "index.html"), renderShowcasePage(templates));
 
+  await fs.mkdir(path.join(out, "en"), { recursive: true });
+  await fs.writeFile(path.join(out, "en", "index.html"), renderShowcasePage(templates, { lang: "en" }));
+
   for (const template of templates) {
     const dir = path.join(out, "templates", template.slug);
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, "index.html"), renderTemplateViewerPage(templates, template));
+    const enDir = path.join(out, "en", "templates", template.slug);
+    await fs.mkdir(enDir, { recursive: true });
+    await fs.writeFile(path.join(enDir, "index.html"), renderTemplateViewerPage(templates, template, { lang: "en" }));
   }
+
+  // Sem SITE_URL os canonicals seriam falsos: o site fica não indexável (ver docs/montra-i18n-seo.md).
+  const allowIndexing = isSiteUrlConfigured();
+  if (!allowIndexing) {
+    console.warn("[build-static] SITE_URL não definido: robots.txt com 'Disallow: /' e canonicals para " + siteUrl());
+  }
+  await fs.writeFile(path.join(out, "sitemap.xml"), renderSitemap(templates));
+  await fs.writeFile(path.join(out, "robots.txt"), renderRobots({ allowIndexing }));
 
   await fs.writeFile(path.join(out, "404.html"), renderNotFoundPage("Página não encontrada."));
   await fs.writeFile(path.join(out, "health.json"), JSON.stringify({ ok: true }));
@@ -93,6 +114,9 @@ export async function buildStatic({ outDir = "dist" } = {}) {
   const zipCount = await buildDownloads({ templates, outDir: path.join(out, "downloads"), audits });
 
   for (const template of templates) {
+    if (!hasEnglishDescription(template.slug)) {
+      console.warn(`[build-static] descrição EN em falta: ${template.slug}`);
+    }
     if (template.thumbnail === null) {
       console.warn(`[build-static] thumbnail em falta: ${template.slug}`);
     }
