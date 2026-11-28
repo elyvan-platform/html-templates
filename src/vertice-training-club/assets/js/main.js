@@ -36,7 +36,7 @@ const siteData = {
       education: 'Formação superior em exercício e treino desportivo',
       experience: '11 anos de experiência',
       philosophy: 'Treinar bem é repetir fundamentos com intenção, medir progresso e ajustar antes de complicar.',
-      image: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1567013127542-490d757e51fc',
       bio: 'Acompanha clientes em criação de rotina, aumento de força e preparação física geral com foco em técnica, consistência e progressão sustentável.',
       availability: 'Seg. a Sex. 07:00-13:00 e 17:00-21:00',
     },
@@ -48,7 +48,7 @@ const siteData = {
       education: 'Especialização em treino funcional e mobilidade aplicada',
       experience: '8 anos de experiência',
       philosophy: 'Movimento claro primeiro. Intensidade depois.',
-      image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1518611012118-696072aa579a',
       bio: 'Trabalha padrões de movimento, estabilidade e confiança no treino para quem começa ou regressa.',
       availability: 'Seg., Qua. e Sex. 08:00-14:00',
     },
@@ -60,7 +60,7 @@ const siteData = {
       education: 'Formação em prescrição de treino e acompanhamento individual',
       experience: '9 anos de experiência',
       philosophy: 'Objetivos claros, plano simples e revisões frequentes.',
-      image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1583454110551-21f2fa2afe61',
       bio: 'Coordena programas individuais e duplas para clientes com agendas exigentes e objetivos específicos.',
       availability: 'Seg. a Sáb. por marcação',
     },
@@ -72,7 +72,7 @@ const siteData = {
       education: 'Formação em aulas de ritmo, resistência e coaching de grupo',
       experience: '7 anos de experiência',
       philosophy: 'Uma aula deve dar estrutura, ritmo e vontade de voltar.',
-      image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1517836357463-d25dfeac3438',
       bio: 'Conduz aulas energéticas com foco em capacidade cardiovascular, gestão de esforço e motivação consistente.',
       availability: 'Ter. e Qui. 18:00-21:30, Sáb. manhã',
     },
@@ -84,7 +84,7 @@ const siteData = {
       education: 'Experiência em preparação física e técnica de condicionamento com saco e estações',
       experience: '10 anos de experiência',
       philosophy: 'Coordenação, ritmo e trabalho de corpo inteiro sem perder controlo técnico.',
-      image: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1541534741688-6078c6bfb5c5',
       bio: 'Mistura trabalho técnico acessível com blocos de potência e coordenação para grupos de vários níveis.',
       availability: 'Qua. e Sex. 18:30-21:00',
     },
@@ -105,7 +105,7 @@ const siteData = {
       format: 'Blocos de força com barra, halteres e acessórios',
       equipment: 'Racks, barras, discos, bancos e acessórios básicos',
       description: 'Aula orientada para força geral, técnica e controlo de intensidade em blocos claros e progressivos.',
-      image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1517838277536-f5f99be501cd',
       nextTimes: ['Seg. 18:30', 'Qua. 19:15', 'Sex. 18:30'],
     },
     {
@@ -123,7 +123,7 @@ const siteData = {
       format: 'Circuitos por tempo e estações',
       equipment: 'Kettlebells, remos, caixas e acessórios funcionais',
       description: 'Combina força, cardio e coordenação em blocos de trabalho intensos mas escaláveis.',
-      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1571019613454-1cb2f99b2d8b',
       nextTimes: ['Ter. 07:15', 'Qui. 12:30', 'Sáb. 10:00'],
     },
     {
@@ -141,7 +141,7 @@ const siteData = {
       format: 'Subidas, sprints e recuperação guiada',
       equipment: 'Bicicletas indoor e monitorização de esforço',
       description: 'Aula de cycling com estrutura musical, gestão de zonas e estímulo cardiovascular controlado.',
-      image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1599058917212-d750089bc07e',
       nextTimes: ['Seg. 19:30', 'Qui. 19:30'],
     },
     {
@@ -159,7 +159,7 @@ const siteData = {
       format: 'Sequências de mobilidade e controlo articular',
       equipment: 'Tapetes, blocos e bandas',
       description: 'Sessão focada em amplitude útil, respiração e qualidade de movimento para complementar a semana.',
-      image: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1518310383802-640c2de311b2',
       nextTimes: ['Ter. 08:15', 'Sex. 13:15', 'Dom. 10:30'],
     },
     {
@@ -177,7 +177,7 @@ const siteData = {
       format: 'Blocos curtos de estabilidade e resistência',
       equipment: 'Tapetes, sliders e acessórios leves',
       description: 'Trabalho de estabilidade, coordenação e resistência do core adaptado a iniciantes e praticantes regulares.',
-      image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1517836357463-d25dfeac3438',
       nextTimes: ['Seg. 12:45', 'Qua. 12:45'],
     },
     {
@@ -195,7 +195,7 @@ const siteData = {
       format: 'Rounds técnicos e condicionamento por blocos',
       equipment: 'Sacos, luvas de treino e acessórios',
       description: 'Condicionamento de corpo inteiro com técnica acessível de base, ritmo alto e rotação de estações.',
-      image: 'https://images.unsplash.com/photo-1518611012118-fb8f2f4edd0c?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1518611012118-fb8f2f4edd0c',
       nextTimes: ['Qua. 20:00', 'Sex. 19:15'],
     },
     {
@@ -213,7 +213,7 @@ const siteData = {
       format: 'Intervalos simples com progressão semanal',
       equipment: 'Bicicletas, remos e passadeiras',
       description: 'Desenvolvimento da capacidade cardiorrespiratória com blocos claros e escaláveis.',
-      image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1517836357463-d25dfeac3438',
       nextTimes: ['Ter. 07:00', 'Qui. 07:00'],
     },
     {
@@ -231,7 +231,7 @@ const siteData = {
       format: 'Aprendizagem técnica e adaptação à sala',
       equipment: 'Máquinas guiadas e acessórios básicos',
       description: 'Para quem quer começar a treinar com segurança, contexto e acompanhamento próximo.',
-      image: 'https://images.unsplash.com/photo-1594737625785-cb74c36f7fd4?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1594737625785-cb74c36f7fd4',
       nextTimes: ['Seg. 17:30', 'Qui. 17:30'],
     },
     {
@@ -249,7 +249,7 @@ const siteData = {
       format: 'Trabalho de tempo sob tensão e técnica',
       equipment: 'Racks, discos, bancos, caixas',
       description: 'Sessão para praticantes regulares que procuram mais controlo, volume útil e detalhe técnico.',
-      image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1583454110551-21f2fa2afe61',
       nextTimes: ['Ter. 19:45', 'Sex. 20:00'],
     },
     {
@@ -267,7 +267,7 @@ const siteData = {
       format: 'Respiração, mobilidade e descarga',
       equipment: 'Tapetes, rolos e bandas',
       description: 'Sessão curta para aliviar tensão acumulada e melhorar a qualidade de recuperação entre treinos.',
-      image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1506126613408-eca07ce68773',
       nextTimes: ['Qua. 13:10', 'Sex. 13:10'],
     },
     {
@@ -285,7 +285,7 @@ const siteData = {
       format: 'Estações, corrida curta e blocos de força',
       equipment: 'Zona funcional completa',
       description: 'Sessão de comunidade ao sábado com energia alta, ritmo coletivo e várias escalas.',
-      image: 'https://images.unsplash.com/photo-1549570652-97324981a6fd?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1549570652-97324981a6fd',
       nextTimes: ['Sáb. 09:00'],
     },
     {
@@ -303,7 +303,7 @@ const siteData = {
       format: 'Intervalos curtos para pausa de almoço',
       equipment: 'Air bikes, remos e acessórios leves',
       description: 'Treino rápido para manter consistência durante a semana sem ocupar a tarde inteira.',
-      image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1517836357463-d25dfeac3438',
       nextTimes: ['Seg. a Qui. 13:00'],
     },
   ],
@@ -338,7 +338,7 @@ const siteData = {
       description: 'Ponto de entrada com check-in simples, atendimento, apoio a marcações e vista direta para a sala.',
       equipment: 'Balcão, lounge curto, cacifos rápidos, ponto de água',
       capacity: 'Fluxo confortável para horas de ponta',
-      image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1571902943202-507ec2618e8f',
     },
     {
       id: 'musculacao',
@@ -346,7 +346,7 @@ const siteData = {
       description: 'Zona principal com estações de força livres e guiadas, organizada por padrões de movimento.',
       equipment: 'Racks, barras, halteres, bancos, máquinas complementares',
       capacity: 'Até 28 utilizadores em simultâneo',
-      image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1534438327276-14e5300c3a48',
     },
     {
       id: 'cardio',
@@ -354,7 +354,7 @@ const siteData = {
       description: 'Área iluminada para trabalho contínuo, intervalado e aquecimento antes de treinos de força.',
       equipment: 'Passadeiras, bicicletas, remos, elípticas',
       capacity: '14 postos',
-      image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1571019614242-c5c5dee9f50b',
     },
     {
       id: 'funcional',
@@ -362,7 +362,7 @@ const siteData = {
       description: 'Plataforma aberta para circuitos, kettlebells, trenós, carries e trabalho de pequenos grupos.',
       equipment: 'Kettlebells, caixas, cordas, sacos, ergómetros',
       capacity: '20 lugares',
-      image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1517836357463-d25dfeac3438',
     },
     {
       id: 'estudio-1',
@@ -370,7 +370,7 @@ const siteData = {
       description: 'Sala dedicada a cycling e aulas com ritmo, luz controlada e leitura clara do esforço.',
       equipment: 'Bicicletas indoor, sistema de som e monitor de treino',
       capacity: '20 bicicletas',
-      image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1599058917212-d750089bc07e',
     },
     {
       id: 'estudio-2',
@@ -378,7 +378,7 @@ const siteData = {
       description: 'Espaço versátil para boxing conditioning, core e blocos de iniciação.',
       equipment: 'Sacos, tapetes, luvas de treino, acessórios leves',
       capacity: '16 lugares',
-      image: 'https://images.unsplash.com/photo-1549570652-97324981a6fd?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1549570652-97324981a6fd',
     },
     {
       id: 'mobilidade',
@@ -386,7 +386,7 @@ const siteData = {
       description: 'Ambiente mais calmo para trabalho técnico, respiração e recuperação ativa.',
       equipment: 'Tapetes, rolos, bandas e blocos',
       capacity: '14 lugares',
-      image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1506126613408-eca07ce68773',
     },
     {
       id: 'recuperacao',
@@ -394,7 +394,7 @@ const siteData = {
       description: 'Zona de descarga com assentos, pontos de hidratação e material de libertação miofascial.',
       equipment: 'Rolos, bolas, bancos e ponto de água',
       capacity: '8 lugares',
-      image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1517838277536-f5f99be501cd',
     },
     {
       id: 'balnearios',
@@ -402,7 +402,7 @@ const siteData = {
       description: 'Balneários organizados com duches, bancos corridos, espelhos amplos e cacifos.',
       equipment: 'Duches, secadores, cacifos e área de apoio',
       capacity: 'Fluxo rápido nas mudanças de aula',
-      image: 'https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1483721310020-03333e577078',
     },
   ],
   journal: [
@@ -413,7 +413,7 @@ const siteData = {
       author: 'Miguel Santos',
       date: '08 Julho 2026',
       excerpt: 'Estrutura, frequência e expectativas realistas para transformar intenção em presença regular.',
-      image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1518611012118-696072aa579a',
     },
     {
       id: 'forca-ou-cardio',
@@ -422,7 +422,7 @@ const siteData = {
       author: 'João Martins',
       date: '03 Julho 2026',
       excerpt: 'Uma forma simples de distribuir energia, recuperação e objetivos ao longo da semana.',
-      image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1534438327276-14e5300c3a48',
     },
     {
       id: 'primeira-avaliacao',
@@ -431,7 +431,7 @@ const siteData = {
       author: 'Inês Rocha',
       date: '28 Junho 2026',
       excerpt: 'O que observamos, porque importa e como essa conversa influencia o teu plano.',
-      image: 'https://images.unsplash.com/photo-1594737625785-cb74c36f7fd4?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1594737625785-cb74c36f7fd4',
     },
     {
       id: 'mobilidade-dia-a-dia',
@@ -440,7 +440,7 @@ const siteData = {
       author: 'Inês Rocha',
       date: '21 Junho 2026',
       excerpt: 'Menos volume, mais regularidade: três blocos simples para encaixar na semana.',
-      image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1506126613408-eca07ce68773',
     },
     {
       id: 'recuperacao-semana',
@@ -449,7 +449,7 @@ const siteData = {
       author: 'André Costa',
       date: '14 Junho 2026',
       excerpt: 'Sono, gestão de carga e pequenas decisões com impacto real na continuidade.',
-      image: 'https://images.unsplash.com/photo-1549570652-97324981a6fd?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1549570652-97324981a6fd',
     },
     {
       id: 'aulas-grupo-primeira-vez',
@@ -458,7 +458,7 @@ const siteData = {
       author: 'Carolina Lopes',
       date: '10 Junho 2026',
       excerpt: 'Chegada, ritmo, adaptação de carga e o que dizer ao treinador antes de começar.',
-      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1571019613454-1cb2f99b2d8b',
     },
     {
       id: 'forca-apos-40',
@@ -467,7 +467,7 @@ const siteData = {
       author: 'João Martins',
       date: '04 Junho 2026',
       excerpt: 'Como organizar sessões produtivas sem tornar o treino mais complicado do que precisa de ser.',
-      image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1583454110551-21f2fa2afe61',
     },
     {
       id: 'comunidade-ajuda',
@@ -476,7 +476,7 @@ const siteData = {
       author: 'Vértice Training Club',
       date: '29 Maio 2026',
       excerpt: 'Rotina, ambiente e pequenos compromissos partilhados que aumentam a continuidade.',
-      image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1517836357463-d25dfeac3438',
     },
     {
       id: 'pausa-almoco',
@@ -485,7 +485,7 @@ const siteData = {
       author: 'Miguel Santos',
       date: '23 Maio 2026',
       excerpt: 'Sessões curtas, preparação mínima e uma lógica prática para profissionais com dias cheios.',
-      image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1571019614242-c5c5dee9f50b',
     },
     {
       id: 'box-conditioning',
@@ -494,7 +494,7 @@ const siteData = {
       author: 'André Costa',
       date: '17 Maio 2026',
       excerpt: 'O que diferencia esta aula e porque funciona bem para quem gosta de ritmo e coordenação.',
-      image: 'https://images.unsplash.com/photo-1518611012118-fb8f2f4edd0c?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1518611012118-fb8f2f4edd0c',
     },
     {
       id: 'cadencia-cycle',
@@ -503,7 +503,7 @@ const siteData = {
       author: 'Carolina Lopes',
       date: '12 Maio 2026',
       excerpt: 'Indicadores simples para tirar mais de uma aula sem depender só da música.',
-      image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1599058917212-d750089bc07e',
     },
     {
       id: 'regresso-ao-treino',
@@ -512,7 +512,7 @@ const siteData = {
       author: 'Inês Rocha',
       date: '05 Maio 2026',
       excerpt: 'Como voltar com margem, contexto e confiança em vez de recuperar tempo perdido à força.',
-      image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80',
+      image: 'assets/illustration.svg?image=1518611012118-696072aa579a',
     },
   ],
   testimonials: [

@@ -51,11 +51,11 @@ O botão "Finalizar compra" apenas mostra uma nota de demonstração. Não há p
 
 ## Como alterar cores e tipografia
 
-Os tokens estão no início de `assets/style.css` (`--paper`, `--ink`, `--muted`, `--accent`, `--font-display`, `--font-body`). Os tipos de letra são carregados do Google Fonts no `<head>` de `index.html`; as restantes páginas usam o mesmo ficheiro de estilos, por isso os tipos de letra devem ser mantidos em sincronia nas quatro páginas HTML.
+Os tokens estão no início de `assets/style.css` (`--paper`, `--ink`, `--muted`, `--accent`, `--font-display`, `--font-body`). As quatro páginas HTML usam o mesmo ficheiro de estilos e fontes disponíveis no sistema.
 
 ## Imagens
 
-As fotografias são remotas, do Unsplash, e estão em `PHOTOS` (em `assets/main.js`) e nos atributos `src` das imagens fixas (em `index.html`, `produto.html` e restantes páginas). Para trocar, substitua os identificadores e mantenha `alt` e as dimensões.
+A ilustração local é referenciada em `assets/main.js` e nos atributos `src` das páginas HTML. Para usar fotografias próprias, atualize essas referências, o texto alternativo e as dimensões.
 
 ## Notas
 

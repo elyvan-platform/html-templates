@@ -1,0 +1,706 @@
+{
+  "src/agrupamento-horizonte/assets/style.css": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
+  ],
+  "src/agrupamento-horizonte/index.html": [
+    "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80",
+    "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80"
+  ],
+  "src/atelie-digital/assets/style.css": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap"
+  ],
+  "src/atlantico-fc/academy.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1529251333259-d36cccaf22ea?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=1920&q=80"
+  ],
+  "src/atlantico-fc/club.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1431324155629-1a5dcd79b5a?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1508098682722-e99c643e7f76?auto=format&fit=crop&w=1920&q=80",
+    "https://images.unsplash.com/photo-1551958219-acbc595d9de3?auto=format&fit=crop&w=700&q=80"
+  ],
+  "src/atlantico-fc/contact.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1508098682722-e99c643e7f76?auto=format&fit=crop&w=1440&q=80"
+  ],
+  "src/atlantico-fc/index.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1431324155629-1a5dcd79b5a?auto=format&fit=crop&w=1920&q=85",
+    "https://images.unsplash.com/photo-1508098682722-e99c643e7f76?auto=format&fit=crop&w=1920&q=80",
+    "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=400&h=600&q=80",
+    "https://images.unsplash.com/photo-1529251333259-d36cccaf22ea?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1540747913346-19212a4cf528?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1551958219-acbc595d9de3?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=400&h=600&q=80",
+    "https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=400&h=600&q=80",
+    "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=400&h=600&q=80",
+    "https://images.unsplash.com/photo-1607627000458-210e8d2bdb1d?auto=format&fit=crop&w=400&h=600&q=80"
+  ],
+  "src/atlantico-fc/match-detail.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1540747913346-19212a4cf528?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1551958219-acbc595d9de3?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80"
+  ],
+  "src/atlantico-fc/matches.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=1440&q=80"
+  ],
+  "src/atlantico-fc/membership.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/atlantico-fc/news-detail.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1540747913346-19212a4cf528?auto=format&fit=crop&w=150&q=80",
+    "https://images.unsplash.com/photo-1551958219-acbc595d9de3?auto=format&fit=crop&w=150&q=80",
+    "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1440&q=80",
+    "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=150&q=80"
+  ],
+  "src/atlantico-fc/news.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1508098682722-e99c643e7f76?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=1440&q=80",
+    "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1529251333259-d36cccaf22ea?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1540747913346-19212a4cf528?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1551958219-acbc595d9de3?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80"
+  ],
+  "src/atlantico-fc/player-detail.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1540747913346-19212a4cf528?auto=format&fit=crop&w=1440&q=80"
+  ],
+  "src/atlantico-fc/squad.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=400&h=600&q=80",
+    "https://images.unsplash.com/photo-1529251333259-d36cccaf22ea?auto=format&fit=crop&w=1440&q=80",
+    "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=400&h=600&q=80",
+    "https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=400&h=600&q=80",
+    "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=400&h=600&q=80",
+    "https://images.unsplash.com/photo-1607627000458-210e8d2bdb1d?auto=format&fit=crop&w=400&h=600&q=80"
+  ],
+  "src/atlantico-fc/tickets.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/aurea-stay/about.html": [
+    "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/aurea-stay/assets/css/tokens.css": [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+  ],
+  "src/aurea-stay/experiences.html": [
+    "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1592178036041-073ff31405e3?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/aurea-stay/gallery.html": [
+    "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80"
+  ],
+  "src/aurea-stay/gastronomy.html": [
+    "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/aurea-stay/index.html": [
+    "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1920&q=85",
+    "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1526244433293-179424fc8ee0?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/aurea-stay/room-detail.html": [
+    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/aurea-stay/rooms.html": [
+    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/cafe-aurora/assets/style.css": [
+    "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/cafe-aurora/index.html": [
+    "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80"
+  ],
+  "src/casa-da-mesa/assets/style.css": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap",
+    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85"
+  ],
+  "src/casa-da-mesa/index.html": [
+    "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=80"
+  ],
+  "src/clinica-movimento/assets/style.css": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
+  ],
+  "src/clinica-movimento/index.html": [
+    "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1100&q=85",
+    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1400&q=85"
+  ],
+  "src/forma-norte/about.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "src/forma-norte/contact.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d3004.5670876127116!2d-8.60803482352824!3d41.15794380998634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd2464e26cb3b9a5%3A0x6a10058b73fdfc7a!2sRua%20de%20Santa%20Catarina%2C%20Porto!5e0!3m2!1spt!2spt!4v1700000000000!5m2!1spt!2spt"
+  ],
+  "src/forma-norte/index.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80"
+  ],
+  "src/forma-norte/project-detail.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"
+  ],
+  "src/forma-norte/projects.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/forma-norte/service-detail.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/forma-norte/services.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1581094288338-2314dddb7ecc?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"
+  ],
+  "src/junta-vila-serena/assets/style.css": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap",
+    "https://images.unsplash.com/photo-1555881400-69a8c6c5b2c8?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=2000&q=85"
+  ],
+  "src/limiar-imobiliaria/assets/main.js": [
+    "https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/limiar-imobiliaria/index.html": [
+    "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1800&q=85"
+  ],
+  "src/lume-hair-studio/about.html": [
+    "https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=300&q=80",
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=300&q=80",
+    "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=300&q=80",
+    "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=300&q=80"
+  ],
+  "src/lume-hair-studio/assets/css/base.css": [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap"
+  ],
+  "src/lume-hair-studio/booking.html": [
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&h=80&q=80",
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=80&h=80&q=80",
+    "https://images.unsplash.com/photo-1573230868640-9e7a9bc87d23?auto=format&fit=crop&w=80&h=80&q=80",
+    "https://images.unsplash.com/photo-1605461803135-e4d3db3fa3bc?auto=format&fit=crop&w=80&h=80&q=80"
+  ],
+  "src/lume-hair-studio/bridal.html": [
+    "https://images.unsplash.com/photo-1465495976277-a5fdc77d3d59?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1465495976277-a5fdc77d3d59?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=100&q=80",
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80"
+  ],
+  "src/lume-hair-studio/gallery.html": [
+    "https://images.unsplash.com/photo-1465495976277-a5fdc77d3d59?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1573230868640-9e7a9bc87d23?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1582095133179-bfd08e2195b5?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1605461803135-e4d3db3fa3bc?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1626196340012-1e7f6acfb66c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=600&q=80"
+  ],
+  "src/lume-hair-studio/index.html": [
+    "https://images.unsplash.com/photo-1465495976277-a5fdc77d3d59?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80",
+    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=600&q=70",
+    "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=70",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=100&q=80",
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=70",
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=75",
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=75",
+    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1573230868640-9e7a9bc87d23?auto=format&fit=crop&w=100&q=80",
+    "https://images.unsplash.com/photo-1573230868640-9e7a9bc87d23?auto=format&fit=crop&w=600&q=70",
+    "https://images.unsplash.com/photo-1573230868640-9e7a9bc87d23?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1582095133179-bfd08e2195b5?auto=format&fit=crop&w=400&q=75",
+    "https://images.unsplash.com/photo-1582095133179-bfd08e2195b5?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1585232361-5af9aba4c5e0?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=400&q=75",
+    "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1605461803135-e4d3db3fa3bc?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1619085819929-b12a5ed72ead?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1626196340012-1e7f6acfb66c?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1626196340012-1e7f6acfb66c?auto=format&fit=crop&w=400&q=75",
+    "https://images.unsplash.com/photo-1626196340012-1e7f6acfb66c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=400&q=75",
+    "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=800&q=80"
+  ],
+  "src/lume-hair-studio/journal-detail.html": [
+    "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=80&q=80",
+    "https://images.unsplash.com/photo-1512001042776-60b2c9c2ff25?auto=format&fit=crop&w=100&q=80",
+    "https://images.unsplash.com/photo-1556228720-da4b4e6b3f5e?auto=format&fit=crop&w=100&q=80",
+    "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=80&q=80",
+    "https://images.unsplash.com/photo-1626196340012-1e7f6acfb66c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1626196340012-1e7f6acfb66c?auto=format&fit=crop&w=80&q=80",
+    "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=80&q=80"
+  ],
+  "src/lume-hair-studio/journal.html": [
+    "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1582095133179-bfd08e2195b5?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1626196340012-1e7f6acfb66c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=600&q=80"
+  ],
+  "src/lume-hair-studio/service-detail.html": [
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=200&q=80",
+    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1626196340012-1e7f6acfb66c?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1626196340012-1e7f6acfb66c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=600&q=80"
+  ],
+  "src/lume-hair-studio/services.html": [
+    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/lume-hair-studio/stylist-detail.html": [
+    "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1626196340012-1e7f6acfb66c?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=400&q=80"
+  ],
+  "src/lume-hair-studio/team.html": [
+    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1573230868640-9e7a9bc87d23?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1582095133179-bfd08e2195b5?auto=format&fit=crop&w=900&q=80"
+  ],
+  "src/maison-albor/assets/main.js": [
+    "https://images.unsplash.com/photo-${PHOTOS[key]}?auto=format&fit=crop&w=${width}&q=80"
+  ],
+  "src/maison-albor/carrinho.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400..800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/maison-albor/catalogo.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400..800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/maison-albor/favoritos.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400..800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/maison-albor/index.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400..800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=80"
+  ],
+  "src/maison-albor/produto.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400..800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/mercado-da-vila/about.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/mercado-da-vila/assets/css/base.css": [
+    "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "src/mercado-da-vila/assets/css/components.css": [
+    "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80"
+  ],
+  "src/mercado-da-vila/assets/js/main.js": [
+    "https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1504544750208-dc0358e63f7f?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1514995669114-d7d7b17cd3f4?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1515543904379-3d757afe72e2?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1518164534281-5943b5919739?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1561136594-7f68413baa99?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1568572933382-74d440642117?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1571212515416-fca88f1d3a5d?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1587049016823-69ef39d12f35?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1629828874514-4f1f1e4d4fdb?auto=format&fit=crop&w=900&q=80"
+  ],
+  "src/mercado-da-vila/cart.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/mercado-da-vila/contact.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://www.openstreetmap.org/export/embed.html?bbox=-8.5%2C41.3%2C-8.4%2C41.35&layer=mapnik"
+  ],
+  "src/mercado-da-vila/delivery.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/mercado-da-vila/index.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1518164534281-5943b5919739?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1601593768799-76fa1f67f7b7?auto=format&fit=crop&w=900&q=80"
+  ],
+  "src/mercado-da-vila/product-detail.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/mercado-da-vila/promotions.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/mercado-da-vila/recipe-detail.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/mercado-da-vila/recipes.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/mercado-da-vila/shop.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/mercearia-da-esquina/assets/style.css": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap",
+    "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85"
+  ],
+  "src/mercearia-da-esquina/index.html": [
+    "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=800&q=80"
+  ],
+  "src/nexo-ai/assets/style.css": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+  ],
+  "src/orbit-saas/assets/style.css": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
+  ],
+  "src/pastelaria-doce/assets/style.css": [
+    "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=85"
+  ],
+  "src/pastelaria-doce/index.html": [
+    "https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+    "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+    "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&amp;fit=crop&amp;w=900&amp;q=80",
+    "https://images.unsplash.com/photo-1556217477-d325251ece38?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+  ],
+  "src/rota-norte/assets/style.css": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap",
+    "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1800&q=80",
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/solar-do-sossego/assets/main.js": [
+    "https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=75"
+  ],
+  "src/solar-do-sossego/index.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1800&q=75"
+  ],
+  "src/travel-explorer/assets/main.js": [
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80"
+  ],
+  "src/travel-explorer/assets/style.css": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap",
+    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=80"
+  ],
+  "src/vertice-training-club/about.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/vertice-training-club/assets/js/main.js": [
+    "https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1518611012118-fb8f2f4edd0c?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1549570652-97324981a6fd?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1594737625785-cb74c36f7fd4?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/vertice-training-club/class-detail.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1400&q=80"
+  ],
+  "src/vertice-training-club/classes.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/vertice-training-club/contact.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://www.google.com/maps?q=Porto%20Portugal&z=13&output=embed"
+  ],
+  "src/vertice-training-club/facilities.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/vertice-training-club/index.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1400&q=80",
+    "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1549570652-97324981a6fd?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/vertice-training-club/journal-detail.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1400&q=80"
+  ],
+  "src/vertice-training-club/journal.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/vertice-training-club/memberships.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/vertice-training-club/personal-training.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/vertice-training-club/schedule.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/vertice-training-club/trainer-detail.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com",
+    "https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=1200&q=80"
+  ],
+  "src/vertice-training-club/trainers.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "src/vertice-training-club/trial.html": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ],
+  "distribution/customizer/cafe-aurora.json": [
+    "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80"
+  ]
+}

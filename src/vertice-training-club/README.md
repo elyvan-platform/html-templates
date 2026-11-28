@@ -86,8 +86,7 @@ As fontes são carregadas no `<head>` de cada página.
 
 Para mudar:
 
-1. Troque os links do Google Fonts
-2. Atualize `--font-display` e `--font-body` em `assets/css/tokens.css`
+1. Atualize `--font-display` e `--font-body` em `assets/css/tokens.css`
 
 ## Como substituir imagens
 
@@ -95,7 +94,7 @@ As imagens são remotas e estão distribuídas pelo HTML e pelos dados do JavaSc
 
 Procure por:
 
-- `images.unsplash.com`
+- `illustration.svg`
 
 Ao trocar:
 

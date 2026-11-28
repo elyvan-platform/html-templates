@@ -50,20 +50,14 @@ Todas as cores do website estão centralizadas sob variáveis CSS no ficheiro [t
 * **Cor de Acento (Bronze)**: Modifique `--color-accent: #8C7D70;`
 
 ### 2. Alterar Tipografias
-O template utiliza duas famílias tipográficas da Google Fonts carregadas via `<link>` nos cabeçalhos HTML:
-* **Títulos**: *Cormorant Garamond* (Serifa elegante)
-* **Texto Geral & Rótulos**: *Plus Jakarta Sans* (Sans-serif geométrica)
-
-Se pretender substituir as fontes:
-1. Adicione o novo link da Google Fonts no `<head>` dos ficheiros HTML.
-2. Atualize as variáveis no [tokens.css](file:///home/fabio7maia/Projects/elyvan/html-templates/assets/css/tokens.css):
+O template usa fontes disponíveis no sistema. Para as alterar, edite as variáveis em `assets/css/tokens.css`:
    ```css
    --font-serif: 'Nova Fonte Serifada', Georgia, serif;
    --font-sans: 'Nova Fonte Sans', sans-serif;
    ```
 
 ### 3. Substituir Imagens
-As imagens utilizadas no template são carregadas remotamente através de URLs da Unsplash de alta qualidade. Para usar as suas próprias imagens:
+As imagens de demonstração usam uma ilustração local. Para usar as suas próprias imagens:
 * Aloje as suas imagens numa pasta local `/assets/images/`.
 * Altere o atributo `src` correspondente nas tags `<img>` dos ficheiros HTML (ex: `<img src="assets/images/moradia-fachada.jpg" ...>`).
 * **Nota Técnica**: Defina sempre os atributos `width` e `height` nas novas imagens para evitar deslocamento de layout (CLS).

@@ -1,29 +1,17 @@
 {
   "licenses": {
     "todos-os-direitos-reservados": {
-      "label": "todos os direitos reservados",
-      "file": "todos-os-direitos-reservados.txt"
+      "label": "todos os direitos reservados · apenas avaliação local",
+      "file": "todos-os-direitos-reservados.txt",
+      "labelEn": "all rights reserved · local evaluation only"
+    },
+    "MIT": {
+      "label": "MIT para o código identificado",
+      "labelEn": "MIT for the specified code",
+      "file": "mit.template.txt"
     }
   },
   "remoteHosts": {
-    "images.unsplash.com": {
-      "category": "asset",
-      "name": "Unsplash",
-      "licenseUrl": "https://unsplash.com/license",
-      "note": "Fotografias carregadas por URL remoto; não incluídas no ZIP."
-    },
-    "fonts.googleapis.com": {
-      "category": "asset",
-      "name": "Google Fonts",
-      "licenseUrl": "https://fonts.google.com/knowledge/glossary/open_source",
-      "note": "Folhas de estilo de fontes carregadas por URL remoto; não incluídas no ZIP."
-    },
-    "fonts.gstatic.com": {
-      "category": "asset",
-      "name": "Google Fonts",
-      "licenseUrl": "https://fonts.google.com/knowledge/glossary/open_source",
-      "note": "Ficheiros de fontes carregados por URL remoto; não incluídos no ZIP."
-    },
     "www.w3.org": {
       "category": "link"
     },
@@ -60,142 +48,882 @@
   },
   "templates": {
     "admin-dashboard": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "2cad3ff6d56f85b5e0f5f0275a4bb32b6f4ce5b5c3ec5d7e5ffbc5a717be5900",
+        "assets/main.js": "d70076421465aba21402628ad2690397beb95bad4be836eb7ea473109df61d37",
+        "assets/style.css": "8b7aabfee3eca5da315eb33654ebccae5c8d4586073eb403bfd0077020a153d0",
+        "index.html": "61e58b36f12d590587095e1c9eec9f59ab9e71f1944a6dd2e23b1cb40a9bc3ca"
+      }
     },
     "agencia-criativa": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "331e47a90ecbd97b2e41ab5306252dafe375d0b097fef6080886b7ebeb5cbec4",
+        "assets/main.js": "482a2e3577b713eaaa3f347990538db83cd169193d2bddf640057b80d8124631",
+        "assets/style.css": "388971698c653c252143a480a9b2f95ed415e45faf0cccfcbf04616d7776f456",
+        "index.html": "8fb721a0b4a5327406f0e99655eff43eefeb1945311231d6548e0868af636522"
+      }
     },
     "agrupamento-horizonte": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "b9c353ddd02780bc492eca59b419d77253670362e5df233656bc10a76fa35003",
+        "assets/illustration.svg": "77d88b45a53ebf4855558cf6179e62728ea4b5e11973e04c2fde4532576f5567",
+        "assets/main.js": "50097e820395ab56ebe84f7bc6c48023e164b482134b8836bec302025973586a",
+        "assets/style.css": "eb89586e625fae5cd68379c412c808e0b53286fd75b619a21ec4c7a776f6ced3",
+        "index.html": "b5f1217218177c55599ba600cd976831b3996619df2a9564fbcaac9eda6e3023"
+      }
     },
     "ai-chat-interface": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "0c21f3cfef1cea0612d1056d6ac1697e1b1379970dc4ab73d1616c540c818eae",
+        "assets/main.js": "b697db87a97d564545b046486e05c759940c56e993f7380305828d23ce367b3a",
+        "assets/style.css": "b81bb744fc96a817911b7c0214b495979f12821db8dae85a97e092366c4f6119",
+        "index.html": "806e62cd0cfbe1078073da3b2e75dd2ce998cab3b8fa8a3d0331248213838b09"
+      }
     },
     "architecture-studio": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "1f87738fad4012ddbb79e04938805222ef6144813a5b0ba232f6a90e525212ba",
+        "assets/casa.svg": "1275846bca1109519647a0c2e8aab73be50728931b1bc38c70176995005a203e",
+        "assets/interior.svg": "f4a825c877e3f8a6b94ca5ab8c50035116e7a1220042ab577c2214f0feae61f9",
+        "assets/volume.svg": "bcfbd3708fc574471b16bd0f6b1a5b9dc8f9e1e4240bb8eda38ed039efa4646d",
+        "casa.html": "16a091102fc040de8e20fa15bb3566441f95d97410e585d8b57d3a90a8999a5a",
+        "index.html": "74a377c1312c80a10d489a2f4a7bb48d743348ed37a77282a6723372be1f1671",
+        "interior.html": "55eba44ade32f5e0d91f7fd18a9b7aee23febb43c7acbc4c69a09d5bfb55e5bb",
+        "preview.svg": "1275846bca1109519647a0c2e8aab73be50728931b1bc38c70176995005a203e",
+        "studio.js": "1402ee549533ba6e042a47725950663d04e2460858cb7f9cd010e915fb0c0d93",
+        "style.css": "5cdc3df76f138dd9eeb2fdfe1eaf96551e90d079e25cf1598c03f8cf1d28d1e6",
+        "volume.html": "8f1616246ca364d75135b79a6212e5877d2122d6968c4cebfc395fd4ab00e4fe"
+      }
     },
     "atelie-digital": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "d1912db6249d0eec1cc319bec2d260dc48aa7c573e88b68702b4a4c1a299d1b2",
+        "assets/main.js": "2cb8813f008c33922f42f0ebedf83fe3497e2366b357ef67e24c5ec0891c3dc3",
+        "assets/style.css": "8763a499c4f2cca6789a1cadd99b92f30a1f3c9aa3977c66a0b930b95fa67789",
+        "index.html": "f4a3245a5ffc1a36225e2d37e12d9e2ef0f700b9d666c515b7b9afce644519e1",
+        "preview.svg": "eb1292ce22d4332e229a5c8a7bc8f0cd396b8a89c342e073209b45f47e839f1c"
+      }
     },
     "atelier-tesoura": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "6dcf2e093cac9b39480ebcaa64d4c372dd52e70e878c6e107d825fe848fc8970",
+        "assets/main.js": "c778de96ebfd3d27b26648a146dc2679601a3d68bf8be6c95003c3de9f94f80e",
+        "assets/style.css": "b835e906e234c4d136a62c540e9678194ec41901d2de897c0f594962ec9da1ad",
+        "index.html": "63f9c0a23f1772237caf51aa5b76bb581148e3829a814c7fe1d08b48bbb4b29d"
+      }
     },
     "atlantico-fc": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "f027f53791962b20a29d3b6d58968a1a14d142c080cddded2ff764bcb9e61bdc",
+        "academy.html": "957da821fc8a9c7749489442b242677698abae14cdcba67bc58d49feed574538",
+        "assets/css/base.css": "3f1e2237ddfb4a2218979218763ccbc1d20f931e9af28cac3968048abfc58880",
+        "assets/css/components.css": "d2a3a7887296b795a2fc4c6496998c88be5e1c73ca2aa2269c85f542afc0f039",
+        "assets/css/pages.css": "6c766471ba08879d8f1841bb8ae12135a8d5f48bda77773b4340198b541ccd92",
+        "assets/css/reset.css": "43c97b994ef9ee7b9f023ede5c93f360e4eb9b5db8d707c2482d3b7e2484f7ea",
+        "assets/css/responsive.css": "8a12a7fd6e88d2add2347dfd8cd6a835b3fb0c575bba41f3e105bd834f4fb14d",
+        "assets/css/tokens.css": "9fe17134936d641e24d5cbf648063f4a1af3d48fff6624b9ac9b9ea49a5cdcc4",
+        "assets/illustration.svg": "f1d7200f456d9eb733d233b7fe90abd122ad753e93dcd726d9f588147453182a",
+        "assets/js/main.js": "a8adb11e492f25ea80326c9d690b50602364c4c6470290804322a10eec86b7f1",
+        "club.html": "30456ce74a0959248cfc6a4dbcbbbe187d29adacd964bea251befd3634ca71db",
+        "contact.html": "aec00c8c92fb4221ac069d4c7ca0f02cfcbf2c9bfcd9da198957d18f52948740",
+        "index.html": "c8670d61bf63f8da13da52fcf6fb497a6156cf618aa34bf00466223c07a64d7a",
+        "match-detail.html": "8e7cec53c585bdecdfa63d54eeb5a4c8a4ef4b254e17b057141b9488e0d47bf9",
+        "matches.html": "ca84203bd3dcad76514f89ebdc9c90ed18cd0b34a68a3a0000cdd30ea84bef27",
+        "membership.html": "c9e97e786ba38a84f85b0b6fa282e6e68d0bdd30bf258158cbe0e1f749835284",
+        "news-detail.html": "ed619be01d114e5b91cdf8a98d7366d12f17604325f156e07410675ed0518aef",
+        "news.html": "4d267fe842efd4f6fdc67fbba5ca698c9db420bbdc9c24be8b26d2ebf47d16c5",
+        "player-detail.html": "4997572b7d58dfc3036c05e6fb33b62a657622da4c879b7733a14ef7373fa01e",
+        "squad.html": "a56a3b0c14b9f5b8c7de53a41796514d6fdf6488719995a8471249d3a22d709d",
+        "tickets.html": "8343b29f9b19aefc81c0987b6eb70889eee2a5437376b89550a75b6f1673b6b0"
+      }
     },
     "aurea-stay": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "about.html": "0a77c5ac506da63cf9f1d65501bbbe8ce4c7b2fc666117b7a3221f03871eafc7",
+        "assets/css/base.css": "9df84b3eb259bff22f6405af2800c2278670488404b91d340af2e706de5c572a",
+        "assets/css/components.css": "9af70bf7ea94772248d1a850a11f58b05e4569deda0f9c597a0bb40e83a8c571",
+        "assets/css/pages.css": "a8a14fe5cf701d40f59ac4c412c623fb579708b61b84a633d2d91d79ca5d4d91",
+        "assets/css/reset.css": "4f76793ebc65d8fb4985234324a050d67cd04ce132aba2b1e20f09da2e05c78b",
+        "assets/css/responsive.css": "0836188d0f397f4b6565406cb64f1bbc14596f7f7a87002c3d4c82cc36ea799c",
+        "assets/css/tokens.css": "da3405afa72a4e7f45ff92191b575c8b5b11158a1e7d5c8cb0b0e6262f70e73e",
+        "assets/illustration.svg": "5968a829381d0b08da0d57aa4223e272e1b4f841f79646bd10fb008cfdb40870",
+        "assets/js/main.js": "260d1f755d223494c1fa7cbf6403f86458a0a789818f2b8481a59bb234f88ac6",
+        "contact.html": "6231fe31f7688ac859afb381dc8cc2ad861c288e042a01932dba4dd447d92792",
+        "experiences.html": "7c8eac1e7056b511ce252f5f6b59717c5fd0180d3707c229be32cdf6bc9690c0",
+        "gallery.html": "55267c5cc317dbeb91fe1e6f636e90ac17c04af47a3c7af3a3a48f994c3b670c",
+        "gastronomy.html": "df85ad445bc73e49d9ab98385ed78b4e9fd9878cc73238ef839a5746d7f55d09",
+        "index.html": "a92806162172fb15dbaa262627c64f8ef6abf3194ee0819e0f3518295c54276d",
+        "room-detail.html": "b0ff463a17393513804f86da3cf4eaeb2a983bee94911ad463dd6b3f81b139de",
+        "rooms.html": "ad3d50047869249e5f4231d25c71ba352bd307441b998ee63d85ba8f35d4f6d2"
+      }
     },
     "automotive-showcase": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "bf1a018fd4f890a23ea35dbd69f9e99078e800a503e835616a858ebe0e8e3024",
+        "assets/data.js": "38f2516eb239ead0926ea61ee25fbba920a9aba74a719664cb5d98135e95b93e",
+        "assets/main.js": "cd5d9b53d799ac48c597ce6ad57c798b54e34bb7e30d739551d2c4f5a06fc906",
+        "assets/style.css": "18e11202f6ad65e2f9ad1ac06aec4316c688ea5935e547697f22a99cd29741fb",
+        "index.html": "0d1b517147432d3fbe55896b320760358c91c5420e201c96e3e0907d9b0406d5"
+      }
     },
     "cafe-aurora": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "5007b9d2e5290e96b7b732d1ff5ec2c2282aa87d851a85f0d5abb720d81b2a94",
+        "assets/illustration.svg": "ff76b66ac54cccaffd0dee4e2aa1e751a01cb10f340a29bb12536092dde3658b",
+        "assets/main.js": "701d5209082f682931ed4afd0b234cc944cbfab981eb6a7c2a024ba2da307ab2",
+        "assets/style.css": "c80432e7e1e3296c907f90f1dad5682fcc0a9820d6390b0e3411adc662261f3c",
+        "index.html": "3bae00a0cf3232954350b4bc32300bba798d12f1c58ae008f60ad3ba90924bcc"
+      }
     },
     "casa-da-mesa": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "6bdb4ee595ac5d3b60490af36fa2b1925135e2e531ca950da900b3d66a7ebe42",
+        "assets/illustration.svg": "f1d7200f456d9eb733d233b7fe90abd122ad753e93dcd726d9f588147453182a",
+        "assets/main.js": "2188891d3ab34fa5a934296229b495c6753749b49dfc47ff79d0bf47b0805be2",
+        "assets/style.css": "763a1db64815dae3905b30ea9be4aea50702ee5c6670bed1a96f8e11bb0e49dc",
+        "index.html": "ead8453ff49e70338ec37b1614dca380785481bf5b0a4b74b584a72645f878d7"
+      }
     },
     "centro-saude-ribeira-clara": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "97c99cda38b5b7dda03cc4133fed05ae3330a09bf4d5c43313e2f22e930ff5a4",
+        "assets/main.js": "99818ebe4ffb7c6e78b2254a33da8ca4ef7da99962fb6e6f502c391b62dea279",
+        "assets/style.css": "7ac9b940074ddf1f0a0480b05c0e4705d239e5a7e63cd3fb35e62f2a7ccfb4fd",
+        "index.html": "15f0480d19c3d504fc86497164ce86a359a6d96977d8c5736154bc438d4539df"
+      }
     },
     "clinica-alvorada-dashboard": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "6843d5d9b84f92afefa2d27aef68b415e6b574b692165a477e8ff940a2046945",
+        "assets/main.js": "9dbd916521bd3e55efa1ba3e9cc8d9084bff05fc438c581236143617bb45f207",
+        "assets/style.css": "35d5be69d77bd076bdde15e895cf4b8e604452fb906c720199943d37e5a71cbc",
+        "index.html": "98cbd435d188b8e2e204f218cd1767260e719103ff8be35deb98136e242e3367"
+      }
     },
     "clinica-movimento": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "e0b95237cf1293ec94e287b893034cabd87007f7502baa557dc1a07269a00cff",
+        "assets/illustration.svg": "e833b2daebbb68be5c20f318a84f54156eddc70e2c30993fb07c73f304bc4f5f",
+        "assets/main.js": "145106bfac123b643233d8876f837a5c24bb6413914b88af6ab9fb4365229d29",
+        "assets/style.css": "dcf218b2ea622f18ee093bc57f98dc6de305a0923507c6a583c5b62a6d5bc54f",
+        "index.html": "399b6fd6cac826bed796d91937529903c8f83beb3f07e5d2b224a16ea91cbbff"
+      }
     },
     "crypto-dashboard": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "28612190cc7232a30b0d30e6a0645428cbf30f002b96557053dd8ecd0c4ce6f9",
+        "assets/main.js": "1f9eabf6397664306eb3de6934775b685d0e7139080d4891796d54f5d2a0b350",
+        "assets/style.css": "f12e98f42ef0cd1e8ec28e607465c9f633d71f8eccab61c6efdea5e2d64a8dd0",
+        "index.html": "35e9271ee2a8b65018cb8ab1482ab8cc6c58ad45ab2b7b5b07759f963c24ba8d"
+      }
     },
     "entrelinhas": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "b8a28e0e50becac7c611dc7237f0c5b338f0212b624c65e5c370e5bc4b6d7ad7",
+        "assets/main.js": "fc7dbf1be71ad45e3426bdd6ef8e9dd9896e706993aa7d79558265b298623d38",
+        "assets/style.css": "c5fa0a2dd585f8711482a5220611484267d584137ca241a7c147d80b47610f60",
+        "index.html": "7cbf3f1fff31c10ac8bcc8c15acbe249ffc173ea19fafc02aa154de95eab39bf"
+      }
     },
     "estrato-startup": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "05fa5948ad31d72cd25f160ef7146f3e65d037e590fad31dd043c1d1dca2058d",
+        "assets/main.js": "ec01a035eec798aa590bf2d43d32d48fe866dc1071f7058a1570ca70f02140c7",
+        "assets/style.css": "97884454949e3b283db92059e5451b413c3671f20ad35f9849cbbe43b8d19698",
+        "index.html": "11b66413525e8fee456faeb73f9f046aa3f5c87f5a6d5a6989bcc37991711404"
+      }
     },
     "farmacia-do-jardim": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "e2ca5116f22e75e59fe839a96862db64fbf2afcfa4c11bb56297a6e6648ea96e",
+        "assets/main.js": "3dce88c4b6baff8734f52bb6391b78321b837db76d0d506da4c5f1bc360c68b9",
+        "assets/style.css": "05b4eaf57f4f19b8c5e84babf9583ea2937986219cc09ce854725ae46e9dff15",
+        "index.html": "9e0024d7086259cec9a6aeb10e5f5dbf0f0b613fde4ec31afe9e2f2ed2a82ae9"
+      }
     },
     "finance-dashboard": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "2a67906b7f6edd2dad030d06d89c748819ccb3d57fc178f9fc149cac751651e3",
+        "assets/main.js": "08f252243003d58d33f7c179a1b11f15ac67c18f783d6dcbba59710c3e46a57a",
+        "assets/style.css": "3d3c19379221a84cd588f53d571fe181240365367219131dab47721123d601b4",
+        "index.html": "c96fcf63aa717cbbaf71f3130123c179e8c03e32582a97b9ec9172dc293f1e12"
+      }
     },
     "fitness-dashboard": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "1ce2ee01e2cc6003f934f3cba914dd8770873aeee31f9918aa858563bdcee6e4",
+        "assets/main.js": "a8bd44375688348cd33ab4eedcbe042a9dcdaebeba4e0bc37703cbdf5de0741c",
+        "assets/style.css": "acb99ebd30fac4bf95fbf18d2fcc8b3f201d5efa2ff5e147d6dcbdc3d097b3bf",
+        "index.html": "59d679a516aef8282b2d599561eb09d67c4ed50e749468b0e8ea6375bebdf387",
+        "preview.svg": "1cb1c0a68b8994d9eaef555000dbcb318038a454b8d8f2be8248cfe45950eb16"
+      }
     },
     "forma-norte": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "befa9a907801179ecee4dc3f26bbbe93080738bb301a53d926a0c93f5d968165",
+        "about.html": "f648dbce07bdac29751bb5eaf34325ab0999decc2a637b8e9732219cc9f8d2be",
+        "assets/css/base.css": "324ee638de5c57721e1ad35ea1c8c342f81123bf642d182615c4f901e68b243d",
+        "assets/css/components.css": "45f40deabc022d12c5abcf2af66da668d7d178510da4285441195c269ed9a0f4",
+        "assets/css/pages.css": "c17822f19849d536549829a7a930ee5f0bdaa10c38bffb0c426426ab4348deb8",
+        "assets/css/reset.css": "83c738b423943aa323b01320d01dc6185b33887f39f5f392279303adb2f56b0e",
+        "assets/css/responsive.css": "9ed4f8d716f8f6c20700e0626c619914d7f9cf0f2df231fd1d101d29f5b1ff3e",
+        "assets/css/tokens.css": "79bf2af43704f522c593ea131e3c315786571e7905ec85eb265ccf56dee280a0",
+        "assets/illustration.svg": "e833b2daebbb68be5c20f318a84f54156eddc70e2c30993fb07c73f304bc4f5f",
+        "assets/js/main.js": "36fc1eb873c709dfdcfdfdb228646b9b33e3385ab34a55cd634a9d0f2be61ed7",
+        "contact.html": "9c22d428e1e51740a0105a5ce591986a9ee746a53295a47e676c6547ac6191e6",
+        "index.html": "c2f6ff54d008d1b0a83835189a22130e8e0a80f30279ffe0bb5daed3dec2a3d7",
+        "project-detail.html": "f940aafd1552f8f804d11051f39d7b4c12cbbecd860d8d98f7061e6aea965707",
+        "projects.html": "7d527b6b9f736053bd4529f674d463161b5528e014fe0bdb9da87ce577c4b096",
+        "service-detail.html": "444c9832c331e715f366a0e655b65164c25355bfca52c979e0daf5c95ab0e3eb",
+        "services.html": "4c4551cbac2be6aa2fad517f9c0ff8299621b1a253eb614006ab0e313cc5e361"
+      }
     },
     "gaming-community": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "322e746911d0dca7f29ccc38bcae57869c77b688b5e23bbcf5a0df8953def5f8",
+        "assets/data.js": "665b622e2648aaa2a05bba5b228178a72a1390dc729d3f053e1666870a944d45",
+        "assets/main.js": "2f5ce28fd1645a61af9795df824c585e45b1b3aa3fba0b0a43c70883bf847f05",
+        "assets/style.css": "cf537719fd33785f03bb3cee76e8cc8c89516506afbac775564e738caa393043",
+        "index.html": "092459d7fffb5c24c5a164959417831f1d7f56723dd97fddee7348774a533611"
+      }
     },
     "junta-vila-serena": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "ae2a7ad51fa0bdb7d8bef4c1d5a176d38b4a2138f8974fa0c71eb165e8b92794",
+        "assets/illustration.svg": "528db223d5bec66b4772941f24874262079fd920c5edb2aa3e497f81ac1a496f",
+        "assets/main.js": "99818ebe4ffb7c6e78b2254a33da8ca4ef7da99962fb6e6f502c391b62dea279",
+        "assets/style.css": "97febe2b5b1d33fc89566ccfd93dd97ba04d3a9270a68d72a48793dd3deed4ed",
+        "index.html": "9b6e14fe85f985361340761517b15500bbb3b7891457069b7f94f1f7743a33a4"
+      }
     },
     "learning-platform": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "786f2f4e8fbce3a93e13d6c97b36f8984fe1f0a43a23c23d45f8b8c644fdb1a0",
+        "assets/main.js": "e09217a1aab086e3676f6237841089ccb5ef5f129533507775b27774d28d5d05",
+        "assets/style.css": "e007cd094aa428234207ed6940f5f17a3fea80403e37618f4a2c571077e26abc",
+        "index.html": "299ec1d27453d422d9f4050ed7d533800c7b350b92d01b3188356913f8c727f7"
+      }
     },
     "limiar-imobiliaria": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "3d981c4f21c75d07beafb08a3a4ae9c480fcc7689b451276f553b6692ef15bb8",
+        "assets/architecture.svg": "321bc5a19d94c7837b990482e216a6eaf5c166ca7aada2f953a1bc4fc86afaf4",
+        "assets/data.js": "fd7aab94ece461f992b1bc60ba936bacad50b6931549aeb041d5fb53d1dd5df3",
+        "assets/illustration.svg": "f1d7200f456d9eb733d233b7fe90abd122ad753e93dcd726d9f588147453182a",
+        "assets/main.js": "430ff9aa1f25def3c9d8a5edc3283fc866c48c3c9fc4ce94fc48c5b42d140aeb",
+        "assets/style.css": "42078e03662cba97af908a8972fefa012f55af95375e18200ff56b5943e3ac77",
+        "index.html": "a9730401f53cc6a815915da5057a2708ad629bf6ce07836de823ddb1a6287043"
+      }
     },
     "lume-configurator": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "73c42e6b33c328a05f4181e4fcbbab1a92213bddbd703001ad4d093217d50947",
+        "assets/main.js": "c738e49059e4c1b959c5b4e63e17c7fe101ff7d4a3914644053302fb347f5e68",
+        "assets/style.css": "cc1c92cd7cc4d2a56465ed2d791df0905a67a04c090309cd39a196314c40d3f5",
+        "index.html": "bb595b5a7faef3111d3ba99a7be60a2317287139aad12223b2ee0928c47d54e2",
+        "preview.svg": "30c1aeaa2ca1e639ed1650ba1673c7f951607309ed4b6a704129ad89f2f18aa8"
+      }
     },
     "lume-hair-studio": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "34d88b2dfb30f551c760e120423e691711a5b6b4cb50c2dca01d609ee9836157",
+        "about.html": "7a56a1797d054be007dd2791c91713e84873021d4e7f148d30a81442258b8be7",
+        "assets/css/base.css": "5d477746681b3a11a331e9ac34613d7214af06727a621e43579a3eb98dc50959",
+        "assets/css/components.css": "4f45bf374b62cdea2e3290371f15d5fb12ccbe598067505211f12c910fef013e",
+        "assets/css/pages.css": "c4ac2d80a732d80cc64e9c9646b72ed82908aa5f2e2df042833209f8ef391640",
+        "assets/css/reset.css": "543e71f8192dd77ad6d234c84b1dfd3c1e6f04ae824590aa897d26aec8510712",
+        "assets/css/responsive.css": "1762a7e8242e8089a2aee5ffa57a27ff4b742f7f90eeb234515afe32ac4da677",
+        "assets/css/tokens.css": "1ac9dcdda641477fea3ae47e93e24f488fe5122bb293eaf470bc10df83b01977",
+        "assets/illustration.svg": "528db223d5bec66b4772941f24874262079fd920c5edb2aa3e497f81ac1a496f",
+        "assets/js/main.js": "a6c0d541322929e368aec69a9add6c8e54f70b38b2afdb51933e27bb2d89c2de",
+        "booking.html": "0c5f05ff27b9af6502b87c9c82a4b3f6d354f35e8cd3a2e17a90abe0cd8b1b94",
+        "bridal.html": "9e4b4ddab1ccf0d810758e877b2fe337bb1184ab35cb148bffd794268d7d2fb1",
+        "contact.html": "f9f22e15d54d36756d321abb67c939c6a856e5f41d612624f0cc726bb5f18762",
+        "gallery.html": "7c2eb887c130252bb097c5a6baf4075e01113566089cc4637d1bf7395daf3765",
+        "index.html": "1093310aac043127a64b158b2460eabecaf3fb363b41ef7063f0aa7e2a28cf0b",
+        "journal-detail.html": "fbe4a3281d256e27636c7a3b06a9f7f9b9111551d1dbd9fcb127b844cab7d001",
+        "journal.html": "e272ff663bfdd726f7202fbaacf5d8a286a3661a72097331ddcc77589c2c6c3d",
+        "service-detail.html": "51579e0b698f741639d422cb31b6281088888c0b36af320ff375dcce80f0cc14",
+        "services.html": "ef1860ba79ab9bb7759d5515a41f613cb6fe40a6d046d78095cc907e9e8cc94d",
+        "stylist-detail.html": "7072d161f9382b77783b73a7b1d1ec52b312cb6a83c5e9ea0856e3ee6b39d8c5",
+        "team.html": "b3bf0ef672bc080b60e8a7eb07ff05cf6ebce1de7d883f5805f344fa11c77469"
+      }
     },
     "maison-albor": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "b46e449005a14a9cd921a00db320c38b71e7ce98fc94279db2f469199c428c6c",
+        "assets/illustration.svg": "f1d7200f456d9eb733d233b7fe90abd122ad753e93dcd726d9f588147453182a",
+        "assets/main.js": "7e71d7b289516f5551491a805d2ec694d61b11dfc47d1aeb574a6e733616f87c",
+        "assets/style.css": "4d44a6a512b1bb5dc13fe2493987924859056204a8b80ff4f9d6d556b049452d",
+        "carrinho.html": "0fd71d0675ba3efe0bfe05b0fc77507f72be697310f326a60e92b568631adc50",
+        "catalogo.html": "21780b4f967fb0a5556f6168ba20dd17e73031c38b46f33d23e4086f6b167cb0",
+        "favoritos.html": "403d3c1da9e8fe9f4f3d26c1bb73f008d169d5406bb3beff637e9767acbf62a1",
+        "index.html": "352451d79bfeafdf2e92200315df8c8a36c0882f4ebe1d2525691348de510897",
+        "produto.html": "d65fd03c85f2f982a60065ea2f4d44ea5940855228edc6b26069a1c6f55ceed9"
+      }
     },
     "margem-revista": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "c79bfe04e47bb02e99d8156577282b1f64343727661a48c07ca98d9022c907fa",
+        "article.html": "a5e8926026e9046e60991b122218922c5f5c1d607b744ad2f13c6435f10cb4d2",
+        "assets/arquivo.svg": "9c2002455ea1825c5c3ab1de3d96a12cf33f0df4c46c55e2801be2958ea57db0",
+        "assets/cidade.svg": "201a6a8950b8f5db99723334195bb3198cf3095ea734c95dfba5039516511dd7",
+        "assets/data.js": "21c68f064bc4a3badd6570b82a8c210c43aaa32c7007040c0c142089c1a43562",
+        "assets/digital.svg": "2dc84c75b1e385444861f8cf6aec5300f481183883abc347395414fb4bccbb5d",
+        "assets/letras.svg": "17af10543bd6b3499ccf875aa3b0f69ef965c1d6e6033e02d6fb70ab6894daaa",
+        "assets/main.js": "d876364bfb3206b2f2a06bcb08b4ebd8f53662e88e75f22e4680e7e99b694b28",
+        "assets/objetos.svg": "891efe01da8743890ee21e711d409240f35fda03dd8197a3e530f44df6390594",
+        "assets/oficinas.svg": "0ad4014f1fdab4c9eedc31652c5aef3d4ee9bca0739936ea946a8a3070bcd1d3",
+        "assets/style.css": "f5c28394c7e24638227d2225a73a67b163a6cec1ccf778fb2b85cef1653b1711",
+        "index.html": "5117b1f720edcb6374669b7f3c508358f3377af30aba654a498b6b645e379535"
+      }
     },
     "mercado-da-vila": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "8420d033f48d656e5c9b8a294b3523e6a355b40b5fa18ae7058ab0fec7506d9e",
+        "about.html": "71bc02b0e2eb3966c371944c42817057e6b3bd1a516a6f2750a13585756c12d2",
+        "assets/css/base.css": "3edcb9e353936272ca406e220459504e4cc8f2d64a8ce68baa4913ede2a6a9b3",
+        "assets/css/components.css": "bfaa554fb95fec0243f07c31735d7c954137907e3e1d8ff5318dfd14cc5c3c2e",
+        "assets/css/pages.css": "45c02f34b2252dd823d9caa93389a39dd43ea002f1d9eb18fb1a220d81b6af35",
+        "assets/css/reset.css": "f2874d28d7b1f29cb4de6fe302d97d25400993e13b9fe94116d2dda3e7ae6d0c",
+        "assets/css/responsive.css": "a2f524fdf86ce0e7c029fa8d498f810a328add07a625b9f5245ca1ff86dbf4e6",
+        "assets/css/tokens.css": "b1ec5946c20da0a3df8960a26f5c4bf27ea29de5db51a2a93fadb850263e3389",
+        "assets/illustration.svg": "f1d7200f456d9eb733d233b7fe90abd122ad753e93dcd726d9f588147453182a",
+        "assets/js/main.js": "a025be45fab204130527b61031f82baac539737fd81bfd56c51b6086b446fcd8",
+        "cart.html": "bd43bdeb952de4c4b2a79a74f11dae66fc4f5a70ded5577cf991b366f498a0d1",
+        "contact.html": "37f03b41bbab9d2ab246f3069a5721d00e0a9b4636173f7bc81e536c2c137557",
+        "delivery.html": "57bd1d66b4c1d7b2c35a52cd9c2ec47ad12c4c12969ddd106e89496a91d583f8",
+        "index.html": "29331258797138d5c26d79be276aa9447c8084fc754d08cd8231e1b895f40c5f",
+        "product-detail.html": "57736abae7bd1d39e24593a90bee834c296fa8fe728c22fcf832152f21a6b2e0",
+        "promotions.html": "40fd4c5dc1c50f564cc564a67c08c3f3a9ee2a2a120b6bd85648582abf932a5e",
+        "recipe-detail.html": "cfad33e46d26a8fe16bdca95266d3070bdb87325713c239906534101d67dbdc7",
+        "recipes.html": "43bd194aa600c46e1ee78ed8717a2861d46abb5c12073de395015cdff06c0f83",
+        "shop.html": "56b2e1c59ea2b7c98a94c0a383cbd98675480659767fe08237e22c46cf59cec7"
+      }
     },
     "mercearia-da-esquina": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "838fcd52fc08ee26d9baffed7dc3503ef14733aeca6fa6100cca0e222554c2ab",
+        "assets/illustration.svg": "ff76b66ac54cccaffd0dee4e2aa1e751a01cb10f340a29bb12536092dde3658b",
+        "assets/main.js": "79f11f404469d0b2ebfc625dff05835c8fff2db5b08e432a44ca14d84a438cbc",
+        "assets/style.css": "3c13d97446139a002e7311ceed1c9cfdc73cf3078d802d9cf13ca10071a1c3ab",
+        "index.html": "4633c9a939b7754022f7a2001152343e16ab2eae6479e8696931307b67de9dcb"
+      }
     },
     "music-player": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "fb83793954d6d30c4872bca42e8cfc1fbf8d4fc786d4432d94a8b26d77af3d38",
+        "assets/hero.svg": "8bc612f4b779b36eec241e6c04bda8c6a5f6e3cca6bd5eb72c59aeea85e8d039",
+        "assets/main.js": "26692cdfea40af552211c15b81e41d6bd504436b08aa6d99ffc69aa84b29f5e2",
+        "assets/mar.svg": "39026df50c6f710fe030217bdf7436b91239f22eaae201bf79e947eab526119e",
+        "assets/noite.svg": "06794c7226a7dab77533aa4e61c69e8b623f504a03786137cde853c18f285650",
+        "assets/sol.svg": "8211bba5acffc4a7f8fda4fe79190400d295e4e31098196a0ebd1b3ee733cf52",
+        "assets/style.css": "714b0cd1e89362df79c64d4547f46c427c6b8865f526a642a740c45f9d879f78",
+        "index.html": "239132e8f9d4ee966429a59a4c64a9445efab7e769a685997b61fbbeac47034f"
+      }
     },
     "nexo-ai": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "assets/main.js": "fa437f230d4afcef00a9c671b4dab06b293e251d4c330984611af314a9d4217a",
+        "assets/style.css": "3ce55370e0a3dfcca270fdaf971ad20092eb48367832f156c05d1648f0821e08",
+        "index.html": "399b9430927d76241118a8357d5b1d68005db5a2eb05da3fbb0d9383f9d5238a"
+      }
     },
     "oportuna-vagas": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "50b0aa5dc4fc94cba104bdc493410ef13d3af3278cc6d1a7535bc2324ad08b69",
+        "assets/data.js": "05ecc555e2a545858e3bcaac88792077bf69f89e7e8c7ace3a6de47183c35baf",
+        "assets/logic.js": "99e0a4f8e73d8620d6d228d0e7bead1ee6fa31b6d52ff30639a881c6bc75ae0f",
+        "assets/main.js": "b8e63e26a5622ecb2a69db12a8520db9e0e1674f51089975faf547a04c97c5b2",
+        "assets/style.css": "aba51980cf4d18ffbc28c6e03fe596eabc3a0174813b093139bb0bb93575fe97",
+        "index.html": "83bd8fbe04a3b379b704b4345ba0de623a2da97b5b56c23815371dbb552fdca0"
+      }
     },
     "orbit-saas": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "9c433dbae577c7ff52ce8d19ab57f2862da864c850c3a19536d5fdd9713768fe",
+        "assets/main.js": "4bd994776f15105ed7a89fc7d6332b3f65fe3e6f54a4ea5a003e40ebcf852c28",
+        "assets/style.css": "6923c272bd1a56b1f83487dea08fe8c887477e216893bd461fcc0d9a2d0b288b",
+        "index.html": "df55849d120f2a7751885492e0aa2daed97a70980e97fdf64170f8a5277ea0b6"
+      }
     },
     "pastelaria-doce": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "4f9e2a999eb2c28cf2c2d7cdf4fd9493a9ec4607fb4927000a17d9efa45c1873",
+        "assets/illustration.svg": "528db223d5bec66b4772941f24874262079fd920c5edb2aa3e497f81ac1a496f",
+        "assets/main.js": "d0dd8aa2980a6c0f80430e84ea3a84208ece5d0a859618e2028b414e5ebef3b2",
+        "assets/style.css": "026400867737ad9b11d21135445d332164426748dcd31763c14d5b8bd477157c",
+        "index.html": "4c252346b19305d777bf53db4b4a98f11cacc0f9fea0dfc41602e4271f4cb1ec"
+      }
     },
     "portfolio-developer": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "cd6239b631e6adfd1be5c5bec99c176ecf1d6ccf7e663505fc0898dd2a6e5979",
+        "assets/main.js": "f74ce54dfcbd837385d45deb16bd6ea214a5d4c1c02de1a0d2c03d02ee203dc0",
+        "assets/style.css": "e6d36ca3fcdfc97cc6858483b12cb554a98c780dd6e53125794589493675d5b6",
+        "index.html": "306a2028ee3c46827620a3b7077c2949c3b38b18d7b32fca0b82457a25d49563"
+      }
     },
     "project-management": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "23fa650351123f90bc6b75948c98bb08d8d05e6105d00f3908625ef8d43df1bf",
+        "assets/main.js": "141b2155d0f6eac99200b74e4b712a870f7b5169a10acc54b1e8bddaeb857c1d",
+        "assets/style.css": "936a049734ad19ea0f69de6c8f1bab3b068e119d296f5878b2e1de445bc19ae2",
+        "index.html": "287307466be7b628c9680758a6f56a9796295880d4082626627e059be8d5790f",
+        "preview.svg": "1c13120fa12219ef8b689cdaf1124a7c7a42a8d55f39cbb699c8d16dfe09abc6"
+      }
     },
     "pulso-conference": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "24417d03c4507eabd76365e0c408c61119340d87043350ba100624a6523eb024",
+        "assets/main.js": "e8df9b9b514f6819d963f8dad1ff8d1b44b3206e45e4f614c1892e88f844ed1c",
+        "assets/style.css": "15b1f1823c49cee895e379ba2bf3e9699c75c7b702447ad89512f2befa4aab9a",
+        "index.html": "2cd216c60533adafaafea9799c00d94ced3b6a065511a89e1d34fbcda6d07dd0"
+      }
     },
     "rota-norte": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "assets/illustration.svg": "ff76b66ac54cccaffd0dee4e2aa1e751a01cb10f340a29bb12536092dde3658b",
+        "assets/main.js": "701d5209082f682931ed4afd0b234cc944cbfab981eb6a7c2a024ba2da307ab2",
+        "assets/style.css": "43c1eeda2ae4cf4c314304ba4db76e085c1bfe39bd7de7a24e98f4c58111141e",
+        "index.html": "d73ab65acc51c47e65e87eee219349d7f62fbba5fe3ef70d119e900766faf492"
+      }
     },
     "sentinela-cyber": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "94f1c9ce875c0ec1b1a0d9715b873e120ec6d74f41fd816de3c0a2bfc1f96f2f",
+        "assets/main.js": "1f24e58efc79553583b83ba83668d82575e59a9b553fda90da5e4cbced3c2fd5",
+        "assets/style.css": "7bf9113b363e7ccbe05a70721609723893c24160f0124b4877533f9bc2dc2e73",
+        "index.html": "fbed59c81592f49c93902c597cbc27d5ac7d1bb30bdee8f641a4cfffaedabff4"
+      }
     },
     "solar-do-sossego": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "df5467de10a92b86afe654f60e460af4cd5dbaebc5f789cf0257d1138742cfbb",
+        "assets/illustration.svg": "5968a829381d0b08da0d57aa4223e272e1b4f841f79646bd10fb008cfdb40870",
+        "assets/main.js": "130d100faf411bfdb4e81cbcfd259fa1fd21ea8270d599f66513a52edb4555df",
+        "assets/style.css": "adb51e44f686c967a8c0fac3d3c423eb883d62791f37d8ec48b3dbcadd17bb1d",
+        "index.html": "bff4f23f34b62159d09f0128b66c6aad2e7674d15e1d58da761e870765166445"
+      }
     },
     "travel-explorer": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "assets/illustration.svg": "ff76b66ac54cccaffd0dee4e2aa1e751a01cb10f340a29bb12536092dde3658b",
+        "assets/main.js": "eaa53dc2d2d456de78c1f5229d6d3b768735126c74d2796e5a4da4587a831138",
+        "assets/style.css": "62c55fc35c49ef71b2851a6b28fc6139a5a4ef6897892f1ff32e913ca390b990",
+        "index.html": "5d05bff977cd2cc4bfeb77b9edb9e8313bb5022e9fed58e44f565c2fe87096c2"
+      }
     },
     "vertice-training-club": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "2b7125f70c24be4a4c035f60944c458692aafdc06f46ca317575dd18b589f7cf",
+        "about.html": "9cebda909185c85b0c39b87b6c21b1bcc90cdda8c4883ce094117012a1e5f953",
+        "assets/css/base.css": "b9460768d34feb58d42c003f7fe3df2f606742303e0ebe76a92e301fbc550472",
+        "assets/css/components.css": "5d79b0b95a889af7008baa1dc9f018f5acc8b629004beb1a0a5762fc0bf83589",
+        "assets/css/pages.css": "d1a91b960c714bcea6c32421b0aee869555c5c393131d70c00bb97c6a639a639",
+        "assets/css/reset.css": "366d3a8272f37618da9e0323fa02b0a9751d5c5bf502f3bfea7b7e31351bfe8b",
+        "assets/css/responsive.css": "59a9435bea1a920d167a5b8284ee58b6c9ac8103b8ddb22cc8463ec1965c6bf9",
+        "assets/css/tokens.css": "66aec7dce917e2e67fe4ba92377e948deba1ecd476b5bc960d9e1787e4745a9f",
+        "assets/illustration.svg": "ff76b66ac54cccaffd0dee4e2aa1e751a01cb10f340a29bb12536092dde3658b",
+        "assets/js/main.js": "81fc79fdb5c3b362c5d139d650077ab9f07035553dd0597505fc2090f7fdd671",
+        "class-detail.html": "1b6f5d7b9c1ce6471fcefe32ad486868daddbc9d7bd92cfe975fac312e62cd92",
+        "classes.html": "b5ed8bd9c9e6729e47e8e0910ddf6190a7b837087b6319de8a5786a181f1b508",
+        "contact.html": "9254ef814c95c29597b343f12146d1cfcf70be2e6c600b5c0d6baa82ba68c10d",
+        "facilities.html": "81fd439470807561098079ab9bb8d6fd09aebb1d87c75554c13999d9b8db61ea",
+        "index.html": "9118c63c65cb64d523220091cb6c89f432695f178e68139244a30d1fbccbf998",
+        "journal-detail.html": "780f20bf81a2a17f47a97b6bda27dc1c523151b3a33f895a7157ebcea8a549d0",
+        "journal.html": "17fc6d0ffa181fb1d0eff97addbac2f06ef309b94fd2acae551b4977eb2001b6",
+        "memberships.html": "107e57297306183351d80a1d471051ea65b43e95c316e6ed0b4831fd513dab85",
+        "personal-training.html": "06b57aa35139d83b7d506b39d61440922dc9be8a3dd600825b4020897d843986",
+        "schedule.html": "6f0055b0423d9d58214fdedcb7a9d8c2b0beedd2967a30d81b9176ad76a9e701",
+        "trainer-detail.html": "07a59b451f7d7a74e21320b253dea1c79a8006ce204285943a27839061d6a320",
+        "trainers.html": "03fed2a03b436df49e9d88727588259d9378f6aeada3e6d4d67bbb01a69872c4",
+        "trial.html": "50f5e01b59b3c38fbc5dd4e709f3e90c644953b6a5cbda55054762e871b49f4b"
+      }
     },
     "weather-app": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "suspended": false,
+      "files": {
+        "README.md": "56d7784fcc73098a7428b7660d77df7990122f70c10a5e30e558dff62f7b0687",
+        "assets/main.js": "804d9caab97107049647342ad6d9eb8b3faa3fc045f4cfc5fef0dd41ffb36f25",
+        "assets/style.css": "e1876c18e8ef6601daa05fd63915be6a2f8980429877dd2c303ee756cc60271a",
+        "index.html": "5a5772263ba63c7059952d4b6f2a6713369aecff95372c6e4b2d77069bedf157"
+      }
     }
+  },
+  "thumbnails": {
+    "admin-dashboard-480.avif": "898fa9542d226b53c7d09a03223a432da7f1e6b6f5f5434123d82817317f01f2",
+    "admin-dashboard-480.jpg": "2b3f636d23ffbfc1811e0767249941cc9f2f7e2d75712315c5e7a94522c803b1",
+    "admin-dashboard-480.webp": "a23edb434bac4efc1efe49223563a330ffb13a27f054889de14e0f820ad368fd",
+    "admin-dashboard-960.avif": "a18a82139ad21d92b0f51cc96ae2d3391ce73c66ec3c34a0a4b4cc0cab4920b1",
+    "admin-dashboard-960.jpg": "bf3a31da19aa85360f14ed53ebfb52bc726b9fd0edfc9ac0c0fe3747d786459e",
+    "admin-dashboard-960.webp": "54aeac38496b843a090e9d103921d750f2952c78cb43248323eea89753137b9f",
+    "agencia-criativa-480.avif": "f07ee5367009ceeab64cb8958a52a52c7a8dfc2b39b451a8d703325b86e1d7e2",
+    "agencia-criativa-480.jpg": "b4b37c85ed27bb277226ea02f5d7238dd549290e3a7524ec90d987848b991c43",
+    "agencia-criativa-480.webp": "ad2ae1c6c4a8df5a66c39c7e26f012d23561eed434d4b7a945732e28b5a9b108",
+    "agencia-criativa-960.avif": "4702868057229cd844c234051a1da9c7b46f9caac4319f898586401be129d228",
+    "agencia-criativa-960.jpg": "9a6ab73242e6b76b3b3053eaaa526e239b2d254bc5bdcbf3ce6d4c4bcb98897f",
+    "agencia-criativa-960.webp": "a36106a5367f675437336cfdad3c5c7b3227fa0106df6b0bde31fbdf01a76d00",
+    "agrupamento-horizonte-480.avif": "a02b72f16ecc032349aa1696d6528fff9193bfeb331bcd11bc30f84da7b0e2a5",
+    "agrupamento-horizonte-480.jpg": "1d512bdf21513f80a8ac17f9612c7a49eb4e5ff0bdbbf13d870674847eacefa6",
+    "agrupamento-horizonte-480.webp": "d3219b36e04261f00633524c3df092b5485dc3f44db59a5589161b8ef859f417",
+    "agrupamento-horizonte-960.avif": "970c0e74b1e979dfe0847580761b135c6b3d7729bb0f693f99f7bebf58b934e0",
+    "agrupamento-horizonte-960.jpg": "6b885e5dbfbf762d616b2e0fedbc94126235dd14cbdd61f03673cddc60e60e1b",
+    "agrupamento-horizonte-960.webp": "436a2c94abe6ef16082c483644441d2f84d4716538e33886e873652da5ca6205",
+    "ai-chat-interface-480.avif": "55f4ed625b2d682917cc2e8a50a20650f4b65118c0b67a4ad92f9889d573c73a",
+    "ai-chat-interface-480.jpg": "c9eeb19cadd4d3d1dfb7c9b3fae0f1fb4a5ef2e35473582c6fef516c6fb5a6e6",
+    "ai-chat-interface-480.webp": "30d7fa1b220c0a73a150092badca56d9604c05f2fb30016dc18ac8516481fdcf",
+    "ai-chat-interface-960.avif": "5d4faa3dc2b81e2ef742afed0bf99f3f723110cc0377ae4f2058c0eb6949445a",
+    "ai-chat-interface-960.jpg": "0ff552cfd178ebd4d33d04640cabd936668500d365e2460ee205d6b712e806dd",
+    "ai-chat-interface-960.webp": "22a4215672f66e5d3a99c2fd631c3eb7435e5a26babbe8f2907579c0c25afa4e",
+    "architecture-studio-480.avif": "cd43446450071508c426888a958ad26c70c195877d1a69e3437704bc966d3c57",
+    "architecture-studio-480.jpg": "f5338dfd19e0f526c5662df97512057c3f7dd92daa25d507cbdd941c042b9f64",
+    "architecture-studio-480.webp": "9c137cd068b2a963de434d1a9994f823f3d42b4b5f9beaaee4d171b23a5eb6b7",
+    "architecture-studio-960.avif": "685a53c149a421b7a7c22c588a56855578d055f8bd3e9c5571b9027fbf04a1c6",
+    "architecture-studio-960.jpg": "14edc58b2f8b2c2580ad4489f208fd8dbee84103ba10b474ee879a67aebdc3c8",
+    "architecture-studio-960.webp": "05124d007bf44425633c61fb48ef829ea993ca6adb9e0d3e39ddc752d3b477ca",
+    "atelie-digital-480.avif": "248fd154f4b509b20f40143d6772c12c313f747c2f841fe3bba537a62e160ffd",
+    "atelie-digital-480.jpg": "da80f9cc64c4dd813362d7faa763d71e5bc9de3aec05ca89a8be07b22f1ecd81",
+    "atelie-digital-480.webp": "c4ab0cf35a0c85876684c539d4b474f69998a887215b67f14cdf6ea513a5235a",
+    "atelie-digital-960.avif": "20cf37c07c2bb0833caa3ee3a408e089e2ced3944783c74d6faa1529560471b1",
+    "atelie-digital-960.jpg": "28416c9f61231b993652fb190fcb856b5d7c063883c54b610a3a31bb25c7d9c8",
+    "atelie-digital-960.webp": "b3d7c90996158cb0aca829d14703cc3f2b629ac50fa12ca5273c53136a25f78d",
+    "atelier-tesoura-480.avif": "7b832054b44b669583b79d991cc428ffa5d003ce37a2d7f65440f4866e24790e",
+    "atelier-tesoura-480.jpg": "e4c24148bc1fe4be3e5f6ffa12d52f7b86b7d4db21a3be727ca3f464c4999e92",
+    "atelier-tesoura-480.webp": "3264704ec6da870a9d18286ac0f7a8363d7c6d58daf10fd6aed0363fa2a5d0de",
+    "atelier-tesoura-960.avif": "2a43c8f2113563babcc0fa18acb6c0b3b8219a44be05464ca78b4b29a955d755",
+    "atelier-tesoura-960.jpg": "5aa8acfdf316350cc7f4c87f032244a27cdd50c9d21f804b2f5232779ec94e7b",
+    "atelier-tesoura-960.webp": "0bb300640b7f9d495ae5f2f956f073c539a59dff42ecafff428eef67fb9f1384",
+    "atlantico-fc-480.avif": "c046cf49eb7e5465566c6f159ba9b07cf7cff6fcd61b9aa5942ac56b6ad57f0e",
+    "atlantico-fc-480.jpg": "24280e060ee15546acded17bb9f9c34aeadf25a96a54c71bc59c61f86cd7a9ed",
+    "atlantico-fc-480.webp": "5310faf26d7a1d9390c2f4c6b2e137f295092b4d47bb6a261af4ca7a323a388a",
+    "atlantico-fc-960.avif": "db69850d2f0ead4acf86719939d0f8991d0079aabf03023f226aa098fbccd069",
+    "atlantico-fc-960.jpg": "83934207a2aa94bb0660ee46010cb7fa32e237ede73027f7cb872191d1d7baf1",
+    "atlantico-fc-960.webp": "c2073b7ec7ae00adc7b450b445cf73ce8e938505d54c177d841c0cd0c41b4103",
+    "aurea-stay-480.avif": "7a037ce7eb424571a2f2d146b887440185180e77af363ff35ade98d932c529a1",
+    "aurea-stay-480.jpg": "361556b7b2a633a7b06c7adcbee98f02a788e1dca064bcabc713dca0e0671c73",
+    "aurea-stay-480.webp": "3dd1007a1af1fc4c52966fe10b1623583bd80a9e849866ad8aa98942ae35dd20",
+    "aurea-stay-960.avif": "ab545d95dda50036332b2eda6e851c9dbc19b5c092d9df3d36dff083fd9d7e51",
+    "aurea-stay-960.jpg": "e40f5615892ae7512ec5de3e953909425cb028cb4066bd728c3bcdc4a191675b",
+    "aurea-stay-960.webp": "c19c220c4abeaafc1a252dcfe30640391c429efe63c3bf64608c5e033a13060b",
+    "automotive-showcase-480.avif": "3058d96a35017f917532e843b4cf4c72b711a03b95fdfea992c8bba6bbba5927",
+    "automotive-showcase-480.jpg": "043f3b2ac8e65c1f8c3b3c4c2f4ab406cfd1f46ac9199791da589b1aab878118",
+    "automotive-showcase-480.webp": "fbf560525a09aeb81027ff78baace4d36f1a8745ce09637951a9d3ab41ca7040",
+    "automotive-showcase-960.avif": "68424b39d3b16e0f823d8bc910caa0417579a71fda408f97bad87426cb248831",
+    "automotive-showcase-960.jpg": "b2ffc91adf36a586f4e0e98f004986657ba708773d7eced570e11a41668b62a4",
+    "automotive-showcase-960.webp": "d47a5a2f16b47d3201c35a1ea8c7589821affd314c666063257a55ac16b61863",
+    "cafe-aurora-480.avif": "54e413f8e9ce28e13e083b0184b19e980c300b86b8f4616362a4183339ee8a3a",
+    "cafe-aurora-480.jpg": "a1734745fae587313e816d45f0d64f3577642325a2933a6d597149f8d361468d",
+    "cafe-aurora-480.webp": "13936fd7b2f458373148267bfd9e98afe68516449eb0af44b8a0ac79fda69e49",
+    "cafe-aurora-960.avif": "96fe3572170cfa60704a568b0c84e79a9aeb5938e33074ba73a4a4f426ec3860",
+    "cafe-aurora-960.jpg": "6690ab7e5827462f81555facbead68dcffe83878a3e34754fd8c28b6dddf51be",
+    "cafe-aurora-960.webp": "0c323fa0ae53ba0d456472bca69846891f55620199603eaafc42285b2f338fd4",
+    "casa-da-mesa-480.avif": "0476fbb2cba9a034b5a306b49967bab8048489bac0c2c8e87217499bc21725c8",
+    "casa-da-mesa-480.jpg": "f00e50f21c76440d775c540e91ea8fb4208f36c9ab9589513a8abe20e350383d",
+    "casa-da-mesa-480.webp": "6d1f42f7cf438c5e9a7c75c698fbc3fb2f3a71d0ac77e322555d81b6fe1fa7ec",
+    "casa-da-mesa-960.avif": "08c985e9f956bc9792382e6453fe792c475a1961de66963742e085f1e93a475d",
+    "casa-da-mesa-960.jpg": "02054e350bae2cee31b0df6cc667d30d6005fdaeeda1647f518afe960886ffd3",
+    "casa-da-mesa-960.webp": "e8023847ef7d305e1528e54fabaf6755ed7d78fa84d87cabfadeeccfd802b047",
+    "centro-saude-ribeira-clara-480.avif": "f20d23e1f6e0d2a5652482036368f58595def349458f97921d41100cacec937f",
+    "centro-saude-ribeira-clara-480.jpg": "c6711aa9b93c6c9b9a07e7b677673cb5d6292b312ac1b1e879a8afcf35a5429d",
+    "centro-saude-ribeira-clara-480.webp": "63650d80e7fd7be4cab918bf33406d39dfa0ce99b4fa111168fcb6084a0e1e74",
+    "centro-saude-ribeira-clara-960.avif": "73331408daba707bfeb30bfcbe9a5504eb7050f9401e6325e3ba8530f905aab9",
+    "centro-saude-ribeira-clara-960.jpg": "e373cc7af145acac995e5a92052b0b000e78a3c77d87adddac1d5e5cf926e9d2",
+    "centro-saude-ribeira-clara-960.webp": "5b7227f8936a4e7c6fc155725d2bf71eab3193792804c5e2ae2a389544769023",
+    "clinica-alvorada-dashboard-480.avif": "b032a983cf5110cbd3b1853e7bb90aa8c1bd4d1b14ae33c794d639135fc55c40",
+    "clinica-alvorada-dashboard-480.jpg": "ce93f2119cf2c550a0b6769beb64fe8a3c7ea0cc9ad64a277a4f05f0d09232f0",
+    "clinica-alvorada-dashboard-480.webp": "6d12c04003c11a8f171fec557452e36cbab57bc116fd8f0e6b2ded5ed56eeb0a",
+    "clinica-alvorada-dashboard-960.avif": "0ff1749ef6644de6671817f3db216e96853f1b000401e03e2c970c571e902001",
+    "clinica-alvorada-dashboard-960.jpg": "af619ad84e2b40ac7fe32710ea57e6d7709eef1d50b0ab76f1c132d66717b392",
+    "clinica-alvorada-dashboard-960.webp": "8468e6877e10c81fd7b372f2228d1f3eab4646155331f867f79cba4156e78756",
+    "clinica-movimento-480.avif": "c6d42b08c5d6f819f6e04a46a41fc136118da299f4286ca2b97aa6db16f0668d",
+    "clinica-movimento-480.jpg": "04c9b17615250cb2b4b294aadb1047b1f12e83c1c06225e2caf659c4c55aae0b",
+    "clinica-movimento-480.webp": "8e07381378f82ec441254e090f84f1e554f2a84d6e4e1e517819e0af2889855b",
+    "clinica-movimento-960.avif": "66faa7e4009d32d47bea9ab0e218bcf19a4cc80454d526ad9cc691e184ec1829",
+    "clinica-movimento-960.jpg": "c0434a90018a8869a1fb09534942406d05201f18693f477121d4631f9cc66f45",
+    "clinica-movimento-960.webp": "ec76bb748004f3f5a4701336dae60a2f24df5319d1675558f50d52df0e410611",
+    "crypto-dashboard-480.avif": "150b92c5a6a7e60ca597e7bdfe8d6109f670d7b76b07e9a6aee2320886521a54",
+    "crypto-dashboard-480.jpg": "72c8646e1e3be32bb316350e6dab3d0ef30f8d6eddfd079976423134cc4fecbd",
+    "crypto-dashboard-480.webp": "348ef2a96b5b184076ab54735993de49c1790ecfbc8d6d72434a3e70cee7aa44",
+    "crypto-dashboard-960.avif": "1c4b03dddca5f2506eec9373630ced7ffcbb8ee6f3d15d71db1ce26d84a77c37",
+    "crypto-dashboard-960.jpg": "17e8a3c400502900a2cdb3cb6c900ca13f017067b5a2cebc6c73fa48c2539a34",
+    "crypto-dashboard-960.webp": "e26552f2a4b76fec7033a939a7fcd8abd05f8602871e9ffbbd77971b223e99e8",
+    "entrelinhas-480.avif": "986ea5dfa240ebde3ab6dff195459bfa31381b5e5b398ef34ab55d7dae221653",
+    "entrelinhas-480.jpg": "a80e530738d42b0df4236da3476f9848b5584525e00735b6d04caeebad3f1621",
+    "entrelinhas-480.webp": "1b50de1d4922ff14919e75fbc97bf3c2a91232343e75bf8b1a957c95abffa6c2",
+    "entrelinhas-960.avif": "4d9812cdf1c7b7951a1933a03f157d57196c0f684d46d97ff2c0bb0e6df06b3d",
+    "entrelinhas-960.jpg": "8a85e015c3e61dfc30675b5d403070615b4bc405a50163e0e4219a92d78ac1ad",
+    "entrelinhas-960.webp": "1cfcf89380d8ea0cef39a43cb52ce77efb9d345c802a191868c3e94b7a6e2b49",
+    "estrato-startup-480.avif": "4bb7e9ff0caf99bd91a625f860d23c52d9d3f2788e6f502ac9b20de10700f033",
+    "estrato-startup-480.jpg": "8a94dce2ca9b876f722559bc83b07cc64dfaf5467faba5da3648c8e07dc4ce62",
+    "estrato-startup-480.webp": "b49b7f6ef93750d4916e9abad908d792ff8255dcf81a8a682bbfb05d772a5e8a",
+    "estrato-startup-960.avif": "0e928a2fafc47a492818bad89fcb2f9f97f079e19081e6229b3a0a2a307c0ad4",
+    "estrato-startup-960.jpg": "164b062ded2c9f08b8acbe41a1345cca157b3bfdcb4f29a4e796db3c32e09021",
+    "estrato-startup-960.webp": "71ddf3baf82395cc542bc2b0a024e1bafa4e9bcc42dc3fb181fd61c814279801",
+    "farmacia-do-jardim-480.avif": "54623be755fdf291cd391fb3799bca54281be53b16d37871aa98e3202bc61009",
+    "farmacia-do-jardim-480.jpg": "fd53bea275b8bbeb93678dd14aefc2e856d7a712c1283dd89b48e48bf35420f3",
+    "farmacia-do-jardim-480.webp": "581350e571e590501740a4c53c96ece8258f46e3d1f72cbc73a7982b94efc12d",
+    "farmacia-do-jardim-960.avif": "9e81cf171fc465897d36999e827589ded3c491d1a9f6074735dcedbbc800c775",
+    "farmacia-do-jardim-960.jpg": "fe8b57b5f246b62367a381270a5fa37330aca21547b0e59fab4571d68e304e26",
+    "farmacia-do-jardim-960.webp": "3687ef254778c11e2b3f15a506c697537d7fc1d7de11182a49b9672d72d9a303",
+    "finance-dashboard-480.avif": "c8c9bcea63befbc5eebbbe4012ceb6e78c2a697f4de76e7025169049efbaf0bf",
+    "finance-dashboard-480.jpg": "fba411329a9d72275be2f375ea1e45b265117576440a31b6ee445279367dff2d",
+    "finance-dashboard-480.webp": "86fa224a6f43961d92e0da81c6f1bd5423dbe08769aed0d692fb6adf968e0fcf",
+    "finance-dashboard-960.avif": "5efebb42bbb8ad2695b3e8099f0b0a85ede8b7a6b6cb9ec3f75fd7ffed0ce470",
+    "finance-dashboard-960.jpg": "156107fe38cb0b93410c420076003035ff9780b448a3323f77aa0403cb4ccdb4",
+    "finance-dashboard-960.webp": "50fe96079a1c7f7ab36a67b88028a8bfd572c8f2acf1c864259710ed85cee23a",
+    "fitness-dashboard-480.avif": "b706300674d217d6af0bccd3c7e2327cff5e79d4d7bebee1580b982f9bef7c5a",
+    "fitness-dashboard-480.jpg": "aedf3b335d12dead125afdca524ae6d2e312e8531bcce17de7b65ac06172cf8e",
+    "fitness-dashboard-480.webp": "068d384487f070d49d54490b766231621f767e14b161551c1f204b5301b2f680",
+    "fitness-dashboard-960.avif": "1f1591a347475c96b58a45bfcb1ee62de47926ace28e05c2f786fc337740b8e5",
+    "fitness-dashboard-960.jpg": "52c9e0ccc42ba950d6d9136495a152a112ba72bb59869ac91985460a155dc6a3",
+    "fitness-dashboard-960.webp": "150d374e25e5e1548896e159b24e6b6ce132ce1698267a6d29fea3b626d765ba",
+    "forma-norte-480.avif": "0d738d77d198c3300bfa848ebcc26967e2a4a3dc32ce8dd593fb07f76d8eab99",
+    "forma-norte-480.jpg": "f926287631ccdc96ef8920d178e60ce7606732d293dfbbafff9fc8cb3a85d860",
+    "forma-norte-480.webp": "fc23292deba7bbc9430793fbf5a028386913f34dcf4d269b3fa1172a4d931851",
+    "forma-norte-960.avif": "92f1d575cef8caa954db69175df9132f852a27f4dd822c9e0bae204adb5c1c19",
+    "forma-norte-960.jpg": "e65ef0b13c14d5b469bd91503ec441db8749142766659076a4e4fd7407389f6e",
+    "forma-norte-960.webp": "3bcb7d18c19dc919a7ff921c7394a98299eae2eb508a16601f2afdb605576f8b",
+    "gaming-community-480.avif": "3540225a70c9d225f42d0b3f4023f8b5ed487f1bea099618537d34cf2de01662",
+    "gaming-community-480.jpg": "e958240833d5bc06b2c02fd7948cfb27f2aac7bdb70448004ce9a3d413081087",
+    "gaming-community-480.webp": "1a28f68762c7c533086d23ee16ab954ede92b7afa841d686f2b8533d39823db7",
+    "gaming-community-960.avif": "7c0f1c4c973ddc7fb8823147bfba74ff306597756e1183d33e4e86f8c0331bb3",
+    "gaming-community-960.jpg": "d5e0eec825556974df538d63d0bdb1d0baf396ae18ccac330454c453114d63d9",
+    "gaming-community-960.webp": "bc2b49901ad582069c6479279c5386db94de40791191a3a52a9b577f5f4d03a5",
+    "junta-vila-serena-480.avif": "a81bfbf8551e47a55b5cfad52d6f25c1df31deb370b1ff09f2f5dca304e4565b",
+    "junta-vila-serena-480.jpg": "006e1315d7fda47d569fe89a619a2ce2355470e967f9d7b9ddb12bc99336c39c",
+    "junta-vila-serena-480.webp": "ffba2a977f1cf73411a61e951b91952a4591a07b314a788a2e6caf54bba2d921",
+    "junta-vila-serena-960.avif": "7bacd308e436bbca368c7ee6b202709ce12f14fd885ef35f75272bd3cf5496f6",
+    "junta-vila-serena-960.jpg": "ebce0cd4eea13fb751061c8989131e32b4e5def645e6ef5b6d9b50e27280f19b",
+    "junta-vila-serena-960.webp": "12f62b77c33bfa50f875609f128b35d4974ed5a0e5d4c8bb9a5a83a943bc327c",
+    "learning-platform-480.avif": "d2fe63e370ac77368a3ad600c81d49da8e4f5e4cd27a2cf9f17dfcb42bf4e1c6",
+    "learning-platform-480.jpg": "6ad5e38d3d29845cb42d78ebd917a6079d617ee459de70312fe4e5f6ac1c3238",
+    "learning-platform-480.webp": "dbc274296fba8f386fb669910fdce4fed13993a49be1cad7d2de458591c5468d",
+    "learning-platform-960.avif": "6e4991f4a4844f850ebe9559fa804728af80cd598445fe5f7a0b53f2688c9fd7",
+    "learning-platform-960.jpg": "79a599adcf874878c34cef145c294b164ce67bc3586df400f8950bb70936c125",
+    "learning-platform-960.webp": "e77eaf1207c79fc7b19e1adc9a85ba126af2b9153b32166cad36ed072545f2d8",
+    "limiar-imobiliaria-480.avif": "7746790b0d6c31ed75ca6eb0bafef05a9c0f0b4b87be5882121a928b28e7b1e6",
+    "limiar-imobiliaria-480.jpg": "6795cb9b0efe8e315cc64bb2f30384f7ead3d41ee961db4d5553eedef2311d79",
+    "limiar-imobiliaria-480.webp": "0058c9a608bc7d46bd293e5ebdf4e57f91e057ff917f405e8c2100f57bc2990f",
+    "limiar-imobiliaria-960.avif": "780db960d8ad0b367001f2c41e6f6120a4b31f1bb13627bd4551fc935c86a50d",
+    "limiar-imobiliaria-960.jpg": "7c5de36f5ce867f49861e19a40278da4d7e6d2239957e7a7824917c272eebf49",
+    "limiar-imobiliaria-960.webp": "e81f604e54bc51ed7245a18b59c054c1ca9790592736404c747eba3ce47338cf",
+    "lume-configurator-480.avif": "b6c2dd198360e8330eb9caa977b7296aabfb286ab25a77122a6227c0aaaab3be",
+    "lume-configurator-480.jpg": "223cedb63da315e87603579a509396d75e0fe05ef22bc726e4aa619d767c305b",
+    "lume-configurator-480.webp": "38a0643af4b1cfdc1471387d527f1709f2539101fe6e1f53d68e08df705b6cb8",
+    "lume-configurator-960.avif": "7be22da2841a76749302000b3fd8e53666de0ce082f34ee458ed6307be453dd8",
+    "lume-configurator-960.jpg": "81e0f8c5569815d6310d94c8ecfa611666da5e70fcc7fce59c2fdec0c507d482",
+    "lume-configurator-960.webp": "eb0b8e4663e0fd371880353894b655b1ffea514ff99f80d0959a5566e6a298fc",
+    "lume-hair-studio-480.avif": "f13f27965ac20a823e7533dd4ea1c48abb0b0df1c04afcdb1089e8e6a8d4102a",
+    "lume-hair-studio-480.jpg": "2509e08ba2c850833781590596bd53ce0fc2759bc1d2b9755cfefe4741be7a38",
+    "lume-hair-studio-480.webp": "2cd83d06a2914668f4d6db24a609d0a118ee95098850315e59a6e4d1ae002117",
+    "lume-hair-studio-960.avif": "d7fd5f3c614ff87784a86e9be1519522c149647ffa357598a946b4a6db607b81",
+    "lume-hair-studio-960.jpg": "19c8c15faccd34dcf97682c4d6e43f46b719a8d642b816a6a32f2b325c679a92",
+    "lume-hair-studio-960.webp": "597ca0fcf8db1916ab02c417bd2a1ecea6c3925a1ca49280d1d533ceeb3b3b7d",
+    "maison-albor-480.avif": "01df4dffa44a705fb1924cf8c2185b9a07608d01616864255aabfa6477f7e349",
+    "maison-albor-480.jpg": "5ae2eb1396921133700436c828c7af7eac98be4604df1c6c9ce12d489e06788a",
+    "maison-albor-480.webp": "3003e133530727a657bc9557920cfd2ef5d98b3fef646886c9d5cd7cc285b3f2",
+    "maison-albor-960.avif": "d6818814d30bb5b6b194a8963abcc97c7732733b0feb5b498dae6ba6e851d3b8",
+    "maison-albor-960.jpg": "7c864ecfe8db7aa5802e6ee77e8f82bc75b16dbbb1de3e6acaa441893299aa3a",
+    "maison-albor-960.webp": "d7f44b4b0f68066a6d65e9d4aa1e105298129693e997b3f4a496013358997d9b",
+    "manifest.json": "080ac07d6fef8563d66ca728012292a8b3110d66c31502785efec170b505369b",
+    "margem-revista-480.avif": "939630bec120a26f8956347bff52827376ab1dfe4990de12c60dab94e4559797",
+    "margem-revista-480.jpg": "f1a4b4abb763e1e10573e48d34ee1679359b71055a958ece42682a2f580bca9a",
+    "margem-revista-480.webp": "440ef5b26ef262fed9819f730f4b7bbd24d3934cf7b94fab6997268bdf03a5db",
+    "margem-revista-960.avif": "9e094347671dc8e59abe6bbd57fbb07861e2c6f3e2e5577809696c3e14e0f82a",
+    "margem-revista-960.jpg": "23ff29b1a7b05384e6872d57b728c7fffa4109f4c123512ace6771119d012a0b",
+    "margem-revista-960.webp": "343d9169697633bbe6f603761ff02561ad7633099cbb75780b8284e04e4f371e",
+    "mercado-da-vila-480.avif": "ef5b4a71fab55942e0f414be6c77976e3716282ae756a79ee2ff809e7a6a64f7",
+    "mercado-da-vila-480.jpg": "8aa159694c2d905eb547edd1e4eccfe6e753746e974c61edd09709229ef48cc8",
+    "mercado-da-vila-480.webp": "750c3ad74358a26869bd17b2fa292526f8272dce4821251f42a8310b3d7141e4",
+    "mercado-da-vila-960.avif": "58093499a4e9e187f4bdafcfded99479a460e68c13e59baf49bc9eef7a8cc1b0",
+    "mercado-da-vila-960.jpg": "3413b1fbbb2ea3f756bdee239f09bff3c85d94f1a68f879c4042387231d2b138",
+    "mercado-da-vila-960.webp": "39498542d91cc4c2646181ba2d136ad0955e583924386e2bd178c1b14f043292",
+    "mercearia-da-esquina-480.avif": "4b5812c49875799ac76d30ebfa37674bffbe55699006ac7c985820daa9ce7133",
+    "mercearia-da-esquina-480.jpg": "1e39f53ab59188cab441677b788e656bab6093833d5b0a306467981cdf544242",
+    "mercearia-da-esquina-480.webp": "cefb8830622c10fce89b9a5877b3a843759a87d4d15364a8eff04327b02fc266",
+    "mercearia-da-esquina-960.avif": "4e07ba1331c92bd5eb712c8b017775e074c4c4700b6df57bbe1696148c0eb198",
+    "mercearia-da-esquina-960.jpg": "138e6ed9824a3c1b7ec3e0506d606872b3fd22cb47eaaff06556f70e122a7a8b",
+    "mercearia-da-esquina-960.webp": "cec7b18a5060d68aee1790fb25f916d9d52623dd1e12017398d17bcc66206557",
+    "music-player-480.avif": "9ffa4c3c69fe9023c6974b1dc8e6a3ff19869d7e8ed7fcc6ce1ee55ec97b9921",
+    "music-player-480.jpg": "59c841eba6763903529fab2d37bbc164dead831bd33e4d987896555667f190e5",
+    "music-player-480.webp": "1aee5c13cf149ce9137cf0e6427ca4a51240153d61f69882ffbb4da7dd24f31d",
+    "music-player-960.avif": "828e6108c04113dfa23fcfa9a9e07a9c9d673c23f86a84614496023460df160b",
+    "music-player-960.jpg": "00ce04079460e6e364ba3b8380909a286a24ab8fc58d65ee79dc1707df83d9bd",
+    "music-player-960.webp": "06abeb42ed97e0ba32932d16495f1ef1c1503cf8513b1574e30a754479cc20ef",
+    "nexo-ai-480.avif": "b03a3fc83af65c3eebe50bba7df1402383a0c74f94989c50e3262d4b710447de",
+    "nexo-ai-480.jpg": "e64cbe107aefd8fa1ff79859e391b64da57f77fd7f2ba82486f718670b26cb45",
+    "nexo-ai-480.webp": "7042600978c379b6d177f5321f2edb66b2c11537c7d3e17943812850ab7ee579",
+    "nexo-ai-960.avif": "fba1ef18ec399ff3fc67a0b84709566d8364115dce6e3d6e9e2b6ee53f6604e4",
+    "nexo-ai-960.jpg": "bc98f133673f7034f121f02cb39fd2943a720dc6f863725123597536b589d916",
+    "nexo-ai-960.webp": "59bf08147950d1f949248b48321332a6e3480cee765693d4d3a5ca165c0d7bd4",
+    "oportuna-vagas-480.avif": "4e6fcbc209f8836e0e0271a12df412a351521484abf46a3df91785d9ab57deb2",
+    "oportuna-vagas-480.jpg": "df23004ad0db19d2a8b9dc6c23230e859dcd08de9697eac16677f771d93e397f",
+    "oportuna-vagas-480.webp": "f462ae02d60fd28422917bf0f20abab5e72518e1a0cbde08b3dc9c619845e75a",
+    "oportuna-vagas-960.avif": "deeb92937c6c7d1e0b2d639941183253c768140ad0c6bff580fef96a4116f4d8",
+    "oportuna-vagas-960.jpg": "83b9c4479a6481e922a057856ad0dfe3355040378c2a288f1af5b9a5552cdecc",
+    "oportuna-vagas-960.webp": "a99069e840709002a4b5d1c6024a1ab1dfaf9e27c6509e8587dd8c5c5c598c70",
+    "orbit-saas-480.avif": "0a2b1d09a68d5872745217bc5146b97c568f3aae215701a9268798fdf29c07f5",
+    "orbit-saas-480.jpg": "b37b7ac682e38fe8cac494967b56feca89b5fa474b08f2ed5b22d0d4cb356250",
+    "orbit-saas-480.webp": "e480a4813be80bc478fb167702c2075f639e40be3de60866ac6bbd9b97f9361d",
+    "orbit-saas-960.avif": "7fe6f5f65054de571d3d6711bc26633784b3a849ee159c34d3cffc0d5dd2b8da",
+    "orbit-saas-960.jpg": "8c3c8b52baae4e8f701a5899ad6eb46b085135eda218405c6d1b14c32917d66c",
+    "orbit-saas-960.webp": "5572b085b2d763fb94bda7c726a4ffc73cce306f7093c3d542fa15699f1ed6f1",
+    "pastelaria-doce-480.avif": "308024edf5462ff67a40770bce588b6390dca60e7f55b67e2eba9b79a6e1481c",
+    "pastelaria-doce-480.jpg": "7edefd36034e00c5ecd588affa8d523faf48978d45b80e4251435545ebce764e",
+    "pastelaria-doce-480.webp": "bbb898991922aed01c79138d53d0cc50f681ab159fe0e35964ea947d0f0c5502",
+    "pastelaria-doce-960.avif": "7c53c97176e8e1b3efa1d6f3eaa5840dc57145b9af32e120da08c19bc8650826",
+    "pastelaria-doce-960.jpg": "31f2d080adf81f5aef5d88085d213c1b999c9bb83d87fe62520bd848daa16298",
+    "pastelaria-doce-960.webp": "3a8b90056505511ebdd17957563a6383cc857ba9aedb95a5b53e1a14853f8a4e",
+    "portfolio-developer-480.avif": "db17086ab9e24f692ca9a3fbccdfc6502033a66fcfed6094d6d51e957367563a",
+    "portfolio-developer-480.jpg": "6509793f10169086b70fe5f56cdda2bbe152069b3d4175d221f036fc572e8b7a",
+    "portfolio-developer-480.webp": "da65ec851d718eaf0537ae35038d6db241ac5fdc9dd5ea4a0e9d94386a143d91",
+    "portfolio-developer-960.avif": "6f559c5030e581f1c27fe0ea2c5f0748c125f457aa9688cbca75036c51c3c272",
+    "portfolio-developer-960.jpg": "f28bee1e1ef882fb9ca2ed316c0c1b6d635a3b2ee5375853df477951b72b4592",
+    "portfolio-developer-960.webp": "d54a1e21e645d9ba9bf5aac941f1a7b07b28a1ca7730e994c9759df21d494c29",
+    "project-management-480.avif": "dde352211a5f281d031b22f5d188d2ad85c57539681bfb0d7deb92195431a3b2",
+    "project-management-480.jpg": "93c0a4443a8043acd57e5ece57bb48fd4b467e46e01b2f1f0bc56ed8f493f02c",
+    "project-management-480.webp": "371a6c6c366c8401d9415e61518e1046a684d7750e78427a3f94c0757a32dafd",
+    "project-management-960.avif": "9be5f27f27e7fa4caf164373648c63ce3dbb94c14017ab8d4256fecdad0c2bb8",
+    "project-management-960.jpg": "2afecf16ec1083d023585b12dbac7fb698893e7cef97d96f69022e283e1fb18b",
+    "project-management-960.webp": "70cbc0af61b0cb4c14d2769a9a828c7dea657c4e516d6be23a8d9f959dcec875",
+    "pulso-conference-480.avif": "54d5678c9450fb60e3ca728300ec31279a9757aaa1c1d959ac38e9289cc98ec8",
+    "pulso-conference-480.jpg": "223c97fd9390373c6f1e0704d30b7abfc39bca9218a1342638cd60e85eeb0ac2",
+    "pulso-conference-480.webp": "92ba10280345c4a440e773db1628a98606a7705b4483f8690002555a3dac7b95",
+    "pulso-conference-960.avif": "c138e0698064896673c5196848ae7e034a1b73be9d4025d250ccbbff60dfb959",
+    "pulso-conference-960.jpg": "c120e0d5ecb739626a5813349e5caa9184817b1921307a00ec4e536e04d56687",
+    "pulso-conference-960.webp": "fe0463626eca06818d6f0bc751b5aac407a007b26c0fa68ca8563c0da8aa38e2",
+    "rota-norte-480.avif": "2f2df8a390f4568154ab2007aec9cb770be7c5887e141ed224987b771c9e5f36",
+    "rota-norte-480.jpg": "9a959882980b89781da10c986e0da7c2a41f91d1a330a7eb7c2f5d618c30c57e",
+    "rota-norte-480.webp": "9d3822daa998e6f6f8aa5d518c353c6558e7885ed9fd680f3144b6913ec420fb",
+    "rota-norte-960.avif": "bbe8d27307cb7e5a8dda1a1fc04740249644d27d28c406dec635de4d6e46233b",
+    "rota-norte-960.jpg": "355eacc21649a71ab0c54687201da1e733ebb581393e8ce412b64f3711bff0be",
+    "rota-norte-960.webp": "c084656a58c8914d2eaef164ca071ebdcb0514b22af427f6d958d510c95e6562",
+    "sentinela-cyber-480.avif": "a81099a5dfc9a401857a3a2951e9efa262375a6ee6f949413f715d77d6911373",
+    "sentinela-cyber-480.jpg": "8158c69b0102d855cb439a547a5316ba4218381b222d09bdea3322675cc872bc",
+    "sentinela-cyber-480.webp": "5ddc943d3ce5a045fdbb97a66b6eb02f9021183ade6af4c256043cb604b18525",
+    "sentinela-cyber-960.avif": "7666779d6fe01ee96fe17347f305cb0f84e18f5efdc68db0d50d4abdf26b9f84",
+    "sentinela-cyber-960.jpg": "3cf16f3093a4f824304df3f28bf307f14627e2202c91789c03a9cc119aabbbe6",
+    "sentinela-cyber-960.webp": "350adf7c88ef691d0b17b0dc73cbea0b897ea171d0ba6bed5d6965df4f06b257",
+    "solar-do-sossego-480.avif": "2a6255c27fca157d0e90c3630e5c0015b1625e0606fbc0b09aea2f434f0ccd93",
+    "solar-do-sossego-480.jpg": "320e652a1b4e418039791c1dda2f47e3050d74e9c87ce3fc38ea0fbc9523db26",
+    "solar-do-sossego-480.webp": "66bee232b621fb4c0af765e2eb1568f7ed1a2a64e9d9318d4dd3bff6835c89db",
+    "solar-do-sossego-960.avif": "908285627355666320d21a78082db2886f2f26344877a8de6acf19cd7509e435",
+    "solar-do-sossego-960.jpg": "25f61eec4be2ff3355a114b09cc84cbe5e5875ed374922b4ae8c12fbd9c20c47",
+    "solar-do-sossego-960.webp": "ca733e2e0ebbb1bb20b25914b9ead37f2b3320a0fd767ea993c25649930cd1bf",
+    "travel-explorer-480.avif": "1c2cb4d90dd31a923dbc458d718795cc6cb2c8785c0cd813e4f53d17441a2d1e",
+    "travel-explorer-480.jpg": "5c61170598be537a849bfcac5666bbef2c4c3693a8f375338e354dc06b7d4acc",
+    "travel-explorer-480.webp": "8b864804f2a1627f18c5de231fc71ee16942e045d8b2291faa6946dd438f9e8f",
+    "travel-explorer-960.avif": "419615ec321301930f22c8eca44bc9e60dfc93f5317558bd23f7974001e89323",
+    "travel-explorer-960.jpg": "b173712e63cd54654c62abda8d86c3b8515530c9abb3dca2e272256310b0f44f",
+    "travel-explorer-960.webp": "c07005d0025c9068c9fcc6e7a348d681bfb88e7ef5b66858c0df1e4d63aa2e15",
+    "vertice-training-club-480.avif": "41b4678a1b9d8fb422a991494b5ae5f757afef1241b5fe4619fccf3fc09f468d",
+    "vertice-training-club-480.jpg": "90f6b9aa2534363e4facdf37c328fc5c1669bbf21238607f7a4391801b143fbe",
+    "vertice-training-club-480.webp": "ac04551aee3a23e695e8822209579d9cc64d6823109ffb2dc0b07dd2cd853d52",
+    "vertice-training-club-960.avif": "42e159ab243f6b51c0adeab05943c8eb1e30c35370e77db07d1f61327b1d6797",
+    "vertice-training-club-960.jpg": "b999b29422a82ec4fa5e2ff90ecc34bfa868ab4c95c88d7c0b7eadf1816c1d1a",
+    "vertice-training-club-960.webp": "0c9c8768e111ecf2f9d9e2d9ff2017536f1e661ee54e7089169866230978cbae",
+    "weather-app-480.avif": "29270d7428f7f76b4a913163b75cef5276a28c2eb6351ff065fe62f1bef088d0",
+    "weather-app-480.jpg": "e12691f98816b8599fa84359f8ac07e57d6b2dfbd556a88522366b8bac327ae8",
+    "weather-app-480.webp": "0baa9c1d9a9ee713380b8925a03f8e2e171b1de1b03a19850aa8ed7641bb5b99",
+    "weather-app-960.avif": "fe763074c09263b29dad210b58ab7723f0244e995473c1a8ed7776fca9a9ed3b",
+    "weather-app-960.jpg": "98d5b94c35dfdf8681d6680d9e05d75e3ef6e6ea91b023c9bf68cd418a0fb98d",
+    "weather-app-960.webp": "244cd316d752aa97a7d1114cd967d201ac3ef8d59805ca69c859fb913a244e80"
+  },
+  "customizers": {
+    "cafe-aurora.json": "89154bc30a5e0a799f4b370889fc79bf87db1f3b9af044be2d03eaf57c61fe8c",
+    "estrato-startup.json": "1334649e594f5dbed1637164001aba8387a0f9148701715b87b2327b9ddce546",
+    "farmacia-do-jardim.json": "1dbf775eb1bfb260835a7737bae4c0a7738133cba08cb13a5aa8946268af2833"
   }
 }

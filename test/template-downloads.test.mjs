@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
 import { promises as fs } from "node:fs";
 import os from "node:os";
@@ -13,7 +14,7 @@ import {
   renderTemplateViewerPage,
   srcDir,
 } from "../scripts/showcase-lib.mjs";
-import { buildTemplateZip, packageFileContent } from "../scripts/template-package.mjs";
+import { packageFileContent, renderThirdParty } from "../scripts/template-package.mjs";
 import { createZip, readZip } from "../scripts/zip-lib.mjs";
 
 let tmp, out, templates, manifest;
@@ -46,7 +47,6 @@ test("zip-lib: ida e volta, determinismo e rejeições", () => {
 });
 
 test("ZIPs por template: conteúdo, licença e quotas", async () => {
-  const licenseText = await fs.readFile("distribution/licenses/todos-os-direitos-reservados.txt", "utf8");
   for (const t of templates) {
     const zipPath = path.join(out, "downloads", `${t.slug}.zip`);
     const stat = await fs.stat(zipPath);
@@ -58,14 +58,14 @@ test("ZIPs por template: conteúdo, licença e quotas", async () => {
       assert.ok(!/_thumbnails|\.tmp\.|\.DS_Store/.test(name), name);
     }
     for (const f of ["index.html", "README.md", "LICENSE.txt", "THIRD-PARTY.md"]) assert.ok(names.has(`${t.slug}/${f}`), f);
-    assert.ok(names.get(`${t.slug}/LICENSE.txt`).toString().endsWith(licenseText));
     const audit = await auditTemplate(t.slug, { srcDir, manifest });
+    assert.ok(names.get(`${t.slug}/LICENSE.txt`).toString().endsWith(audit.licenseText));
+    assert.ok(names.get(`${t.slug}/README.md`).toString().includes(audit.license));
     for (const f of audit.files) {
       if (f === "README.md") continue;
       assert.deepEqual(names.get(`${t.slug}/${f}`), packageFileContent(f, await fs.readFile(path.join(srcDir, t.slug, f))), f);
     }
-    const third = names.get(`${t.slug}/THIRD-PARTY.md`).toString();
-    for (const host of audit.assetHosts) assert.ok(third.includes(host.licenseUrl));
+    assert.doesNotMatch(names.get(`${t.slug}/THIRD-PARTY.md`).toString(), /Unsplash|Google Fonts/);
   }
   const count = async (dir) => {
     let n = 0;
@@ -140,23 +140,53 @@ test("auditoria: manifesto completo e fixtures negativas", async () => {
     for (const [n, c] of Object.entries(files)) await fs.writeFile(path.join(d, "t", n), c);
     return d;
   };
-  const m = (extra = {}) => ({
-    licenses: { x: { label: "x", file: "x.txt" } },
-    remoteHosts: { "ok.example": { category: "link" } },
-    templates: { t: { codeLicense: "x", ...extra } },
-  });
+  const slug = "t";
+  const evaluation = "todos-os-direitos-reservados";
+  const makeAudit = async (files, extra = {}, inventory = files) => {
+    const entry = {
+      codeLicense: evaluation,
+      suspended: false,
+      files: Object.fromEntries(Object.entries(inventory).map(([name, content]) => [
+        name, createHash("sha256").update(content).digest("hex"),
+      ])),
+      ...extra,
+    };
+    return auditTemplate(slug, {
+      srcDir: await make(files),
+      manifest: {
+        ...manifest,
+        remoteHosts: { "ok.example": { category: "link" } },
+        templates: { [slug]: entry },
+      },
+    });
+  };
   const html = '<a href="https://ok.example/">a</a>';
-  assert.ok(await auditTemplate("t", { srcDir: await make({ "index.html": html }), manifest: m() }));
-  await assert.rejects(auditTemplate("t", { srcDir: await make({ "index.html": html, "f.woff2": "x" }), manifest: m() }), /não declarado/);
-  await assert.rejects(auditTemplate("t", { srcDir: await make({ "index.html": '<a href="https://evil.example/">a</a>' }), manifest: m() }), /host desconhecido/);
-  await assert.rejects(auditTemplate("t", { srcDir: await make({ "i.svg": '<svg><image href="https://ok.example/a.png"/></svg>' }), manifest: m() }), /SVG/);
-  await assert.rejects(auditTemplate("t", { srcDir: await make({ "index.html": html }), manifest: { ...m(), templates: {} } }), /codeLicense/);
-  assert.ok(
-    await auditTemplate("t", {
-      srcDir: await make({ "index.html": html, "f.woff2": "x" }),
-      manifest: m({ assets: { "f.woff2": { source: "s", license: "OFL", redistributable: true } } }),
-    }),
-  );
+  const base = { "index.html": html };
+  assert.ok(await makeAudit(base));
+  await assert.rejects(makeAudit({ ...base, "f.woff2": "x" }, {}, base), /não declarado/);
+  await assert.rejects(makeAudit({ ...base, "f.woff2": "x" }), /não declarado/);
+  await assert.rejects(makeAudit({ "index.html": '<a href="https://evil.example/">a</a>' }), /host desconhecido/);
+  await assert.rejects(makeAudit({ ...base, "i.svg": '<svg><image href="https://ok.example/a.png"/></svg>' }), /recurso carregado/);
+  await assert.rejects(makeAudit({ ...base, "style.css": 'body{background:url(//ok.example/a.png)}' }), /recurso carregado/);
+  await assert.rejects(makeAudit({ "index.html": '<svg><path/></svg>' }, {}, base), /Revisão de proveniência/);
+  await assert.rejects(makeAudit(base, { codeLicense: "MIT" }), /MIT sem confirmação/);
+  const grant = { holder: "Titular de teste", copyright: "Copyright (c) 2026 Titular de teste", proof: "registo de teste", files: ["index.html"] };
+  const mit = await makeAudit(base, { codeLicense: "MIT", grant });
+  assert.match(mit.licenseText, /Copyright \(c\) 2026 Titular de teste/);
+  assert.match(mit.licenseText, /- index\.html/);
+  assert.doesNotMatch(mit.licenseText, /\[COPYRIGHT\]/);
+  const asset = {
+    source: "obra de teste", holder: "Autora de teste", license: "Licença de teste",
+    proof: "autorização de teste", credit: "Crédito obrigatório", redistributable: true,
+    notice: "missing.txt",
+  };
+  const withAsset = { ...base, "f.woff2": "x" };
+  await assert.rejects(makeAudit(withAsset, { assets: { "f.woff2": asset } }), /missing\.txt/);
+  const thirdParty = await makeAudit(withAsset, { assets: {
+    "f.woff2": { ...asset, notice: manifest.licenses[evaluation].file },
+  } });
+  assert.match(renderThirdParty({ name: "Teste" }, thirdParty), /Crédito obrigatório/);
+  assert.match(renderThirdParty({ name: "Teste" }, thirdParty), /É permitido descarregar/);
 });
 
 test("catálogo: link de download no cartão e no viewer", async () => {
@@ -165,7 +195,9 @@ test("catálogo: link de download no cartão e no viewer", async () => {
     assert.ok(page.includes(`href="/downloads/${t.slug}.zip" download`));
     const viewer = renderTemplateViewerPage(templates, t);
     assert.ok(viewer.includes(`href="/downloads/${t.slug}.zip" download`));
-    assert.match(viewer, /Licença: todos os direitos reservados/);
+    const license = manifest.licenses[manifest.templates[t.slug].codeLicense];
+    assert.ok(viewer.includes(`Licença: ${license.label}`));
+    assert.ok(renderTemplateViewerPage(templates, t, { lang: "en" }).includes(`Licence: ${license.labelEn}`));
   }
   assert.match(page, /<div class="card-actions"><a href="\/src\//);
 });
@@ -180,12 +212,13 @@ test("servidor Node: rota /downloads/", async () => {
       server.stdout.on("data", (d) => { const m = String(d).match(/http:\/\/\S+/); if (m) resolve(m[0]); });
       server.once("exit", reject);
     });
-    const res = await fetch(`${base}/downloads/cafe-aurora.zip`);
-    assert.equal(res.status, 200);
-    assert.equal(res.headers.get("content-type"), "application/zip");
-    assert.match(res.headers.get("content-disposition"), /attachment; filename="cafe-aurora\.zip"/);
-    const cafe = templates.find((t) => t.slug === "cafe-aurora");
-    assert.deepEqual(Buffer.from(await res.arrayBuffer()), await buildTemplateZip(cafe));
+    for (const { slug } of templates) {
+      const res = await fetch(`${base}/downloads/${slug}.zip`);
+      assert.equal(res.status, 200, slug);
+      assert.equal(res.headers.get("content-type"), "application/zip");
+      assert.equal(res.headers.get("content-disposition"), `attachment; filename="${slug}.zip"`);
+      assert.deepEqual(Buffer.from(await res.arrayBuffer()), await fs.readFile(path.join(out, "downloads", `${slug}.zip`)));
+    }
     for (const p of ["/downloads/nao-existe.zip", "/downloads/..%2Fpackage.json", "/downloads/cafe-aurora"]) {
       assert.equal((await fetch(base + p)).status, 404, p);
     }

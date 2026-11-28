@@ -141,7 +141,7 @@
       "targets": [
         {
           "file": "assets/style.css",
-          "find": "url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1400&q=85')",
+          "find": "url('illustration.svg?image=1447933601403-0c6688de566e')",
           "replace": "url('{{src}}')"
         }
       ],
@@ -156,7 +156,7 @@
       "targets": [
         {
           "file": "index.html",
-          "find": "src=\"https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80\"",
+          "find": "src=\"assets/illustration.svg\"",
           "replace": "src=\"{{src}}\""
         }
       ],
@@ -188,7 +188,7 @@
       "targets": [
         {
           "file": "assets/style.css",
-          "find": "url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80')",
+          "find": "url('illustration.svg?image=1554118811-1e0d58224f24')",
           "replace": "url('{{src}}')"
         }
       ],

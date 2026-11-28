@@ -6,7 +6,7 @@
   const key = 'limiar-favorites';
   let saved = [], onlyFavorites = false, active = null, photoIndex = 0, returnFocus = null, timer;
   try { const stored = JSON.parse(localStorage.getItem(key)); if (Array.isArray(stored)) saved = stored.filter(id => properties.some(p => p.id === id)); } catch {}
-  const photo = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=80`;
+  const photo = id => `assets/illustration.svg?image=${id}`;
   function images() {
     document.querySelectorAll('img:not([data-fallback])').forEach(img => {
       img.dataset.fallback = 'ready';

@@ -13,7 +13,7 @@ import {
 } from "./showcase-lib.mjs";
 import { resolveSiteConfig } from "./site-config.mjs";
 import { hasEnglishDescription } from "./showcase/i18n.mjs";
-import { auditAll } from "./license-audit.mjs";
+import { auditAll, isExcluded, isPublicSource, loadManifest } from "./license-audit.mjs";
 import { buildDownloads } from "./template-package.mjs";
 import { customizerModules, loadCustomizerManifests, renderCustomizerPage } from "./customizer-page.mjs";
 
@@ -73,6 +73,9 @@ export async function buildStatic({ outDir = "dist", publicBuild = false, origin
     throw new Error(`Diretório de saída inseguro: ${out}`);
   }
 
+  const manifest = await loadManifest();
+  const audits = await auditAll({ srcDir, manifest });
+
   await fs.rm(out, { recursive: true, force: true });
   await fs.mkdir(out, { recursive: true });
 
@@ -115,12 +118,15 @@ export async function buildStatic({ outDir = "dist", publicBuild = false, origin
 
   await fs.cp(srcDir, path.join(out, "src"), {
     recursive: true,
-    filter: (source) => !/\.tmp\./.test(path.basename(source)) && path.basename(source) !== ".DS_Store",
+    filter: (source) => {
+      const relative = path.relative(srcDir, source);
+      return relative === "" || relative === "_thumbnails" ||
+        (!isExcluded(path.basename(source)) && isPublicSource(relative, manifest));
+    },
   });
 
   // Os ZIPs entram antes de checkAssetLimits para contarem na quota do Cloudflare.
-  const audits = await auditAll();
-  const zipCount = await buildDownloads({ templates, outDir: path.join(out, "downloads"), audits });
+  const zipCount = await buildDownloads({ templates, outDir: path.join(out, "downloads"), manifest, audits });
 
   for (const template of templates) {
     if (!hasEnglishDescription(template.slug)) {

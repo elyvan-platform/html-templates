@@ -74,10 +74,12 @@ function refresh() {
   if (errors.length || pending.size || !originals) return;
   const previewSources = new Map([...assets].map(([id, asset]) => [id, asset.preview]));
   const files = applyCustomization({ manifest, files: originals, values, assets, previewSources });
-  const css = decoder.decode(files.get("assets/style.css"));
+  const css = decoder.decode(files.get("assets/style.css"))
+    .replaceAll("url('illustration.svg?", `url('${root}assets/illustration.svg?`);
   const html = decoder.decode(files.get("index.html"))
     .replace("<head>", '<head><base href="about:srcdoc">')
     .replace('<link rel="stylesheet" href="assets/style.css">', () => `<style>${css}</style>`)
+    .replaceAll('src="assets/illustration.svg"', `src="${root}assets/illustration.svg"`)
     .replace('src="assets/main.js"', () => `src="${root}assets/main.js"`)
     .replace('href="../../index.html"', () => `href="${location.origin}/"`);
   if (frame.srcdoc !== html) frame.srcdoc = html;

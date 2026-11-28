@@ -84,8 +84,7 @@ As fontes são carregadas no `<head>` de cada página.
 
 Para mudar:
 
-1. Substitua os links do Google Fonts
-2. Atualize em `assets/css/tokens.css`:
+1. Atualize em `assets/css/tokens.css`:
    - `--font-display`
    - `--font-body`
    - `--font-note`
@@ -99,7 +98,7 @@ As imagens são remotas e estão distribuídas por:
 
 Para trocar:
 
-1. Procure `images.unsplash.com`
+1. Procure `illustration.svg`
 2. Substitua os URLs pelos novos endereços
 3. Mantenha `width`, `height` e `alt`
 

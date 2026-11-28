@@ -118,15 +118,11 @@ Em `assets/css/tokens.css`:
 --font-body:    'Inter', 'Segoe UI', system-ui, sans-serif;
 ```
 
-Nos ficheiros HTML, atualize o link de Google Fonts:
-
-```html
-<link href="https://fonts.googleapis.com/css2?family=SuaFonte..." rel="stylesheet">
-```
+As fontes são procuradas no sistema.
 
 ### Substituir Imagens
 
-Todas as imagens usam URLs do Unsplash com os atributos corretos (`alt`, `width`, `height`, `loading`). Para substituir:
+Para substituir as ilustrações locais:
 
 1. Adicione os seus ficheiros em `assets/images/`
 2. Substitua os `src` das imagens pelo caminho relativo, ex: `assets/images/hero.jpg`
@@ -236,7 +232,6 @@ Os formulários incluem **validação e feedback visual** mas **não enviam dado
 
 ## Notas de Performance
 
-- Fontes carregadas com `rel="preconnect"` e `display=swap`
 - Imagens com `loading="lazy"` exceto na imagem principal do hero
 - JavaScript com `defer`
 - CSS organizado em 6 ficheiros para cache eficiente
@@ -259,7 +254,7 @@ O template foi construído com modularidade em mente:
 
 ## Créditos
 
-Template criado para montra comercial de templates premium. Dados, nomes de clubes, jogadores e competições são inteiramente fictícios. Imagens de demonstração via [Unsplash](https://unsplash.com).
+Template criado para montra comercial de templates premium. Dados, nomes de clubes, jogadores e competições são inteiramente fictícios.
 
 ---
 

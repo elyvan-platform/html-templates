@@ -41,7 +41,7 @@
     prateleira: "1518843875459-f738682238a6",
     rustico: "1566665797739-1674de7a421a",
   };
-  const photo = (key, width) => `https://images.unsplash.com/photo-${PHOTOS[key]}?auto=format&fit=crop&w=${width}&q=80`;
+  const photo = (key, width) => `assets/illustration.svg?image=${PHOTOS[key]}`;
   const shot = (key, alt) => ({ src: photo(key, 1200), thumb: photo(key, 320), alt });
 
   const categories = [

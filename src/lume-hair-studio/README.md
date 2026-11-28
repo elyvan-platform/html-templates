@@ -109,7 +109,7 @@ O texto "Lume" e "Hair Studio" estão na `<div class="header-logo-text">`.
 
 ## Como alterar a tipografia
 
-Em `assets/css/base.css`, modifique o `@import` do Google Fonts e as variáveis em `tokens.css`:
+Em `assets/css/tokens.css`, modifique as variáveis das fontes do sistema:
 
 ```css
 /* base.css — alterar o @import */
@@ -126,7 +126,7 @@ Em `assets/css/base.css`, modifique o `@import` do Google Fonts e as variáveis 
 
 ## Como substituir imagens
 
-Todas as imagens são Unsplash URLs públicas. Para substituir:
+Para substituir as ilustrações locais:
 
 1. Coloque os seus ficheiros em `assets/images/`
 2. Substitua os atributos `src` nos ficheiros HTML
@@ -135,7 +135,7 @@ Todas as imagens são Unsplash URLs públicas. Para substituir:
 
 ```html
 <!-- Antes -->
-<img src="https://images.unsplash.com/photo-...?w=1200" alt="...">
+<img src="assets/illustration.svg" alt="...">
 
 <!-- Depois -->
 <img src="assets/images/hero-salon.jpg" alt="Interior do salão" width="1600" height="900">
@@ -356,7 +356,6 @@ Todas em `assets/js/main.js`:
 - Imagens fora do viewport usam `loading="lazy"`
 - A imagem do hero principal não usa lazy loading
 - O JavaScript é carregado com `defer`
-- Fontes do Google Fonts com `display=swap`
 - As animações usam `IntersectionObserver` (não scroll events)
 - Sem dependências externas — zero requests de bibliotecas adicionais
 

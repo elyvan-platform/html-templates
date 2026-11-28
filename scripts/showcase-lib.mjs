@@ -18,6 +18,7 @@ export async function listTemplateDirectories() {
     }
 
     const slug = entry.name;
+    if (distribution.templates[slug]?.suspended !== false) continue;
     const indexPath = path.join(srcDir, slug, "index.html");
 
     try {
@@ -36,9 +37,12 @@ export async function listTemplateDirectories() {
 }
 
 // Editorial selection is explicit; unlisted templates are never featured.
-export const downloadLicenseLabel = JSON.parse(
-  readFileSync(path.join(rootDir, "distribution", "manifest.json"), "utf8"),
-).licenses["todos-os-direitos-reservados"].label;
+const distribution = JSON.parse(readFileSync(new URL("../distribution/manifest.json", import.meta.url), "utf8"));
+
+export function templateLicenseLabel(slug, lang = DEFAULT_LANG) {
+  const license = distribution.licenses[distribution.templates[slug]?.codeLicense];
+  return lang === "en" ? license?.labelEn : license?.label;
+}
 
 const featuredSlugs = new Set(['architecture-studio', 'cafe-aurora', 'estrato-startup']);
 
@@ -306,7 +310,7 @@ export function renderTemplateViewerPage(templates, currentTemplate, { lang = DE
     description: description.text || t(lang, 'defaultCopy'),
     image: ogImage(currentTemplate), imageAlt: t(lang, 'thumbAlt', { name: currentTemplate.name }),
   };
-  const licenseLabel = lang === 'en' ? 'all rights reserved' : downloadLicenseLabel;
+  const licenseLabel = templateLicenseLabel(currentTemplate.slug, lang);
   const copy = description.text ? `<p class="template-description"${description.fallback ? ' lang="pt-PT"' : ''}>${escapeHtml(description.text)}</p>` : '';
   const note = t(lang, 'contentNote') ? `<p class="license-note">${t(lang, 'contentNote')}</p>` : '';
   return page(meta, `<main id="main" class="viewer-shell"><a href="${localPath(lang, '/')}">${t(lang, 'backToShowcase')}</a><p class="eyebrow">${escapeHtml(area)}</p><h1>${escapeHtml(currentTemplate.name)}</h1>${copy}${note}<nav class="viewer-nav" aria-label="${t(lang, 'viewerNav')}"><a class="button" href="${escapeHtml(viewerLink(previous))}">${t(lang, 'prev')}</a><a class="button" href="${escapeHtml(viewerLink(next))}">${t(lang, 'next')}</a><a class="button" href="${escapeHtml(currentTemplate.href)}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><a class="button" href="${escapeHtml(`/downloads/${currentTemplate.slug}.zip`)}" download>${t(lang, 'downloadZip')}</a>${lang === DEFAULT_LANG && currentTemplate.customizable ? `<a class="button" href="/personalizar/${escapeHtml(currentTemplate.slug)}/">Personalizar</a>` : ''}</nav><p class="license-note">${t(lang, 'license', { label: escapeHtml(licenseLabel) })}</p><div class="preview-toolbar"><span>${t(lang, 'explorePrompt')}</span>${previewStage(lang)}</div>${stage(lang, currentTemplate.href, currentTemplate.name)}</main>`);

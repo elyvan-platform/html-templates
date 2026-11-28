@@ -71,12 +71,12 @@ if (pending.length) {
       for (let attempt = 1; attempt <= 2; attempt++) {
         const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce', serviceWorkers: 'block' });
         try {
-          // External scripts, XHR, forms and navigation must never contact integrations.
+          // Thumbnails reproduce only the local distribution.
           await context.route('**/*', route => {
             const request = route.request();
             const url = new URL(request.url());
             const local = url.origin === `http://127.0.0.1:${server.address().port}`;
-            if (request.method() !== 'GET' || (!local && !['image', 'font', 'stylesheet'].includes(request.resourceType()))) return route.abort();
+            if (request.method() !== 'GET' || !local) return route.abort();
             return route.continue();
           });
           const page = await context.newPage();

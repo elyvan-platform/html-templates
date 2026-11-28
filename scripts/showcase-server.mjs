@@ -13,6 +13,7 @@ import {
   srcDir,
 } from "./showcase-lib.mjs";
 import { resolveSiteConfig } from "./site-config.mjs";
+import { auditAll, isPublicSource, loadManifest } from "./license-audit.mjs";
 import { buildTemplateZip } from "./template-package.mjs";
 import { customizerModules, loadCustomizerManifests, renderCustomizerPage } from "./customizer-page.mjs";
 
@@ -20,6 +21,8 @@ const port = Number(process.env.PORT || 4321);
 const host = process.env.HOST || "0.0.0.0";
 
 const seo = resolveSiteConfig();
+const manifest = await loadManifest();
+const audits = await auditAll({ srcDir, manifest });
 
 const mimeTypes = new Map([
   [".html", "text/html; charset=utf-8"],
@@ -109,7 +112,7 @@ const server = http.createServer(async (request, response) => {
         return sendHtml(response, 404, renderNotFoundPage("Download não encontrado."));
       }
 
-      const zip = await buildTemplateZip(template);
+      const zip = await buildTemplateZip(template, { manifest, audit: audits.get(template.slug) });
       response.writeHead(200, {
         "content-type": "application/zip",
         "content-disposition": `attachment; filename="${template.slug}.zip"`,
@@ -156,6 +159,11 @@ async function serveStaticFile(pathname, response) {
 
   if (relativeToSrc.startsWith("..") || path.isAbsolute(relativeToSrc)) {
     sendHtml(response, 403, renderNotFoundPage("Acesso negado."));
+    return;
+  }
+
+  if (!isPublicSource(relativeToSrc, manifest)) {
+    sendHtml(response, 404, renderNotFoundPage("Ficheiro não encontrado."));
     return;
   }
 

@@ -392,7 +392,7 @@ main {
   color: rgba(255, 253, 249, 0.82);
   background:
     linear-gradient(180deg, rgba(38, 69, 45, 0.96), rgba(29, 52, 34, 1)),
-    url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80") center/cover;
+    url("../illustration.svg?image=1542838132-92c53300491e") center/cover;
 }
 
 .footer-grid {
