@@ -14,6 +14,8 @@ import {
   srcDir,
 } from "./showcase-lib.mjs";
 import { resolveSiteConfig } from "./site-config.mjs";
+import { resolveMetricsConfig } from "./metrics/config.mjs";
+import { createMetricsCollector } from "./metrics/collector.mjs";
 import { buildTemplateZip } from "./template-package.mjs";
 import { renderDeployGuidePage } from "./deploy-guide.mjs";
 import { portalStatus, renderPortalPage } from "./portal/render.mjs";
@@ -22,7 +24,26 @@ import { customizerModules, loadCustomizerManifest, renderCustomizerPage } from 
 const port = Number(process.env.PORT || 4321);
 const host = process.env.HOST || "0.0.0.0";
 
-const seo = resolveSiteConfig();
+const siteConfig = resolveSiteConfig();
+
+// Medição desligada por omissão. METRICS_STORE ativa o coletor local e o cliente (endpoint /metrics,
+// ou METRICS_ENDPOINT se definido). Ver docs/metricas.md.
+const metricsStore = process.env.METRICS_STORE?.trim() || null;
+const metricsConfig = resolveMetricsConfig({
+  ...process.env,
+  METRICS_ENDPOINT: process.env.METRICS_ENDPOINT || (metricsStore ? "/metrics" : undefined),
+});
+const seo = { ...siteConfig, metrics: metricsConfig };
+const collector = metricsStore
+  ? createMetricsCollector({
+    storeFile: path.resolve(metricsStore),
+    slugs: (await listTemplateDirectories()).map(template => template.slug),
+    allowedOrigins: [siteConfig.siteUrl],
+  })
+  : null;
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.once(signal, () => { (collector ? collector.flush() : Promise.resolve()).finally(() => process.exit(0)); });
+}
 
 const mimeTypes = new Map([
   [".html", "text/html; charset=utf-8"],
@@ -46,6 +67,8 @@ const server = http.createServer(async (request, response) => {
   try {
     const requestUrl = new URL(request.url || "/", `http://${request.headers.host || `${host}:${port}`}`);
     const pathname = decodeURIComponent(requestUrl.pathname);
+
+    if (collector && pathname === "/metrics") return collector.handle(request, response);
 
     if (pathname === "/") {
       const templates = await listTemplateDirectories();
@@ -132,6 +155,7 @@ const server = http.createServer(async (request, response) => {
         "content-length": zip.length,
       });
       response.end(zip);
+      collector?.countDownload(template.slug, language);
       return;
     }
 

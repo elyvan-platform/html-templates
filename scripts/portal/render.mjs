@@ -1,5 +1,5 @@
 import { contentLanguages } from "../localized-content.mjs";
-import { escapeHtml, page } from "../showcase-lib.mjs";
+import { escapeHtml, page, pageMetrics } from "../showcase-lib.mjs";
 import { siteUrl as defaultSiteUrl } from "../site-config.mjs";
 import { DEFAULT_LANG, localPath, normalizeLang } from "../showcase/i18n.mjs";
 import { integration, portalPtPath, portalPublish, portalVersion, projects, text } from "./content.mjs";
@@ -22,7 +22,7 @@ const styles = `<style>
 .portal-card small,.portal-muted{color:var(--muted)}
 </style>`;
 
-export function renderPortalPage({ lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false, status } = {}) {
+export function renderPortalPage({ lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false, status, metrics } = {}) {
   lang = normalizeLang(lang);
   const c = text[lang];
   const e = escapeHtml;
@@ -48,6 +48,7 @@ export function renderPortalPage({ lang = DEFAULT_LANG, siteUrl = defaultSiteUrl
   const meta = {
     lang, siteUrl, robots: allowIndexing && portalPublish ? "index,follow" : "noindex", ptPath: portalPtPath,
     title: c.title, description: c.description,
+    metrics: pageMetrics(metrics, "portal"),
   };
   return page(meta, `<main id="main" class="viewer-shell">${styles}
 <a href="${e(localPath(lang, "/"))}">${e(c.back)}</a><p class="eyebrow">${e(c.eyebrow)}</p><h1>${e(c.title)}</h1><p>${e(c.intro)}</p>

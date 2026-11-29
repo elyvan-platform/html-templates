@@ -2,7 +2,7 @@ import { isIP } from "node:net";
 
 export const DEFAULT_SITE_URL = "http://localhost:4321";
 
-function publicOrigin(value) {
+export function publicOrigin(value) {
   const input = value?.trim();
   // Validate the input before URL can normalize away paths and delimiters.
   if (!/^https:\/\/[a-z0-9.-]+\/?$/i.test(input || "")) return;

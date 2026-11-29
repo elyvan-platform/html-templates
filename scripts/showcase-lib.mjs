@@ -172,6 +172,30 @@ export function escapeHtml(value) {
 
 const styles = readFileSync(new URL('./showcase/ui.css', import.meta.url), 'utf8');
 const clientScript = readFileSync(new URL('./showcase/ui.js', import.meta.url), 'utf8');
+const metricsScript = readFileSync(new URL('./showcase/metrics.js', import.meta.url), 'utf8');
+
+// Com medição inativa os helpers devolvem '' e a página fica byte-idêntica à versão sem métricas.
+// Só o cliente próprio (endpoint) cria atributos e feedback; o token CF só acrescenta o beacon de visitas.
+export const metricAttrs = (metrics, event, slug) =>
+  metrics?.enabled && metrics.endpoint ? ` data-metric="${event}" data-metric-slug="${escapeHtml(slug)}"` : '';
+
+// Prepara meta.metrics para uma página: undefined quando a medição está desligada.
+export const pageMetrics = (metrics, kind, slug = null) => (metrics?.enabled ? { ...metrics, kind, slug } : undefined);
+
+function feedbackBlock(lang, metrics) {
+  if (!metrics?.enabled || !metrics.endpoint || !metrics.feedback) return '';
+  const options = [['useful', 'feedbackUseful'], ['not_useful', 'feedbackNotUseful'], ['using', 'feedbackUsing']];
+  return `<section class="feedback" data-metrics-feedback-block aria-labelledby="feedback-title"><h2 id="feedback-title">${t(lang, 'feedbackQuestion')}</h2><div class="viewer-nav">${options.map(([value, key]) => `<button type="button" data-metrics-feedback="${value}">${t(lang, key)}</button>`).join('')}</div><p role="status" data-metrics-thanks hidden>${t(lang, 'feedbackThanks')}</p></section>`;
+}
+
+function metricsMarkup(lang, metrics) {
+  const own = Boolean(metrics.endpoint);
+  const config = own ? JSON.stringify({ endpoint: metrics.endpoint, kind: metrics.kind, slug: metrics.slug, lang }).replace(/</g, '\\u003c') : '';
+  const notice = own ? `<p class="metrics-notice"><small>${t(lang, 'metricsNotice')} <button type="button" data-metrics-optout>${t(lang, 'metricsOptOut')}</button></small></p>` : '';
+  const cf = metrics.cfToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: metrics.cfToken })}'></script>` : '';
+  const scripts = own ? `<script type="application/json" id="metrics-config">${config}</script><script>${metricsScript}</script>` : '';
+  return { notice, scripts: scripts + cf };
+}
 
 export function templateArea(template) {
   const value = `${template.slug} ${template.name}`.toLowerCase();
@@ -233,6 +257,7 @@ export function page(meta, body) {
     ? `${og('og:image', `${site}${meta.image}`)}${og('og:image:width', String(THUMBNAIL_SIZE.width))}${og('og:image:height', String(THUMBNAIL_SIZE.height))}${og('og:image:alt', meta.imageAlt || meta.title)}`
     : '';
   const locales = { 'pt-PT': 'pt_PT', en: 'en_GB' };
+  const measure = meta.metrics?.enabled ? metricsMarkup(lang, meta.metrics) : { notice: '', scripts: '' };
   return `<!DOCTYPE html>
 <html lang="${t(lang, 'htmlLang')}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title}</title><meta name="description" content="${description}">
@@ -246,7 +271,7 @@ ${og('og:type', 'website')}${og('og:site_name', SITE_NAME)}${og('og:title', meta
 <div class="topbar-controls">${meta.alternates === false ? "" : `<a class="lang-switch" href="${escapeHtml(canonicalPath(otherLang, meta.ptPath))}" hreflang="${t(otherLang, 'htmlLang')}" lang="${t(otherLang, 'htmlLang')}" aria-label="${escapeHtml(t(otherLang, 'langSwitchName'))}">${t(otherLang, 'langSwitchLabel')}</a>`}
 <label class="theme-control" for="theme">${t(lang, 'appearance')} <select id="theme"><option value="system" selected>${t(lang, 'system')}</option><option value="light">${t(lang, 'light')}</option><option value="dark">${t(lang, 'dark')}</option></select></label></div></header>
 ${body}
-<footer class="footer"><span>${t(lang, 'footerLeft')}</span><span>${t(lang, 'footerRight')}</span></footer></div><script type="application/json" id="ui-strings">${JSON.stringify(clientStrings(lang)).replace(/</g, '\\u003c')}</script><script>${clientScript}</script></body></html>`;
+<footer class="footer"><span>${t(lang, 'footerLeft')}</span><span>${t(lang, 'footerRight')}</span></footer>${measure.notice}</div><script type="application/json" id="ui-strings">${JSON.stringify(clientStrings(lang)).replace(/</g, '\\u003c')}</script><script>${clientScript}</script>${measure.scripts}</body></html>`;
 }
 
 export function renderThumbnail(template, index = 0, lang = DEFAULT_LANG) {
@@ -282,7 +307,7 @@ function customizeLinkHtml(lang, slug, name, className = '') {
   return `<a${className ? ` class="${className}"` : ''} href="${escapeHtml(variant.customizer)}"${attrs}>${t(lang, 'customizeLink')}${note ? ` ${note}` : ''}${name ? `<span class="sr-only"> ${name}</span>` : ''}</a>`;
 }
 
-export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false } = {}) {
+export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false, metrics } = {}) {
   lang = normalizeLang(lang);
   const sortLocale = t(lang, 'sortLocale');
   const areas = [...new Set(templates.map(templateArea))].map(pt => [pt, areaLabel(pt, lang)]).sort((a, b) => a[1].localeCompare(b[1], sortLocale));
@@ -301,11 +326,11 @@ export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = d
       + (customizable ? `<span class="customizable-badge">${t(lang, 'customizableBadge')}</span>` : '')
       + (template.reuseApproved === true ? `<span class="customizable-badge">${t(lang, 'reuseBadge')}</span>` : '');
     const customizeAction = customizable ? customizeLinkHtml(lang, template.slug, name) : '';
-    const preview = `data-preview data-href="${href}" data-name="${name}"`;
+    const preview = `data-preview data-href="${href}" data-name="${name}"${metricAttrs(metrics, 'demo_open', template.slug)}`;
     return `<article class="template-card" data-area="${area}" data-name="${name}" data-slug="${escapeHtml(template.slug)}"${customizable ? ' data-customizable="true"' : ''} data-search="${escapeHtml(search)}">
 <button type="button" class="template-preview" ${preview}>${renderThumbnail(template, index, lang)}<span class="preview-tag">${t(lang, 'explore')}<span class="sr-only"> ${name}</span></span></button>
 <div class="template-body">${badges}<p class="template-kicker">${area}</p><h2><a href="${cardLink}">${name}</a></h2><p class="template-copy"${copyAttrs}>${copy}</p>${note}
-<div class="selection-actions"><button type="button" data-favorite aria-pressed="false">${t(lang, 'favoriteBtn')}</button><button type="button" data-compare aria-pressed="false">${t(lang, 'compareBtn')}</button></div><div class="card-actions"><a href="${href}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a>${customizeAction}<a href="${escapeHtml(variant.download)}" download class="download-action">${t(lang, 'downloadZip')}<span class="sr-only"> ${name}</span></a><button type="button" class="preview-action" ${preview} aria-label="${escapeHtml(t(lang, 'previewAria', { name: template.name }))}">${t(lang, 'previewBtn')}</button></div></div></article>`;
+<div class="selection-actions"><button type="button" data-favorite aria-pressed="false">${t(lang, 'favoriteBtn')}</button><button type="button" data-compare aria-pressed="false">${t(lang, 'compareBtn')}</button></div><div class="card-actions"><a href="${href}" target="_blank" rel="noopener"${metricAttrs(metrics, 'demo_open', template.slug)}>${t(lang, 'openSite')}</a>${customizeAction}<a href="${escapeHtml(variant.download)}" download class="download-action"${metricAttrs(metrics, 'download_click', template.slug)}>${t(lang, 'downloadZip')}<span class="sr-only"> ${name}</span></a><button type="button" class="preview-action" ${preview} aria-label="${escapeHtml(t(lang, 'previewAria', { name: template.name }))}">${t(lang, 'previewBtn')}</button></div></div></article>`;
   };
   const featured = ordered.filter(template => template.featured === true);
   const regular = ordered.filter(template => template.featured !== true);
@@ -313,6 +338,7 @@ export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = d
   const meta = {
     lang, siteUrl, robots: allowIndexing ? "index,follow" : "noindex", ptPath: '/', title: t(lang, 'homeTitle'), description: t(lang, 'homeDescription'),
     image: ogImage(heroTemplate), imageAlt: heroTemplate ? t(lang, 'thumbAlt', { name: heroTemplate.name }) : '',
+    metrics: pageMetrics(metrics, 'showcase'),
   };
   const customizableCount = templates.filter(template => template.customizable === true).length;
   const approvedCount = templates.filter(template => template.reuseApproved === true).length;
@@ -327,7 +353,7 @@ export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = d
 <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title"><div class="preview-toolbar"><h2 class="preview-title" id="preview-title">${t(lang, 'preview')}</h2>${previewStage(lang)}<div class="preview-links"><a id="preview-direct" href="#" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><button type="button" id="close-preview" aria-label="${t(lang, 'closeAria')}">${t(lang, 'close')}</button></div></div>${stage(lang)}</dialog>`);
 }
 
-export function renderTemplateViewerPage(templates, currentTemplate, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false } = {}) {
+export function renderTemplateViewerPage(templates, currentTemplate, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false, metrics } = {}) {
   lang = normalizeLang(lang);
   const index = templates.findIndex(template => template.slug === currentTemplate.slug);
   const previous = templates[(index - 1 + templates.length) % templates.length];
@@ -340,12 +366,13 @@ export function renderTemplateViewerPage(templates, currentTemplate, { lang = DE
     title: t(lang, 'templateTitle', { name: currentTemplate.name, area }),
     description: description.text || t(lang, 'defaultCopy'),
     image: ogImage(currentTemplate), imageAlt: t(lang, 'thumbAlt', { name: currentTemplate.name }),
+    metrics: pageMetrics(metrics, 'viewer', currentTemplate.slug),
   };
   const licenseLabel = downloadLicenseLabel(currentTemplate.slug, lang);
   const copy = description.text ? `<p class="template-description"${description.fallback ? ' lang="pt-PT"' : ''}>${escapeHtml(description.text)}</p>` : '';
   const variant = templateVariant(currentTemplate.slug, lang);
   const note = lang === "en" && variant.language !== "en" ? `<p class="license-note">${t(lang, 'contentNote')}</p>` : '';
-  return page(meta, `<main id="main" class="viewer-shell"><a href="${localPath(lang, '/')}">${t(lang, 'backToShowcase')}</a><p class="eyebrow">${escapeHtml(area)}</p><h1>${escapeHtml(currentTemplate.name)}</h1>${copy}${note}<nav class="viewer-nav" aria-label="${t(lang, 'viewerNav')}"><a class="button" href="${escapeHtml(viewerLink(previous))}">${t(lang, 'prev')}</a><a class="button" href="${escapeHtml(viewerLink(next))}">${t(lang, 'next')}</a><a class="button" href="${escapeHtml(variant.href)}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><a class="button" href="${escapeHtml(variant.download)}" download>${t(lang, 'downloadZip')}</a><a class="button" href="${escapeHtml(localPath(lang, '/guia/publicar/'))}?template=${encodeURIComponent(currentTemplate.slug)}">${t(lang, 'guideLink')}</a>${currentTemplate.customizable ? customizeLinkHtml(lang, currentTemplate.slug, '', 'button') : ''}</nav><p class="license-note">${t(lang, 'license', { label: escapeHtml(licenseLabel) })}${currentTemplate.reuseApproved === true ? ` ${t(lang, 'reuseNote')}` : ''}</p><div class="preview-toolbar"><span>${t(lang, 'explorePrompt')}</span>${previewStage(lang)}</div>${stage(lang, variant.href, currentTemplate.name)}</main>`);
+  return page(meta, `<main id="main" class="viewer-shell"><a href="${localPath(lang, '/')}">${t(lang, 'backToShowcase')}</a><p class="eyebrow">${escapeHtml(area)}</p><h1>${escapeHtml(currentTemplate.name)}</h1>${copy}${note}<nav class="viewer-nav" aria-label="${t(lang, 'viewerNav')}"><a class="button" href="${escapeHtml(viewerLink(previous))}">${t(lang, 'prev')}</a><a class="button" href="${escapeHtml(viewerLink(next))}">${t(lang, 'next')}</a><a class="button" href="${escapeHtml(variant.href)}" target="_blank" rel="noopener"${metricAttrs(metrics, 'demo_open', currentTemplate.slug)}>${t(lang, 'openSite')}</a><a class="button" href="${escapeHtml(variant.download)}" download${metricAttrs(metrics, 'download_click', currentTemplate.slug)}>${t(lang, 'downloadZip')}</a><a class="button" href="${escapeHtml(localPath(lang, '/guia/publicar/'))}?template=${encodeURIComponent(currentTemplate.slug)}">${t(lang, 'guideLink')}</a>${currentTemplate.customizable ? customizeLinkHtml(lang, currentTemplate.slug, '', 'button') : ''}</nav><p class="license-note">${t(lang, 'license', { label: escapeHtml(licenseLabel) })}${currentTemplate.reuseApproved === true ? ` ${t(lang, 'reuseNote')}` : ''}</p><div class="preview-toolbar"><span>${t(lang, 'explorePrompt')}</span>${previewStage(lang)}</div>${stage(lang, variant.href, currentTemplate.name)}${feedbackBlock(lang, metrics)}</main>`);
 }
 
 const xmlEscape = value => escapeHtml(value);

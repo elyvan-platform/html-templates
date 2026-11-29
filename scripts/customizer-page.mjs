@@ -2,7 +2,7 @@ import { contentLanguages, defaultContentLanguage, templateVariant } from "./loc
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { manifestDir, supportedSlugs, validateManifest } from "./customizer-catalog.mjs";
-import { downloadLicenseLabel, escapeHtml, page, previewStage, stage } from "./showcase-lib.mjs";
+import { downloadLicenseLabel, escapeHtml, page, pageMetrics, previewStage, stage } from "./showcase-lib.mjs";
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
 export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "history.mjs", "paths.mjs", "preview.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "sections.mjs", "zip-core.mjs"];
 
@@ -75,7 +75,7 @@ function renderFields(manifest) {
     .join("\n");
 }
 
-export function renderCustomizerPage(template, manifest, { siteUrl = defaultSiteUrl() } = {}) {
+export function renderCustomizerPage(template, manifest, { siteUrl = defaultSiteUrl(), metrics } = {}) {
   const variants = customizerVariants(manifest);
   const lang = "pt-PT";
   const name = escapeHtml(manifest.title);
@@ -84,6 +84,7 @@ export function renderCustomizerPage(template, manifest, { siteUrl = defaultSite
     title: `Personalizar ${manifest.title} | template.space`,
     description: "Edite o template no browser e descarregue a versão personalizada.",
     robots: "noindex", alternates: false,
+    metrics: pageMetrics(metrics, "customizer", manifest.slug),
   }, `<main id="main" class="viewer-shell">
 <style>
 .custom-layout{display:grid;grid-template-columns:minmax(17rem,23rem) minmax(0,1fr);gap:24px;align-items:start;margin:24px 0}

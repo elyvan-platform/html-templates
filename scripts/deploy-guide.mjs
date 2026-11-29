@@ -1,5 +1,5 @@
 import { contentLanguages, templateVariant } from "./localized-content.mjs";
-import { downloadLicenseLabel, escapeHtml, page } from "./showcase-lib.mjs";
+import { downloadLicenseLabel, escapeHtml, page, pageMetrics } from "./showcase-lib.mjs";
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
 import { DEFAULT_LANG, localPath, normalizeLang, t } from "./showcase/i18n.mjs";
 import { compatibilityDate, exampleSlug, formSourceList, guideVersion, hosts, projectNamePattern, text } from "./deploy-guide/content.mjs";
@@ -69,7 +69,7 @@ form.addEventListener('change',update);
 update();
 })();`;
 
-export function renderDeployGuidePage(templates, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false } = {}) {
+export function renderDeployGuidePage(templates, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false, metrics } = {}) {
   lang = normalizeLang(lang);
   const c = text[lang];
   const example = templates.find(template => template.slug === exampleSlug) ?? templates[0];
@@ -106,6 +106,7 @@ ${list(c.steps[id], "ol")}
   const meta = {
     lang, siteUrl, robots: allowIndexing ? "index,follow" : "noindex", ptPath: guidePtPath,
     title: c.htmlTitle, description: c.description,
+    metrics: pageMetrics(metrics, "guide"),
   };
   return page(meta, `<main id="main" class="viewer-shell">${styles}
 <a href="${localPath(lang, "/")}">${t(lang, "backToShowcase")}</a>

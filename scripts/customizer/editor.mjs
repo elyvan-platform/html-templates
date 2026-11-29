@@ -408,6 +408,8 @@ async function exportZip(event) {
     }
     download(encodeZip(entries), "application/zip", `${manifest.slug}-personalizado.zip`);
     status.textContent = "ZIP personalizado pronto.";
+    // Só o slug sai daqui (ver docs/metricas.md); nunca o JSON exportado nem os valores editados.
+    window.dispatchEvent(new CustomEvent("elyvan:metric", { detail: { event: "customizer_download", slug: manifest.slug } }));
   } catch (error) {
     status.textContent = `Não foi possível exportar o ZIP. ${error.message}`;
   } finally {

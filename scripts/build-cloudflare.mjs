@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { buildStatic } from "./build-static.mjs";
+import { resolveMetricsConfig } from "./metrics/config.mjs";
 import { resolveSiteConfig } from "./site-config.mjs";
 
 export function resolveBuildMode(env) {
@@ -23,7 +24,10 @@ async function main() {
     throw new Error(error.message + " Defina SITE_URL nas Build variables, use CF_BUILD_MODE=preview para um preview local ou npm run build:catalogue para atualizar o catálogo.");
   }
   console.log(`Build Cloudflare (${mode}): ${seo.siteUrl}`);
-  await buildStatic({ publicBuild });
+  // Previews nunca medem, para não poluir os dados; em produção só com variáveis explícitas.
+  const metrics = publicBuild ? resolveMetricsConfig(process.env) : { enabled: false };
+  if (metrics.enabled) console.log(`Medição ativa: endpoint=${metrics.endpoint ?? "—"} cf=${metrics.cfToken ? "sim" : "não"}`);
+  await buildStatic({ publicBuild, metrics });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -16,3 +16,5 @@ Rever `/projetos/` e `/en/projetos/` a 390 px e 1440 px, tema claro/escuro, tecl
 
 ## Changelog
 - 0.1.0 — primeira versão, não publicada.
+
+Métricas de adoção e feedback (piloto, desligado por omissão): ver [metricas.md](metricas.md).

@@ -10,6 +10,7 @@
     "dev": "HOST=127.0.0.1 PORT=4321 node scripts/showcase-server.mjs",
     "start": "node scripts/showcase-server.mjs",
     "test": "node --test",
+    "metrics:report": "node scripts/metrics-report.mjs",
     "build:static": "node scripts/build-static.mjs",
     "smoke": "node scripts/smoke-deploy.mjs",
     "thumbnails": "node scripts/capture-thumbnails.mjs",
