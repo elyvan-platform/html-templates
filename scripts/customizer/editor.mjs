@@ -1,6 +1,7 @@
 import { applyCustomization, exportConfig, packageCustomization } from "./apply.mjs";
 import { readConfig, validateConfig, validateImage } from "./fields.mjs";
 import { crc32, encodeZip, parseZip } from "./zip-core.mjs";
+import { initProjects } from "./projects-ui.mjs";
 
 const byId = id => document.getElementById(id);
 const manifest = JSON.parse(byId("customizer-manifest").textContent);
@@ -23,6 +24,8 @@ const pending = new Set();
 let originals;
 let timer;
 let exporting = false;
+let silent = false;
+let notify = () => {};
 
 function supportsStream(Stream) {
   try {
@@ -102,6 +105,7 @@ function updateImages() {
   if (!assets.size) rights.checked = false;
   updateButtons();
   scheduleRefresh();
+  if (!silent) notify();
 }
 
 function clearImage(field) {
@@ -110,6 +114,20 @@ function clearImage(field) {
   imageErrors.delete(field.id);
   field.input.value = "";
   document.querySelector(`[data-remove="${field.id}"]`).hidden = true;
+}
+
+async function loadAsset(field, bytes) {
+  const asset = validateImage(field, bytes);
+  const preview = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Não foi possível ler a imagem."));
+    reader.readAsDataURL(new Blob([asset.bytes], { type: asset.type }));
+  });
+  const image = new Image();
+  image.src = preview;
+  await image.decode().catch(() => { throw new Error("Não foi possível abrir a imagem."); });
+  return { ...asset, preview };
 }
 
 async function readImage(field) {
@@ -131,18 +149,9 @@ async function readImage(field) {
   updateImages();
   try {
     if (file.size > field.maxBytes) throw new Error(`A imagem excede o limite de ${field.maxBytes / 1000} kB.`);
-    const asset = validateImage(field, new Uint8Array(await file.arrayBuffer()));
-    const preview = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(new Error("Não foi possível ler a imagem."));
-      reader.readAsDataURL(new Blob([asset.bytes], { type: asset.type }));
-    });
-    const image = new Image();
-    image.src = preview;
-    await image.decode().catch(() => { throw new Error("Não foi possível abrir a imagem."); });
+    const asset = await loadAsset(field, new Uint8Array(await file.arrayBuffer()));
     if (field.input.files[0] !== file) return;
-    assets.set(field.id, { ...asset, preview });
+    assets.set(field.id, asset);
     if (alt && alt.input.value === oldAlt && (oldAlt === alt.default || previous)) alt.input.value = "";
   } catch (error) {
     if (field.input.files[0] === file) imageErrors.set(field.id, error.message);
@@ -151,6 +160,43 @@ async function readImage(field) {
       pending.delete(field.id);
       updateImages();
     }
+  }
+}
+
+function getState() {
+  return {
+    values: Object.fromEntries(textFields.map(field => [field.id, field.input.value])),
+    assets: new Map([...assets].map(([id, { file, type, bytes }]) => [id, { file, type, bytes }])),
+  };
+}
+
+// Substitui o estado do editor; os valores em falta voltam ao valor por omissão.
+async function setState({ values = {}, assets: next = new Map() }) {
+  silent = true;
+  try {
+    for (const field of images) clearImage(field);
+    rights.checked = false;
+    for (const field of textFields) field.input.value = Object.hasOwn(values, field.id) ? values[field.id] : field.default;
+    const token = {};
+    setState.token = token;
+    for (const field of images) {
+      const asset = next.get(field.id);
+      if (!asset) continue;
+      pending.add(field.id);
+      try {
+        assets.set(field.id, await loadAsset(field, asset.bytes));
+        document.querySelector(`[data-remove="${field.id}"]`).hidden = false;
+      } catch (error) {
+        imageErrors.set(field.id, error.message);
+      } finally {
+        pending.delete(field.id);
+      }
+      if (setState.token !== token) return;
+    }
+    updateImages();
+    refresh();
+  } finally {
+    silent = false;
   }
 }
 
@@ -256,7 +302,10 @@ for (const field of images) {
     updateImages();
   });
 }
-form.addEventListener("input", scheduleRefresh);
+form.addEventListener("input", () => {
+  scheduleRefresh();
+  notify();
+});
 form.addEventListener("submit", exportZip);
 importer.addEventListener("change", importJson);
 jsonButton.addEventListener("click", () => {
@@ -267,6 +316,7 @@ jsonButton.addEventListener("click", () => {
   status.textContent = "Configuração JSON pronta.";
 });
 
+initProjects({ manifest, getState, setState, subscribe: callback => { notify = callback; }, download });
 updateButtons();
 byId("zip-compatibility").hidden = canInflate;
 try {

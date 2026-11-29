@@ -3,7 +3,7 @@ import { downloadLicenseLabel, escapeHtml, page, previewStage, stage } from "./s
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
 
 const manifestDir = new URL("../distribution/customizer/", import.meta.url);
-export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "zip-core.mjs"];
+export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "zip-core.mjs"];
 
 export async function loadCustomizerManifests() {
   const files = (await readdir(manifestDir)).filter(file => /^[a-z0-9-]+\.json$/.test(file));
@@ -53,10 +53,26 @@ export function renderCustomizerPage(template, manifest, { siteUrl = defaultSite
 .custom-preview{min-width:0}.custom-preview h2{margin:0;font-size:1.125rem}
 @media(min-width:901px){.custom-preview{position:sticky;top:12px}}
 @media(max-width:900px){.custom-layout{grid-template-columns:minmax(0,1fr)}}
+.custom-projects{padding:20px;margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.custom-projects h2{margin:0 0 8px;font-size:1.125rem}.custom-projects ul{list-style:none;padding:0;margin:12px 0}
+.custom-projects li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.custom-projects img,.project-swatch{width:48px;height:48px;border-radius:6px;object-fit:cover;background:var(--line)}
+.custom-projects input:not([type="file"]){padding:6px;background:var(--bg);color:var(--text);border:1px solid var(--muted);border-radius:6px;font:inherit}
 </style>
 <a href="${escapeHtml(template.viewerHref)}">Voltar ao template</a><h1>Personalizar ${name}</h1>
 <p>Edite os campos para atualizar a pré-visualização. A personalização é feita neste browser.</p>
 <noscript><p>Ative o JavaScript para utilizar o editor.</p></noscript>
+<section class="custom-projects" aria-labelledby="projects-title"><h2 id="projects-title">Os meus projetos</h2>
+<p>Os projetos ficam guardados apenas neste browser. Exporte-os para ter uma cópia de segurança.</p>
+<p><label for="project-name">Nome do projeto</label> <input id="project-name" type="text" maxlength="80" autocomplete="off">
+<button type="button" id="project-save">Guardar projeto</button> <button type="button" id="project-new">Novo projeto</button></p>
+<p><label for="project-import">Importar projeto (.json)</label> <input id="project-import" type="file" accept=".json,application/json"></p>
+<p id="projects-saved"></p>
+<div id="project-conflict" hidden><button type="button" id="project-conflict-copy">Guardar como cópia</button> <button type="button" id="project-conflict-reload">Recarregar projeto</button></div>
+<ul id="project-list" aria-label="Projetos guardados"></ul>
+<p id="projects-usage"></p>
+<button type="button" id="project-clear">Apagar todos os projetos deste browser</button>
+<p id="projects-status" role="status"></p></section>
 <div class="custom-layout">
 <form id="customizer-form" class="custom-form" novalidate aria-label="Campos do template">
 ${manifest.fields.map(renderField).join("\n")}

@@ -30,3 +30,19 @@ Os ficheiros são lidos no browser. O editor verifica tamanho, assinatura e capa
 O ZIP personalizado parte do ZIP de distribuição. Preserva `LICENSE.txt` e as atribuições em `THIRD-PARTY.md` e inclui `personalizacao.json`. Se houver imagens próprias, exige uma declaração de direitos e regista os respetivos caminhos em `THIRD-PARTY.md`. A licença do código continua a ser **Todos os direitos reservados**. Os dados e serviços de demonstração devem ser confirmados antes de usar o template.
 
 O editor também é acessível a partir do cartão do template na montra (PT e EN) e do viewer EN, com `hreflang="pt-PT"` porque o editor só existe em português.
+
+## Projetos guardados
+
+O painel "Os meus projetos" guarda vários projetos no próprio browser, sem conta nem backend.
+
+- **Onde ficam:** IndexedDB, base `template-space-personalizador` (versão 1), object store `projects`. Cada registo tem `schemaVersion`, `id`, `template`, `name`, datas, `revision`, os valores em bruto dos campos, as imagens (bytes) e uma miniatura opcional (gerada a partir da primeira imagem, até 240 px). A declaração de direitos sobre as imagens **não** é guardada: tem de ser confirmada em cada ZIP.
+- **Guardar e abrir:** "Guardar projeto" cria ou atualiza o registo; com um projeto aberto há gravação automática cerca de 1 s após cada alteração. Pode haver rascunhos com erros; o JSON e o ZIP continuam bloqueados enquanto existirem.
+- **Duplicar, apagar, exportar:** cada projeto tem os botões "Abrir", "Duplicar", "Exportar" e "Apagar" (com confirmação). "Apagar todos os projetos deste browser" limpa tudo.
+- **Export/import:** o ficheiro `<slug>-projeto-<nome>.json` (formato `template.space/projeto`) inclui as imagens em base64 mas não a miniatura. "Importar projeto (.json)" (máx. 8 MiB) cria sempre um projeto novo e também aceita um `personalizacao.json` antigo, sem imagens. O export "configuração (.json)" e o ZIP não mudam e não incluem nome, id nem miniatura do projeto.
+- **Migrações:** registos de versões anteriores são migrados numa cópia e só regravados se tudo correr bem. Registos de uma versão mais recente ficam só de leitura ("Criado numa versão mais recente do editor"): não são abertos nem reescritos, mas podem ser exportados e apagados. Registos danificados aparecem marcados e só podem ser exportados ou apagados. Campos removidos do template são ignorados ao abrir.
+- **Quota e erros:** sem espaço, a mensagem pede para apagar projetos ou imagens e o editor mantém o estado em memória. Se o armazenamento não estiver disponível (por exemplo, em modo privado), o painel avisa e desativa os botões; a pré-visualização, o JSON e o ZIP continuam a funcionar. Alterações noutro separador ao mesmo projeto não são substituídas: o editor oferece guardar como cópia ou recarregar.
+- **Safari/WebKit** pode apagar a IndexedDB após 7 dias sem visitas: exporte os projetos como cópia de segurança.
+
+### Privacidade
+
+Os projetos nunca saem do browser: não há pedidos de rede com o id ou o nome, e a pré-visualização corre num iframe de origem opaca sem acesso a esta base. Os templates em `/src/` partilham a origem do editor; não inclua scripts de terceiros neles sem rever este ponto. Para apagar os dados, use os botões de apagar ou limpe os dados do site no browser.
