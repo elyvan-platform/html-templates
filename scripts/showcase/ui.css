@@ -28,3 +28,13 @@
 
 .topbar-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}.lang-switch{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px}.lang-switch:hover{border-color:var(--accent)}.template-description{max-width:720px;color:var(--muted)}
 @media(max-width:650px){.topbar-controls{gap:8px 12px}}
+
+.hero-points{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted)}.hero-points li{overflow-wrap:anywhere}.hero-points li::before{content:"✓";color:var(--accent);margin-right:8px}
+.hero-ctas .button{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 12px}.hero-ctas .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;overflow-wrap:anywhere;text-align:center}
+.button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+.hero .license-note{margin:0 0 20px;overflow-wrap:anywhere}
+.customizable-badge{display:inline-block;color:var(--text);background:var(--panel);border:1px solid var(--accent);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:0 6px 12px 0}.featured-badge{margin-right:6px}
+.template-body h2 a:hover{text-decoration:underline}.template-body h2 a:focus-visible{text-decoration:underline}
+#customizable-filter{min-height:44px}#customizable-filter[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--tint)}
+@media(max-width:650px){.hero-ctas .button{width:100%}}

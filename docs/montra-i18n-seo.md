@@ -19,3 +19,7 @@ Acrescente `"<slug>": "descrição em inglês"` a `scripts/showcase/descriptions
 - Inspecionar `<head>`, `sitemap.xml`, `robots.txt` e `_headers` nos dois modos de build.
 - QA a 390 px e 1440 px em PT e EN: seletor de língua, filtros, favoritos partilhados, diálogo de preview.
 - Vercel: confirmar `/en/templates/<slug>/` num preview. Depois de publicar: Google Search Console.
+
+## Copy da homepage e licenças
+
+A homepage promete apenas preview, personalização (nos templates com `distribution/customizer/<slug>.json`) e download do ZIP sem conta, para avaliação local. A reutilização gratuita (`licenseHeroReuse`, `reuseBadge`, `reuseNote`) só é mostrada quando `template.reuseApproved === true`, calculado em `extractTemplateMeta` com as mesmas regras de `licenseProblems` (licença com `requiresConfirmation` e confirmação documental; ver `docs/distribuicao.md`). Hoje nenhum template está aprovado.

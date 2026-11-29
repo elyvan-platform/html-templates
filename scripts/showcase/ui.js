@@ -40,6 +40,7 @@ const ui = { ...defaultStrings, ...pageStrings };
 const text = (key, vars = {}) => ui[key].replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''));
 const sortLocale = (document.documentElement?.lang || 'pt').slice(0, 2);
 let favoritesOnly = false;
+let customizableOnly = false;
 let favorites = new Set();
 const search = document.querySelector('#search');
 const sort = document.querySelector('#sort');
@@ -48,7 +49,7 @@ function filterCards() {
   const query = normalize(search?.value.trim() || '');
   let count = 0;
   for (const card of cards) {
-    card.hidden = (favoritesOnly && !favorites.has(card.dataset.slug)) || (area !== 'all' && card.dataset.area !== area) || !normalize(card.dataset.search).includes(query);
+    card.hidden = (favoritesOnly && !favorites.has(card.dataset.slug)) || (area !== 'all' && card.dataset.area !== area) || (customizableOnly && card.dataset.customizable !== 'true') || !normalize(card.dataset.search).includes(query);
     if (!card.hidden) count++;
   }
   document.querySelector('#result-count').textContent = text('count', { count, total: cards.length });
@@ -75,8 +76,18 @@ document.querySelectorAll('[data-filter]').forEach(button => button.addEventList
 areaSelect?.addEventListener('change', () => setArea(areaSelect.value));
 search?.addEventListener('input', filterCards);
 sort?.addEventListener('change', filterCards);
+const customizableButton = document.querySelector('#customizable-filter');
+function setCustomizable(value) {
+  customizableOnly = value;
+  customizableButton?.setAttribute('aria-pressed', String(value));
+  filterCards();
+}
+customizableButton?.addEventListener('click', () => setCustomizable(!customizableOnly));
+document.querySelectorAll('[data-customizable-cta]').forEach(link => link.addEventListener('click', () => setCustomizable(true)));
 document.querySelector('#reset-filters')?.addEventListener('click', () => {
   search.value = '';
+  customizableOnly = false;
+  customizableButton?.setAttribute('aria-pressed', 'false');
   setArea('all');
 });
 // Store only catalogue identifiers; unavailable storage leaves this session usable.

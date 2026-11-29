@@ -3,6 +3,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
 import { DEFAULT_LANG, areaLabel, clientStrings, localPath, normalizeLang, t, templateDescription } from "./showcase/i18n.mjs";
+import { licenseProblems } from "./license-audit.mjs";
 import { THUMBNAIL_DIR, THUMBNAIL_SIZE, THUMBNAIL_WIDTHS } from "./thumbnail-lib.mjs";
 
 export const rootDir = process.cwd();
@@ -45,6 +46,13 @@ export function downloadLicenseLabel(slug, lang = DEFAULT_LANG) {
 
 const featuredSlugs = new Set(['architecture-studio', 'cafe-aurora', 'estrato-startup']);
 
+// Free reuse is only announced for MIT-style licences with documented confirmation (same checks as resolveLicense).
+function isReuseApproved(slug) {
+  const entry = licenseManifest.templates[slug];
+  const license = licenseManifest.licenses[entry?.codeLicense];
+  return license?.requiresConfirmation === true && licenseProblems(entry, licenseManifest).length === 0;
+}
+
 export async function extractTemplateMeta(slug, html) {
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
   const descriptionMatch = html.match(
@@ -60,6 +68,7 @@ export async function extractTemplateMeta(slug, html) {
   return {
     slug,
     featured: featuredSlugs.has(slug),
+    reuseApproved: isReuseApproved(slug),
     customizable: existsSync(path.join(rootDir, "distribution", "customizer", `${slug}.json`)),
     name,
     description,
@@ -263,6 +272,13 @@ export function stage(lang, href = 'about:blank', name = '', sandbox = 'allow-sc
 // The thumbnail's widest JPG is the Open Graph image: crawlers do not reliably support AVIF/WebP.
 const ogImage = template => template?.thumbnail ? `${template.thumbnail}-${Math.max(...THUMBNAIL_WIDTHS)}.jpg` : null;
 
+// The editor only exists in Portuguese: English pages link to it with an explicit hreflang and a note.
+function customizeLinkHtml(lang, slug, name, className = '') {
+  const note = t(lang, 'customizeLinkNote');
+  const attrs = lang === DEFAULT_LANG ? '' : ' hreflang="pt-PT"';
+  return `<a${className ? ` class="${className}"` : ''} href="/personalizar/${escapeHtml(slug)}/"${attrs}>${t(lang, 'customizeLink')}${note ? ` ${note}` : ''}${name ? `<span class="sr-only"> ${name}</span>` : ''}</a>`;
+}
+
 export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false } = {}) {
   lang = normalizeLang(lang);
   const sortLocale = t(lang, 'sortLocale');
@@ -273,12 +289,18 @@ export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = d
     const description = templateDescription(template, lang);
     const copy = description.text ? escapeHtml(description.text) : t(lang, 'defaultCopy');
     const copyAttrs = description.fallback ? ' lang="pt-PT"' : '';
-    const search = [template.name, areaLabel(areaPt, lang), areaPt, description.text].join(' ');
+    const customizable = template.customizable === true;
+    const search = [template.name, areaLabel(areaPt, lang), areaPt, description.text, customizable ? t(lang, 'customizableKeywords') : ''].join(' ');
+    const cardLink = escapeHtml(canonicalPath(lang, `/templates/${template.slug}/`));
+    const badges = (template.featured === true ? `<span class="featured-badge">${t(lang, 'featured')}</span>` : '')
+      + (customizable ? `<span class="customizable-badge">${t(lang, 'customizableBadge')}</span>` : '')
+      + (template.reuseApproved === true ? `<span class="customizable-badge">${t(lang, 'reuseBadge')}</span>` : '');
+    const customizeAction = customizable ? customizeLinkHtml(lang, template.slug, name) : '';
     const preview = `data-preview data-href="${href}" data-name="${name}"`;
-    return `<article class="template-card" data-area="${area}" data-name="${name}" data-slug="${escapeHtml(template.slug)}" data-search="${escapeHtml(search)}">
+    return `<article class="template-card" data-area="${area}" data-name="${name}" data-slug="${escapeHtml(template.slug)}"${customizable ? ' data-customizable="true"' : ''} data-search="${escapeHtml(search)}">
 <button type="button" class="template-preview" ${preview}>${renderThumbnail(template, index, lang)}<span class="preview-tag">${t(lang, 'explore')}<span class="sr-only"> ${name}</span></span></button>
-<div class="template-body">${template.featured === true ? `<span class="featured-badge">${t(lang, 'featured')}</span>` : ''}<p class="template-kicker">${area}</p><h2>${name}</h2><p class="template-copy"${copyAttrs}>${copy}</p>
-<div class="selection-actions"><button type="button" data-favorite aria-pressed="false">${t(lang, 'favoriteBtn')}</button><button type="button" data-compare aria-pressed="false">${t(lang, 'compareBtn')}</button></div><div class="card-actions"><a href="${href}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><a href="${escapeHtml(`/downloads/${template.slug}.zip`)}" download class="download-action">${t(lang, 'downloadZip')}<span class="sr-only"> ${name}</span></a><button type="button" class="preview-action" ${preview} aria-label="${escapeHtml(t(lang, 'previewAria', { name: template.name }))}">${t(lang, 'previewBtn')}</button></div></div></article>`;
+<div class="template-body">${badges}<p class="template-kicker">${area}</p><h2><a href="${cardLink}">${name}</a></h2><p class="template-copy"${copyAttrs}>${copy}</p>
+<div class="selection-actions"><button type="button" data-favorite aria-pressed="false">${t(lang, 'favoriteBtn')}</button><button type="button" data-compare aria-pressed="false">${t(lang, 'compareBtn')}</button></div><div class="card-actions"><a href="${href}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a>${customizeAction}<a href="${escapeHtml(`/downloads/${template.slug}.zip`)}" download class="download-action">${t(lang, 'downloadZip')}<span class="sr-only"> ${name}</span></a><button type="button" class="preview-action" ${preview} aria-label="${escapeHtml(t(lang, 'previewAria', { name: template.name }))}">${t(lang, 'previewBtn')}</button></div></div></article>`;
   };
   const featured = ordered.filter(template => template.featured === true);
   const regular = ordered.filter(template => template.featured !== true);
@@ -287,8 +309,13 @@ export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = d
     lang, siteUrl, robots: allowIndexing ? "index,follow" : "noindex", ptPath: '/', title: t(lang, 'homeTitle'), description: t(lang, 'homeDescription'),
     image: ogImage(heroTemplate), imageAlt: heroTemplate ? t(lang, 'thumbAlt', { name: heroTemplate.name }) : '',
   };
-  return page(meta, `<main id="main"><section class="hero"><p class="eyebrow">${t(lang, 'heroEyebrow')}</p><h1>${t(lang, 'heroTitle')}</h1><p class="hero-copy">${t(lang, 'heroCopy')}</p><div class="hero-bottom"><span class="collection-label">${t(lang, 'collection', { count: String(templates.length).padStart(2,'0') })}</span><span class="results"><span class="status-dot"></span>${t(lang, 'ready')}</span></div></section>
-<section class="catalogue" aria-label="${t(lang, 'catalogueLabel')}"><div class="selection-bar"><button type="button" id="favorites-view" aria-pressed="false">${t(lang, 'favorites')}</button><button type="button" id="open-comparison">${t(lang, 'compareCount')}</button><button type="button" id="clear-comparison">${t(lang, 'clearComparison')}</button><span id="selection-status" role="status">${t(lang, 'selectStatus')}</span></div><section id="comparison" hidden aria-labelledby="comparison-title"><h2 id="comparison-title" tabindex="-1">${t(lang, 'comparisonTitle')}</h2><p>${t(lang, 'comparisonCopy')}</p><div id="comparison-items" class="comparison-items"></div><button type="button" id="back-catalogue">${t(lang, 'backCatalogue')}</button></section><div id="catalogue-controls"><div class="toolbar"><label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="${t(lang, 'searchPlaceholder')}" aria-label="${t(lang, 'searchLabel')}"></label><label class="sort-control" for="sort">${t(lang, 'sortBy')} <select id="sort"><option value="az">${t(lang, 'sortAz')}</option><option value="za">${t(lang, 'sortZa')}</option></select></label><span class="results" id="result-count" role="status">${clientStrings(lang).count.replace('{count}', templates.length).replace('{total}', templates.length)}</span></div>
+  const customizableCount = templates.filter(template => template.customizable === true).length;
+  const approvedCount = templates.filter(template => template.reuseApproved === true).length;
+  const heroExtras = templates.length ? `<ul class="hero-points"><li>${t(lang, 'heroPoint1')}</li>${customizableCount ? `<li>${t(lang, 'heroPoint2', { count: customizableCount })}</li>` : ''}<li>${t(lang, 'heroPoint3')}</li></ul>
+<div class="hero-ctas"><a class="button primary" href="#catalogue">${t(lang, 'ctaExplore', { count: templates.length })}</a>${customizableCount ? `<a class="button" href="#catalogue" data-customizable-cta>${t(lang, 'ctaCustomize')}</a>` : ''}</div>
+<p class="license-note">${t(lang, 'licenseHero')}${approvedCount ? ` ${t(lang, 'licenseHeroReuse', { count: approvedCount })}` : ''}</p>` : '';
+  return page(meta, `<main id="main"><section class="hero"><p class="eyebrow">${t(lang, 'heroEyebrow')}</p><h1>${t(lang, 'heroTitle')}</h1><p class="hero-copy">${t(lang, 'heroCopy')}</p>${heroExtras}<div class="hero-bottom"><span class="collection-label">${t(lang, 'collection', { count: String(templates.length).padStart(2,'0') })}</span><span class="results"><span class="status-dot"></span>${t(lang, 'ready')}</span></div></section>
+<section class="catalogue" id="catalogue" aria-label="${t(lang, 'catalogueLabel')}"><div class="selection-bar"><button type="button" id="favorites-view" aria-pressed="false">${t(lang, 'favorites')}</button><button type="button" id="open-comparison">${t(lang, 'compareCount')}</button><button type="button" id="clear-comparison">${t(lang, 'clearComparison')}</button><span id="selection-status" role="status">${t(lang, 'selectStatus')}</span></div><section id="comparison" hidden aria-labelledby="comparison-title"><h2 id="comparison-title" tabindex="-1">${t(lang, 'comparisonTitle')}</h2><p>${t(lang, 'comparisonCopy')}</p><div id="comparison-items" class="comparison-items"></div><button type="button" id="back-catalogue">${t(lang, 'backCatalogue')}</button></section><div id="catalogue-controls"><div class="toolbar"><label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="${t(lang, 'searchPlaceholder')}" aria-label="${t(lang, 'searchLabel')}"></label><label class="sort-control" for="sort">${t(lang, 'sortBy')} <select id="sort"><option value="az">${t(lang, 'sortAz')}</option><option value="za">${t(lang, 'sortZa')}</option></select></label>${customizableCount ? `<button type="button" id="customizable-filter" aria-pressed="false">${t(lang, 'filterCustomizable')}</button>` : ''}<span class="results" id="result-count" role="status">${clientStrings(lang).count.replace('{count}', templates.length).replace('{total}', templates.length)}</span></div>
 <div class="mobile-area-filter"><label for="area-select">${t(lang, 'filterArea')}</label><select id="area-select"><option value="all">${t(lang, 'allAreas')}</option>${areas.map(([, label]) => `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`).join('')}</select></div>
 <div class="filters" role="group" aria-label="${t(lang, 'filterArea')}"><button type="button" data-filter="all" aria-pressed="true">${t(lang, 'allAreas')}</button>${areas.map(([, label]) => `<button type="button" data-filter="${escapeHtml(label)}" aria-pressed="false">${escapeHtml(label)}</button>`).join('')}</div>
 <section id="featured-section" aria-labelledby="featured-title" ${featured.length ? '' : 'hidden'}><h2 id="featured-title" class="section-title">${t(lang, 'featured')}</h2><div class="templates-grid" id="featured-grid">${featured.map(renderCard).join('')}</div></section><section id="catalogue-section" aria-labelledby="catalogue-title" ${regular.length ? '' : 'hidden'}><h2 id="catalogue-title" class="section-title">${t(lang, 'allTemplates')}</h2><div class="templates-grid" id="catalogue-grid">${regular.map((template, index) => renderCard(template, index + featured.length)).join('')}</div></section><div class="empty-state" id="no-results" ${templates.length ? 'hidden' : ''}><h2>${t(lang, 'noResultsTitle')}</h2><p>${t(lang, 'noResultsCopy')}</p><button type="button" id="reset-filters">${t(lang, 'resetFilters')}</button></div></div></section></main>
@@ -312,7 +339,7 @@ export function renderTemplateViewerPage(templates, currentTemplate, { lang = DE
   const licenseLabel = downloadLicenseLabel(currentTemplate.slug, lang);
   const copy = description.text ? `<p class="template-description"${description.fallback ? ' lang="pt-PT"' : ''}>${escapeHtml(description.text)}</p>` : '';
   const note = t(lang, 'contentNote') ? `<p class="license-note">${t(lang, 'contentNote')}</p>` : '';
-  return page(meta, `<main id="main" class="viewer-shell"><a href="${localPath(lang, '/')}">${t(lang, 'backToShowcase')}</a><p class="eyebrow">${escapeHtml(area)}</p><h1>${escapeHtml(currentTemplate.name)}</h1>${copy}${note}<nav class="viewer-nav" aria-label="${t(lang, 'viewerNav')}"><a class="button" href="${escapeHtml(viewerLink(previous))}">${t(lang, 'prev')}</a><a class="button" href="${escapeHtml(viewerLink(next))}">${t(lang, 'next')}</a><a class="button" href="${escapeHtml(currentTemplate.href)}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><a class="button" href="${escapeHtml(`/downloads/${currentTemplate.slug}.zip`)}" download>${t(lang, 'downloadZip')}</a>${lang === DEFAULT_LANG && currentTemplate.customizable ? `<a class="button" href="/personalizar/${escapeHtml(currentTemplate.slug)}/">Personalizar</a>` : ''}</nav><p class="license-note">${t(lang, 'license', { label: escapeHtml(licenseLabel) })}</p><div class="preview-toolbar"><span>${t(lang, 'explorePrompt')}</span>${previewStage(lang)}</div>${stage(lang, currentTemplate.href, currentTemplate.name)}</main>`);
+  return page(meta, `<main id="main" class="viewer-shell"><a href="${localPath(lang, '/')}">${t(lang, 'backToShowcase')}</a><p class="eyebrow">${escapeHtml(area)}</p><h1>${escapeHtml(currentTemplate.name)}</h1>${copy}${note}<nav class="viewer-nav" aria-label="${t(lang, 'viewerNav')}"><a class="button" href="${escapeHtml(viewerLink(previous))}">${t(lang, 'prev')}</a><a class="button" href="${escapeHtml(viewerLink(next))}">${t(lang, 'next')}</a><a class="button" href="${escapeHtml(currentTemplate.href)}" target="_blank" rel="noopener">${t(lang, 'openSite')}</a><a class="button" href="${escapeHtml(`/downloads/${currentTemplate.slug}.zip`)}" download>${t(lang, 'downloadZip')}</a>${currentTemplate.customizable ? customizeLinkHtml(lang, currentTemplate.slug, '', 'button') : ''}</nav><p class="license-note">${t(lang, 'license', { label: escapeHtml(licenseLabel) })}${currentTemplate.reuseApproved === true ? ` ${t(lang, 'reuseNote')}` : ''}</p><div class="preview-toolbar"><span>${t(lang, 'explorePrompt')}</span>${previewStage(lang)}</div>${stage(lang, currentTemplate.href, currentTemplate.name)}</main>`);
 }
 
 const xmlEscape = value => escapeHtml(value);

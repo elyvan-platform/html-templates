@@ -28,3 +28,5 @@ Para acrescentar um template de uma página com `assets/style.css` e o script cl
 Os ficheiros são lidos no browser. O editor verifica tamanho, assinatura e capacidade de descodificar a imagem. Os nomes de origem não são usados no ZIP. O iframe de preview tem origem opaca, usa `sandbox="allow-scripts"` e recebe as imagens carregadas como URLs `data:`.
 
 O ZIP personalizado parte do ZIP de distribuição. Preserva `LICENSE.txt` e as atribuições em `THIRD-PARTY.md` e inclui `personalizacao.json`. Se houver imagens próprias, exige uma declaração de direitos e regista os respetivos caminhos em `THIRD-PARTY.md`. A licença do código continua a ser **Todos os direitos reservados**. Os dados e serviços de demonstração devem ser confirmados antes de usar o template.
+
+O editor também é acessível a partir do cartão do template na montra (PT e EN) e do viewer EN, com `hreflang="pt-PT"` porque o editor só existe em português.
