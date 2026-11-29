@@ -8,4 +8,4 @@ A candidatura é uma simulação: a validação (nome, email, telemóvel opciona
 
 Edite `assets/data.js` para alterar as vagas; `assets/logic.js` contém a pesquisa, a validação e a formatação; `assets/style.css` contém as cores e os pontos de adaptação. Em ecrãs abaixo de 1100 px, a lista e o detalhe alternam; acima, aparecem lado a lado.
 
-Verificação: `npm ci`, `npm test`, `npm run build`. A categoria Emprego e carreiras está em `scripts/showcase-lib.mjs`.
+Verificação: `npm ci`, `npm test`, `npm run build:catalogue`. A categoria Emprego e carreiras está em `scripts/showcase-lib.mjs`.

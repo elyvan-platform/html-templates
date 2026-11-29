@@ -8,4 +8,4 @@ A data de abertura é **14 de outubro de 2027 às 09:00 no Porto (UTC+1)**. Alte
 
 A agenda usa o array `sessions` em `assets/main.js`. Os filtros de dia e palco combinam-se; o Laboratório do dia 15 demonstra o estado vazio. Os links dos passes preenchem o formulário. A validação mostra erros por campo e a confirmação é apenas local; não há armazenamento, inscrição, pagamento ou envio de dados. Usar dados fictícios. Os acordeões das perguntas frequentes funcionam sem JavaScript; a agenda inclui um resumo alternativo.
 
-Verificação na raiz: `npm ci`, `npm run build`, `npm test`.
+Verificação na raiz: `npm ci`, `npm run build:catalogue`, `npm test`.

@@ -1,42 +1,79 @@
 # Deploy no Cloudflare Workers (Static Assets)
 
-O Wrangler publica `dist/` como Workers Static Assets. A configuração mantém um Worker de produção e um Worker separado para previews de versões.
+O Wrangler publica `dist/` no Worker `html-templates`. O host canónico é `https://html-templates.elyvan-platform.workers.dev`.
 
-## Workers Builds
+## Configuração no dashboard
 
-1. Ligar o repositório ao Worker `html-templates` e escolher `main` como branch de produção. Usar a raiz `/` e Node 22.
-2. Deixar o Build command vazio se a instalação automática estiver ativa. Se for preciso escolher npm explicitamente, usar `npm ci` como Build command. Os comandos de publicação geram os assets uma vez.
-3. Em **Build variables**, definir `SITE_URL` com a origem HTTPS aprovada. Disponibilizar o mesmo valor ao build de previews para manter os metadados canónicos. Esta variável é lida pelo Node durante o build.
-4. Definir **Deploy command** da produção como `npm run deploy:cf`. O comando valida `SITE_URL`, recompila em modo público e publica com Version URLs desativados. Para um domínio próprio, configura esse domínio como única rota e desativa `workers.dev`. Se a origem aprovada for `workers.dev`, confirmar no Dashboard que o URL principal desse Worker coincide exatamente com `SITE_URL`.
-5. Criar o Worker `html-templates-preview` na mesma conta e ativar os Version URLs nesse Worker. Para o inicializar, correr `npm run build:static && npx wrangler@4 deploy --env preview` com o acesso de publicação aprovado. Definir **Non-production branch deploy command** como `npm run deploy:cf:preview`. Este comando gera um artefacto fechado e carrega uma versão no Worker de previews. A identidade usada pelo Workers Builds precisa de acesso aos dois Workers.
-6. Em **Settings → Domains & Routes**, validar que o Worker de produção só serve o host aprovado e que os Version URLs estão desativados. Para rollback, escolher uma versão do mesmo Worker e repetir o smoke.
+Em **Workers & Pages → html-templates → Settings → Build**, usar:
 
-Os Version URLs do Cloudflare podem ser configurados por Worker. [Documentação dos Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/)
+| Campo | Valor |
+| --- | --- |
+| Git repository | Repositório deste projeto |
+| Production branch | `main` |
+| Root directory | `/` |
+| Build command | `npm run build` |
+| Deploy command | `npm run deploy:cf` |
+| Non-production branch deploy command (Preview command) | `npm run deploy:cf:preview` |
+| Build variables and secrets | `SITE_URL=https://html-templates.elyvan-platform.workers.dev` (sem barra final) e `NODE_VERSION=22`. Opcionalmente, `PRODUCTION_BRANCH=main`. |
 
-Localmente, correr `npm run build:static && npm run preview:cf` e depois `npm run smoke -- http://localhost:8787 --cloudflare --mode=preview --canonical=http://localhost:4321`. Se o build local recebeu `SITE_URL`, passar essa origem ao smoke.
+Com a instalação automática ativa, o Workers Builds instala as dependências a partir do lockfile. Se a instalação automática estiver desativada, usar `npm ci && npm run build` como Build command. Definir `SITE_URL` nas variáveis de build do ambiente de produção para os comandos de build e deploy. Se o dashboard apresentar variáveis separadas para Preview, definir aí o mesmo `SITE_URL` e `NODE_VERSION` para manter a origem canónica.
 
-## Limites (plano Free)
-20 000 ficheiros e 25 MiB por ficheiro; `build:static` falha se excedidos (hoje ~577 ficheiros em `src/`, 8,3 MB, mais 46 ZIPs em `dist/downloads/`, ver `docs/distribuicao.md`). Pedidos a assets são gratuitos. Não ativar Workers Paid nem add-ons.
+Em **Settings → Domains & Routes**, confirmar que `workers.dev` está ativo e Preview URLs está desativado para `html-templates`.
 
-## Comportamento
-- `/health` é um rewrite 200 para `/health.json` (`_redirects`); headers em `_headers` (paridade com `vercel.json`, sem `X-Frame-Options` por causa dos iframes).
-- 404: `404.html` da raiz com status 404 (`not_found_handling: 404-page`).
-- Diferença face ao Railway: `/templates/<slug>` e `/src/<slug>/index.html` respondem 307 para a versão com barra final; os URLs antigos continuam a funcionar.
-- Ao mudar rotas/headers, atualizar o servidor Node, `vercel.json`, `scripts/build-static.mjs` (`_redirects`/`_headers`) e `wrangler.jsonc`.
-- Thumbnails: gerar localmente e fazer commit de `src/_thumbnails/` (como no guia Vercel).
-- Termos: o uso comercial no Free parece permitido; confirmar os termos atuais da Cloudflare (verificado só com conhecimento geral a 2026-11-28).
+O Workers Builds indica o branch em `WORKERS_CI_BRANCH`. O build gera `dist/` uma única vez e copia as miniaturas versionadas. Em `main`, gera metadados públicos. Nos outros branches, gera um artefacto com `noindex` e bloqueio em `robots.txt`. Os comandos de deploy verificam o modo e os assets antes de chamar o Wrangler. O deploy direto com `npx wrangler deploy` também funciona depois do build público, usando o mesmo `wrangler.jsonc`. [Configuração do Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
 
-## Verificação após publicação
-
-Com as origens confirmadas, correr os dois comandos abaixo. `PUBLIC_ORIGIN` é a origem canónica aprovada. `PREVIEW_ORIGIN` é o URL de uma versão no Worker de previews.
+Manter os builds de branches não produtivos desativados até inicializar `html-templates-preview` e confirmar que o token do Workers Builds tem acesso aos dois Workers. Para inicializar o Worker de preview com acesso autorizado:
 
 ```sh
-npm run smoke -- "$PUBLIC_ORIGIN" --cloudflare --mode=public --canonical="$PUBLIC_ORIGIN"
-npm run smoke -- "$PREVIEW_ORIGIN" --cloudflare --mode=preview --canonical="$PUBLIC_ORIGIN"
+CF_BUILD_MODE=preview npm run build && npx --yes wrangler@4 deploy --env preview
 ```
 
-Acrescentar `--alias=<origem>` ao smoke público para cada URL alternativo conhecido que deva estar desativado ou protegido. Confirmar a configuração de Version URLs no Dashboard e registar as origens, os IDs das versões e os resultados dos dois smokes.
+Depois, `npm run deploy:cf:preview` carrega versões nesse Worker separado. [Documentação dos Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/)
 
-A origem aprovada e os URLs de versões publicadas ainda estão por confirmar.
+Para migrar para um domínio próprio, adicionar `routes: [{ "pattern": "<host>", "custom_domain": true }]` ao `wrangler.jsonc`, definir `workers_dev: false` e atualizar `SITE_URL` antes de repetir o build e o deploy.
 
-Guia para quem descarrega um ZIP e o quer publicar: ver `docs/guia-publicacao.md` (página `/guia/publicar/`).
+## Verificação local
+
+```sh
+export SITE_URL=https://html-templates.elyvan-platform.workers.dev
+npm run build && npm run deploy:cf -- --dry-run
+```
+
+Para servir um preview local:
+
+```sh
+unset SITE_URL
+CF_BUILD_MODE=preview npm run build && npm run preview:cf
+```
+
+Noutro terminal:
+
+```sh
+npm run smoke -- http://localhost:8787 --cloudflare --mode=preview --canonical=http://localhost:4321
+```
+
+Se o build de preview recebeu `SITE_URL`, usar essa origem em `--canonical`.
+
+## Publicação e verificação
+
+1. Atualizar os comandos de build e deploy no dashboard e confirmar `SITE_URL` e **Domains & Routes**.
+2. Disparar um build de `main` com a correção ou, com acesso autorizado e `SITE_URL` definida, executar `npm run build && npm run deploy:cf`.
+3. Correr o smoke público após a publicação:
+
+   ```sh
+   PUBLIC_ORIGIN=https://html-templates.elyvan-platform.workers.dev
+   npm run smoke -- "$PUBLIC_ORIGIN" --cloudflare --mode=public --canonical="$PUBLIC_ORIGIN"
+   ```
+
+4. Registar o ID da versão publicada e o resultado do smoke. Para verificar uma versão de preview, usar `npm run smoke -- "$PREVIEW_ORIGIN" --cloudflare --mode=preview --canonical="$PUBLIC_ORIGIN"`, com `PREVIEW_ORIGIN` definido para o URL da versão.
+5. Se for necessário um rollback, selecionar uma versão anterior no dashboard do mesmo Worker e repetir o smoke.
+
+O smoke cobre a montra em PT e EN, `/health`, sitemap, robots, páginas de template, demos incorporadas, personalizador e downloads ZIP. A opção `--alias=<origem>` verifica domínios alternativos que devam estar desativados ou protegidos.
+
+## Plano Free
+
+O projeto usa apenas Workers Static Assets. O build e o deploy verificam o limite de 20 000 ficheiros e de 25 MiB por ficheiro, incluindo os ZIPs. O site dispensa Worker script e add-ons. [Limites de Static Assets](https://developers.cloudflare.com/workers/static-assets/#limits)
+
+`/health` é um rewrite para `/health.json` em `_redirects`. `_headers` inclui as diretivas de indexação e permite os iframes das demos. URLs HTML continuam a funcionar com redirects para a barra final onde aplicável, e as rotas em falta servem `404.html` com status 404.
+
+Gerar miniaturas localmente com `npm run build:catalogue` e versionar `src/_thumbnails/`. O guia para quem publica um template descarregado está em [guia-publicacao.md](guia-publicacao.md).

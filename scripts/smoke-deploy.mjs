@@ -1,3 +1,4 @@
+import { templateVariant } from "./localized-content.mjs";
 import { DEFAULT_SITE_URL, resolveSiteConfig } from "./site-config.mjs";
 
 const args = process.argv.slice(2);
@@ -25,10 +26,10 @@ const check = (ok, message) => {
 };
 
 // fetch segue redirects: no Cloudflare Workers há 307 para o URL com barra final.
-async function get(pathname) {
+async function get(pathname, { binary = false } = {}) {
   const response = await fetch(base + pathname, { signal: AbortSignal.timeout(15_000) });
   check(new URL(response.url).origin === new URL(base).origin, `${pathname} redireciona para outra origem`);
-  const body = await response.text();
+  const body = binary ? new Uint8Array(await response.arrayBuffer()) : await response.text();
   return { response, body, type: response.headers.get("content-type") || "" };
 }
 
@@ -120,7 +121,7 @@ check(directives.join("\n") === (allowIndexing
 
 const sitemap = await get("/sitemap.xml");
 check(sitemap.response.status === 200, "/sitemap.xml não responde 200");
-const expectedRoutes = ["/", ...allSlugs.map((slug) => `/templates/${slug}/`)];
+const expectedRoutes = ["/", "/guia/publicar/", ...allSlugs.map((slug) => `/templates/${slug}/`)];
 const expectedLocs = expectedRoutes.flatMap((route) => [canonical + route, canonical + "/en" + route]);
 const locs = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 check(JSON.stringify(locs.sort()) === JSON.stringify(expectedLocs.sort()), "sitemap tem URLs incorretos");
@@ -129,7 +130,9 @@ for (const slug of slugs) {
   const pt = `/templates/${slug}/`;
   const page = await get(`/en${pt}`);
   checkCatalogue(page, "/en" + pt, pt);
-  check(page.body.includes(`src="/src/${slug}/index.html"`), `/en${pt} sem iframe do template`);
+  const demo = templateVariant(slug, "en").href;
+  check(page.body.includes(`src="${demo}"`), `/en${pt} sem iframe do template`);
+  if (demo !== templateVariant(slug).href) await checkDemo(demo);
 }
 
 const ogImage = home.body.match(/property="og:image" content="([^"]+)"/)?.[1];
@@ -145,6 +148,19 @@ const customizerRoute = "/personalizar/cafe-aurora/";
 const customizer = await get(customizerRoute);
 check(customizer.response.status === 200 && noindex(metaRobots(customizer)), `${customizerRoute} inválido ou sem noindex`);
 check(customizer.body.includes(`rel="canonical" href="${canonical + customizerRoute}"`), "personalizador com canonical incorreto");
+
+const zipRoutes = new Set(slugs.flatMap((slug) => [
+  templateVariant(slug).download,
+  templateVariant(slug, "en").download,
+]));
+for (const route of zipRoutes) {
+  const zip = await get(route, { binary: true });
+  check(zip.response.status === 200 && /zip|octet-stream/i.test(zip.type)
+    && zip.body[0] === 0x50 && zip.body[1] === 0x4b, `${route} inválido`);
+}
+
+const missingZip = await get("/downloads/nao-existe.zip");
+check(missingZip.response.status === 404, "/downloads/nao-existe.zip deveria devolver 404");
 
 for (const arg of args.filter((arg) => arg.startsWith("--alias="))) {
   const alias = new URL(arg.slice("--alias=".length)).origin;

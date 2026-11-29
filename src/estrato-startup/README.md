@@ -2,7 +2,7 @@
 
 Template independente em PT-PT para uma startup fictícia de operações circulares. HTML, CSS e JavaScript nativos, sem dependências, fontes remotas ou pedidos externos.
 
-Abra `index.html` diretamente ou execute `npm run dev` na raiz e explore o catálogo. A entrada é descoberta automaticamente; `npm run build` atualiza o catálogo estático.
+Abra `index.html` diretamente ou execute `npm run dev` na raiz e explore o catálogo. A entrada é descoberta automaticamente; `npm run build:catalogue` atualiza o catálogo estático.
 
 ## Demonstração
 

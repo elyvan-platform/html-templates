@@ -1,6 +1,6 @@
 # Miniaturas da montra
 
-`npm run build` gera as miniaturas em falta ou alteradas e depois atualiza `index.html`. `npm run thumbnails` regenera todas; `npm run thumbnails -- slug` regenera um template (aceita vários slugs); `npm run thumbnails -- --changed` utiliza a cache. A descoberta é a mesma do catálogo: pastas em `src` com `index.html`.
+`npm run build:catalogue` gera as miniaturas em falta ou alteradas e depois atualiza `index.html`. `npm run thumbnails` regenera todas; `npm run thumbnails -- slug` regenera um template (aceita vários slugs); `npm run thumbnails -- --changed` utiliza a cache. A descoberta é a mesma do catálogo: pastas em `src` com `index.html`.
 
 A captura é feita apenas no build, com Playwright/Chromium, em 1440×900. ImageMagick produz AVIF, WebP e JPEG em 480×300 e 960×600 em `src/_thumbnails/<slug>-<largura>.<formato>`, consumidos pelo `<picture>` da montra. O manifesto nessa pasta guarda hashes dos ficheiros de cada template, do script e das dependências; uma alteração ou ficheiro em falta invalida a cache. Os assets gerados devem ser incluídos no deploy. Nem o servidor Railway nem o build estático do Vercel (`npm run build:static`) iniciam o browser; limitam-se a copiar os assets versionados.
 

@@ -8,7 +8,7 @@
 
 ## SITE_URL e modo de build
 
-`SITE_URL` define a origem absoluta de canonical, hreflang, Open Graph e sitemap. O build público exige uma origem HTTPS válida, sem porta, credenciais, caminho, query ou fragmento. `npm run deploy:cf` seleciona esse modo antes de publicar. Para testar apenas os artefactos, usar `npm run build:static -- --public` com `SITE_URL` definida.
+`SITE_URL` define a origem absoluta de canonical, hreflang, Open Graph e sitemap. O build público exige uma origem HTTPS válida, sem porta, credenciais, caminho, query ou fragmento. `npm run build` seleciona esse modo em produção e gera um artefacto com noindex para branches de preview. Para testar apenas os artefactos, usar `npm run build:static -- --public` com `SITE_URL` definida.
 
 Por omissão, o build estático e o servidor Node usam meta `noindex` nas páginas geradas e `Disallow: /` no `robots.txt`, sem anunciar o sitemap. O build estático acrescenta também um cabeçalho global `X-Robots-Tag: noindex` para o Cloudflare. Os previews podem receber a origem canónica para manter as ligações corretas. Sem configuração válida, os metadados usam `http://localhost:4321` para desenvolvimento. A configuração de publicação está no [guia Cloudflare](deploy-cloudflare.md).
 

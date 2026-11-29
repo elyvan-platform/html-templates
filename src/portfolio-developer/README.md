@@ -6,4 +6,4 @@ Inclui filtros de projetos, quatro estudos de caso em diálogo nativo (Escape e 
 
 Identidade, empresas, projetos e resultados são fictícios. O endereço usa o domínio reservado `.example`; os links sociais abrem as páginas públicas dos serviços e estão identificados como exemplos. Substitua estes dados antes de publicar. As composições visuais dos projetos são HTML/CSS locais, sem imagens ou fontes remotas.
 
-Conteúdo: `index.html`. Estilos e pontos de quebra: `assets/style.css`. Dados dos estudos de caso e interações: `assets/main.js`. O catálogo é gerado na raiz com `npm run build`.
+Conteúdo: `index.html`. Estilos e pontos de quebra: `assets/style.css`. Dados dos estudos de caso e interações: `assets/main.js`. O catálogo é gerado na raiz com `npm run build:catalogue`.

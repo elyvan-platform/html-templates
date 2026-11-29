@@ -8,4 +8,4 @@ O detalhe inclui galeria, classificação energética, mapa meramente ilustrativ
 
 Edite `assets/data.js` para alterar os imóveis; `assets/style.css` contém as cores e os pontos de adaptação. As fotografias são servidas pelo Unsplash e têm uma ilustração SVG local como alternativa se a rede falhar. Não há fontes, bibliotecas ou APIs externas obrigatórias. O catálogo é utilizável sem rede. A renderização e as interações requerem JavaScript.
 
-Verificação: `npm ci`, `npm test`, `npm run build`. A montra descobre a página pelo título e descrição; a categoria está em `scripts/showcase-lib.mjs`.
+Verificação: `npm ci`, `npm test`, `npm run build:catalogue`. A montra descobre a página pelo título e descrição; a categoria está em `scripts/showcase-lib.mjs`.
