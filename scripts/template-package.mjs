@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { auditTemplate, listFiles, loadManifest } from "./license-audit.mjs";
+import { auditTemplate, listFiles, loadManifest, resolveLicense } from "./license-audit.mjs";
 import { listTemplateDirectories, rootDir, srcDir } from "./showcase-lib.mjs";
 import { createZip } from "./zip-lib.mjs";
 
@@ -14,7 +14,7 @@ export const packageFileContent = (file, data) =>
 
 export const collectTemplateFiles = (slug) => listFiles(path.join(srcDir, slug));
 
-export function renderPackageReadme(template, originalReadme) {
+export function renderPackageReadme(template, originalReadme, license) {
   const parts = [
     `# ${template.name}`,
     template.description,
@@ -27,17 +27,22 @@ As fotografias e as fontes são carregadas por URL remoto: sem ligação à rede
 
 ## Licença e terceiros
 
-- \`LICENSE.txt\`: licença do código deste template.
+- \`LICENSE.txt\`: ${
+      license?.permissive
+        ? "licença MIT do código próprio deste template (não abrange fotografias, fontes nem outros componentes de terceiros)"
+        : "todos os direitos reservados; é permitido descarregar e abrir localmente para avaliação, sem direito de redistribuição ou uso comercial"
+    }.
 - \`THIRD-PARTY.md\`: conteúdo de terceiros usado e respetivas licenças.`,
   ].filter(Boolean);
   if (originalReadme) parts.push(`## Notas do template\n\n${originalReadme.trim()}`);
   return parts.join("\n\n") + "\n";
 }
 
-export function renderThirdParty(template, audit) {
+export function renderThirdParty(template, audit, license) {
   const lines = [
     `# Conteúdo de terceiros — ${template.name}`,
     "",
+    ...(license?.permissive ? [`A licença MIT (\`LICENSE.txt\`) cobre apenas o código próprio. Confirmação do titular: ${license.confirmation.reference} (${license.confirmation.scope}).`, ""] : []),
     "O conteúdo abaixo **não está incluído neste ZIP** nem é licenciado por ele: é carregado por URL remoto. Substitua-o por conteúdo com licença adequada antes de publicar.",
     "",
   ];
@@ -74,11 +79,7 @@ export async function buildTemplateZip(template, { manifest, audit } = {}) {
   manifest ??= await loadManifest();
   const slug = template.slug;
   audit ??= await auditTemplate(slug, { srcDir, manifest });
-  const licenseId = manifest.templates[slug].codeLicense;
-  const licenseText = await fs.readFile(
-    path.join(rootDir, "distribution", "licenses", manifest.licenses[licenseId].file),
-    "utf8",
-  );
+  const license = await resolveLicense(manifest, slug, path.join(rootDir, "distribution", "licenses"));
 
   const generated = new Set(["README.md", "LICENSE.txt", "THIRD-PARTY.md"]);
   const entries = [];
@@ -89,9 +90,9 @@ export async function buildTemplateZip(template, { manifest, audit } = {}) {
   }
   const originalReadme = await readIfExists(path.join(srcDir, slug, "README.md"));
   entries.push(
-    { name: `${slug}/README.md`, data: renderPackageReadme(template, originalReadme) },
-    { name: `${slug}/LICENSE.txt`, data: `Template: ${template.name} (${slug})\n\n${licenseText}` },
-    { name: `${slug}/THIRD-PARTY.md`, data: renderThirdParty(template, audit) },
+    { name: `${slug}/README.md`, data: renderPackageReadme(template, originalReadme, license) },
+    { name: `${slug}/LICENSE.txt`, data: `Template: ${template.name} (${slug})\n\n${license.text}` },
+    { name: `${slug}/THIRD-PARTY.md`, data: renderThirdParty(template, audit, license) },
   );
   return createZip(entries);
 }

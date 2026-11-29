@@ -6,7 +6,7 @@ import path from "node:path";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
 import { CF_MAX_FILES, CF_MAX_FILE_BYTES, buildStatic } from "../scripts/build-static.mjs";
-import { auditAll, auditTemplate, loadManifest } from "../scripts/license-audit.mjs";
+import { auditAll, auditTemplate, loadManifest, resolveLicense } from "../scripts/license-audit.mjs";
 import {
   listTemplateDirectories,
   renderShowcasePage,
@@ -192,4 +192,38 @@ test("servidor Node: rota /downloads/", async () => {
   } finally {
     server.kill();
   }
+});
+
+test("licenças por slug: MIT só com confirmação, avaliação por omissão e texto legal obrigatório", async () => {
+  assert.equal(Object.keys(manifest.templates).length, 46);
+  for (const slug of Object.keys(manifest.templates)) {
+    const l = await resolveLicense(manifest, slug);
+    assert.equal(l.permissive, false, `${slug}: MIT sem confirmação documentada`);
+  }
+  const lic = await fs.mkdtemp(path.join(tmp, "lic-"));
+  await fs.writeFile(path.join(lic, "mit.draft.txt"), "Copyright (c) {{year}} {{holder}}\n");
+  await fs.writeFile(path.join(lic, "eval.txt"), "avaliação\n");
+  const m = (entry) => ({
+    licenses: {
+      mit: { label: "MIT", draft: "mit.draft.txt", requiresConfirmation: true },
+      eval: { label: "eval", file: "eval.txt" },
+      gone: { label: "gone", file: "gone.txt" },
+    },
+    templates: { t: entry },
+  });
+  const confirmed = { codeLicense: "mit", rightsHolder: "Ana Exemplo", copyrightYear: "2025", confirmation: { reference: "ref-1", scope: "código próprio" } };
+  const ok = await resolveLicense(m(confirmed), "t", lic);
+  assert.equal(ok.permissive, true);
+  assert.equal(ok.text, "Copyright (c) 2025 Ana Exemplo\n");
+  await assert.rejects(resolveLicense(m({ codeLicense: "mit" }), "t", lic), /rightsHolder/);
+  await assert.rejects(resolveLicense(m({ ...confirmed, confirmation: undefined }), "t", lic), /confirmação documental/);
+  assert.equal((await resolveLicense(m({ codeLicense: "eval" }), "t", lic)).permissive, false);
+  await assert.rejects(resolveLicense(m({ codeLicense: "gone" }), "t", lic), /texto legal em falta/);
+  await assert.rejects(auditAll({ srcDir: await fs.mkdtemp(path.join(tmp, "empty-")), manifest: m({ codeLicense: "eval" }) }), /inexistente/);
+});
+
+test("viewer e personalizador: aviso de licença por slug, PT e EN", () => {
+  const t = templates[0];
+  assert.match(renderTemplateViewerPage(templates, t, { lang: "en" }), /Licence: all rights reserved/);
+  assert.match(renderTemplateViewerPage(templates, t), /Licença: todos os direitos reservados/);
 });

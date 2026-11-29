@@ -23,12 +23,55 @@ export async function listFiles(dir, base = dir) {
   return files.sort();
 }
 
+const licensesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "distribution", "licenses");
+
+// Problems that stop a license from being applied to a slug (MIT needs documented confirmation from the rights holder).
+export function licenseProblems(entry, manifest) {
+  const problems = [];
+  const license = manifest.licenses?.[entry?.codeLicense];
+  if (!license) return problems;
+  if (license.requiresConfirmation) {
+    if (!entry.rightsHolder) problems.push("licença permissiva sem rightsHolder");
+    if (!/^\d{4}(-\d{4})?$/.test(entry.copyrightYear ?? "")) problems.push("licença permissiva sem copyrightYear");
+    if (!entry.confirmation?.reference || !entry.confirmation?.scope) problems.push("licença permissiva sem confirmação documental (confirmation.reference e scope)");
+  }
+  return problems;
+}
+
+// Effective license for a slug: { id, label, labelEn, text, permissive }. Throws when the legal text is missing or incomplete.
+export async function resolveLicense(manifest, slug, dir = licensesDir) {
+  const entry = manifest.templates?.[slug];
+  const license = manifest.licenses?.[entry?.codeLicense];
+  if (!license) throw new Error(`Licença não definida para ${slug}`);
+  const problems = licenseProblems(entry, manifest);
+  if (problems.length) throw new Error(`${slug}: ${problems.join("; ")}`);
+  let text;
+  try {
+    text = await fs.readFile(path.join(dir, license.file ?? license.draft), "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") throw new Error(`${slug}: texto legal em falta (${license.file ?? license.draft})`);
+    throw error;
+  }
+  if (license.requiresConfirmation) {
+    text = text.replaceAll("{{holder}}", entry.rightsHolder).replaceAll("{{year}}", entry.copyrightYear);
+  }
+  return {
+    id: entry.codeLicense,
+    label: license.label,
+    labelEn: license.labelEn ?? license.label,
+    text,
+    permissive: Boolean(license.requiresConfirmation),
+    confirmation: entry.confirmation,
+  };
+}
+
 // Returns { slug, files, assetHosts: [{host,name,licenseUrl,note}], fonts: [family] }; throws on any violation.
 export async function auditTemplate(slug, { srcDir, manifest }) {
   const problems = [];
   const entry = manifest.templates?.[slug];
   if (!entry?.codeLicense) problems.push("sem codeLicense no manifesto");
   else if (!manifest.licenses?.[entry.codeLicense]) problems.push(`licença desconhecida: ${entry.codeLicense}`);
+  else problems.push(...licenseProblems(entry, manifest));
 
   const root = path.join(srcDir, slug);
   const files = await listFiles(root);
@@ -92,6 +135,9 @@ export async function auditAll({ srcDir = path.join(process.cwd(), "src"), manif
     } catch (error) {
       errors.push(error.message);
     }
+  }
+  for (const slug of Object.keys(manifest.templates ?? {})) {
+    if (!results.has(slug)) errors.push(`manifesto refere template inexistente: ${slug}`);
   }
   if (errors.length) throw new Error(errors.join("\n"));
   return results;

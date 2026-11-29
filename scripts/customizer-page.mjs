@@ -61,7 +61,7 @@ export function renderCustomizerPage(template, manifest, { siteUrl = defaultSite
 <form id="customizer-form" class="custom-form" novalidate aria-label="Campos do template">
 ${manifest.fields.map(renderField).join("\n")}
 <p id="customizer-rights" hidden><label><input type="checkbox" id="image-rights" aria-describedby="image-rights-error"> Tenho direitos sobre as imagens carregadas</label><small id="image-rights-error" class="custom-error"></small></p>
-<p class="license-note">Licença do template · ${escapeHtml(downloadLicenseLabel)}</p>
+<p class="license-note">Licença do template · ${escapeHtml(downloadLicenseLabel(template.slug))}</p>
 <div id="customizer-errors" role="alert"></div>
 <p id="zip-compatibility" hidden>Este browser permite pré-visualizar e exportar JSON. A exportação ZIP requer suporte para descompactar ficheiros neste browser.</p>
 <div class="custom-actions"><button type="submit" id="export-zip" disabled>Descarregar ZIP personalizado</button>

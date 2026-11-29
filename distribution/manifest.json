@@ -1,8 +1,15 @@
 {
   "licenses": {
     "todos-os-direitos-reservados": {
-      "label": "todos os direitos reservados",
+      "label": "todos os direitos reservados (descarga para avaliação local)",
+      "labelEn": "all rights reserved (download for local evaluation)",
       "file": "todos-os-direitos-reservados.txt"
+    },
+    "mit": {
+      "label": "MIT (código próprio)",
+      "labelEn": "MIT (original code)",
+      "draft": "mit.draft.txt",
+      "requiresConfirmation": true
     }
   },
   "remoteHosts": {
