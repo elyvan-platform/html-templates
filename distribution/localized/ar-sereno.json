@@ -1,0 +1,324 @@
+{
+  "html": {
+    "text-1": {
+      "pt-PT": "Instalação, manutenção e diagnóstico de ar condicionado. Prepare um pedido com as características do seu espaço.",
+      "en": "Air conditioning installation, maintenance and fault diagnosis. Prepare a request with details about your space."
+    },
+    "text-2": {
+      "pt-PT": "Ar Sereno Climatização",
+      "en": "Ar Sereno Climatização"
+    },
+    "text-3": {
+      "pt-PT": "Instalação split e multisplit",
+      "en": "Split and multi-split installation"
+    },
+    "text-4": {
+      "pt-PT": "Dimensionamento das unidades e avaliação dos percursos de tubagem.",
+      "en": "Sizing units and assessing pipe routes."
+    },
+    "text-5": {
+      "pt-PT": "Manutenção e limpeza",
+      "en": "Maintenance and cleaning"
+    },
+    "text-6": {
+      "pt-PT": "Limpeza de filtros e verificação de drenagem e funcionamento.",
+      "en": "Filter cleaning and checks on drainage and performance."
+    },
+    "text-7": {
+      "pt-PT": "Diagnóstico de avarias",
+      "en": "Fault diagnosis"
+    },
+    "text-8": {
+      "pt-PT": "Avaliação de ruído, fugas ou perda de desempenho.",
+      "en": "Assessment of noise, leaks or declining performance."
+    },
+    "text-9": {
+      "pt-PT": "Substituição",
+      "en": "Replacement"
+    },
+    "text-10": {
+      "pt-PT": "Avaliação de equipamentos antigos e das ligações existentes.",
+      "en": "Assessment of older units and existing connections."
+    },
+    "text-11": {
+      "pt-PT": "Tipo de serviço",
+      "en": "Service type"
+    },
+    "text-12": {
+      "pt-PT": "Divisões ou unidades",
+      "en": "Rooms or units"
+    },
+    "text-13": {
+      "pt-PT": "Área aproximada (m²)",
+      "en": "Approximate area (m²)"
+    },
+    "text-14": {
+      "pt-PT": "Não",
+      "en": "No"
+    },
+    "text-15": {
+      "pt-PT": "Sim",
+      "en": "Yes"
+    },
+    "text-16": {
+      "pt-PT": "Pré-instalação existente",
+      "en": "Existing pipework"
+    },
+    "text-17": {
+      "pt-PT": "Acesso direto",
+      "en": "Direct access"
+    },
+    "text-18": {
+      "pt-PT": "Piso elevado ou acesso condicionado",
+      "en": "Upper floor or restricted access"
+    },
+    "text-19": {
+      "pt-PT": "Acesso à unidade exterior",
+      "en": "Access to the outdoor unit"
+    },
+    "text-20": {
+      "pt-PT": "Nome (obrigatório)",
+      "en": "Name (required)"
+    },
+    "text-21": {
+      "pt-PT": "Telefone",
+      "en": "Phone"
+    },
+    "text-22": {
+      "pt-PT": "Email",
+      "en": "Email"
+    },
+    "text-23": {
+      "pt-PT": "Concelho (obrigatório)",
+      "en": "Municipality (required)"
+    },
+    "text-24": {
+      "pt-PT": "Divisões a climatizar (opcional)",
+      "en": "Rooms to cool or heat (optional)"
+    },
+    "text-25": {
+      "pt-PT": "Qualquer meio indicado",
+      "en": "Either contact method"
+    },
+    "text-26": {
+      "pt-PT": "Por telefone",
+      "en": "By phone"
+    },
+    "text-27": {
+      "pt-PT": "Por email",
+      "en": "By email"
+    },
+    "text-28": {
+      "pt-PT": "Preferência de contacto",
+      "en": "Contact preference"
+    },
+    "text-29": {
+      "pt-PT": "Mensagem (opcional)",
+      "en": "Message (optional)"
+    },
+    "text-30": {
+      "pt-PT": "Negócio fictício de demonstração",
+      "en": "Fictional demo business"
+    },
+    "text-31": {
+      "pt-PT": "Valores fictícios e indicativos. Não é orçamento nem preço final; o valor depende de visita técnica.",
+      "en": "Fictional figures for illustration only. A quote and final price depend on a site visit."
+    },
+    "text-32": {
+      "pt-PT": "Pedir visita técnica",
+      "en": "Request a site visit"
+    },
+    "text-33": {
+      "pt-PT": "Serviços",
+      "en": "Services"
+    },
+    "text-34": {
+      "pt-PT": "Estimativa",
+      "en": "Estimate"
+    },
+    "text-35": {
+      "pt-PT": "Pedido",
+      "en": "Request"
+    },
+    "text-36": {
+      "pt-PT": "Contactos",
+      "en": "Contact"
+    },
+    "text-37": {
+      "pt-PT": "Descreva o trabalho e indique um meio de contacto.",
+      "en": "Describe the work and provide a way to contact you."
+    },
+    "text-38": {
+      "pt-PT": "Visita técnica",
+      "en": "Site visit"
+    },
+    "text-39": {
+      "pt-PT": "Confirme as medidas, o acesso e o estado do local.",
+      "en": "Confirm measurements, access and site conditions."
+    },
+    "text-40": {
+      "pt-PT": "Proposta escrita",
+      "en": "Written proposal"
+    },
+    "text-41": {
+      "pt-PT": "Reveja os trabalhos previstos, materiais e condições antes de decidir.",
+      "en": "Review the scope, materials and terms before deciding."
+    },
+    "text-42": {
+      "pt-PT": "Ar Sereno Climatização — Instalação e manutenção de ar condicionado",
+      "en": "Ar Sereno Climatização — Air conditioning installation and maintenance"
+    },
+    "text-43": {
+      "pt-PT": "Saltar para o conteúdo",
+      "en": "Skip to content"
+    },
+    "text-44": {
+      "pt-PT": "Menu",
+      "en": "Menu"
+    },
+    "text-45": {
+      "pt-PT": "Navegação principal",
+      "en": "Main navigation"
+    },
+    "text-46": {
+      "pt-PT": "Conforto em cada divisão.",
+      "en": "Comfort in every room."
+    },
+    "text-47": {
+      "pt-PT": "Como funciona",
+      "en": "How it works"
+    },
+    "text-48": {
+      "pt-PT": "Estimativa demonstrativa",
+      "en": "Demo estimate"
+    },
+    "text-49": {
+      "pt-PT": "Características do trabalho",
+      "en": "Job details"
+    },
+    "text-50": {
+      "pt-PT": "Calcular intervalo",
+      "en": "Calculate range"
+    },
+    "text-51": {
+      "pt-PT": "Os dados ficam no navegador até abrir o rascunho na sua aplicação de email. O envio é feito por si nessa aplicação.",
+      "en": "Your data stays in the browser until you open the draft in your email app. You send it yourself from that app."
+    },
+    "text-52": {
+      "pt-PT": "Ative o JavaScript para usar os formulários ou consulte os contactos abaixo.",
+      "en": "Enable JavaScript to use the forms, or see the contact details below."
+    },
+    "text-53": {
+      "pt-PT": "Dados do pedido",
+      "en": "Request details"
+    },
+    "text-54": {
+      "pt-PT": "Indique pelo menos um telefone ou endereço de email.",
+      "en": "Provide at least a phone number or an email address."
+    },
+    "text-55": {
+      "pt-PT": "Preparar pedido",
+      "en": "Prepare request"
+    },
+    "text-56": {
+      "pt-PT": "Abrir no email",
+      "en": "Open in email"
+    },
+    "text-57": {
+      "pt-PT": "Perguntas frequentes",
+      "en": "Frequently asked questions"
+    },
+    "text-58": {
+      "pt-PT": "O que é avaliado na visita?",
+      "en": "What does the site visit cover?"
+    },
+    "text-59": {
+      "pt-PT": "A área, o percurso de tubagem, a drenagem e o acesso para instalar a unidade exterior.",
+      "en": "Room size, pipe routes, drainage and access to install the outdoor unit."
+    },
+    "text-60": {
+      "pt-PT": "Como recebo uma proposta?",
+      "en": "How do I get a proposal?"
+    },
+    "text-61": {
+      "pt-PT": "A proposta é preparada após a verificação das condições no local.",
+      "en": "A proposal is prepared after checking the site conditions."
+    },
+    "text-62": {
+      "pt-PT": "ola@ar-sereno.example",
+      "en": "ola@ar-sereno.example"
+    },
+    "text-63": {
+      "pt-PT": "Rua de Exemplo, Portugal (morada ilustrativa)",
+      "en": "Example Street, Portugal (illustrative address)"
+    },
+    "text-64": {
+      "pt-PT": "Horário ilustrativo",
+      "en": "Example hours"
+    },
+    "text-65": {
+      "pt-PT": "Segunda a sexta, 09:00–18:00",
+      "en": "Monday to Friday, 09:00–18:00"
+    },
+    "text-66": {
+      "pt-PT": "Certificação de técnicos de gases fluorados a indicar pelo titular.",
+      "en": "The operator should provide details of technician certification for fluorinated gases."
+    },
+    "text-67": {
+      "pt-PT": "Voltar ao início",
+      "en": "Back to top"
+    }
+  },
+  "scripts": {
+    "assets/main.js": {
+      "sha256": "eaa757ef9054962c5ef8642424b9c72a40c25c221fe78266359aeac922318750",
+      "messages": {
+        "message-1": {
+          "pt-PT": "Preencha este campo.",
+          "en": "Fill in this field.",
+          "count": 1
+        },
+        "message-2": {
+          "pt-PT": "Introduza um endereço de email válido.",
+          "en": "Enter a valid email address.",
+          "count": 1
+        },
+        "message-3": {
+          "pt-PT": "Introduza um telefone com 7 a 15 algarismos, com indicativo opcional.",
+          "en": "Enter a phone number with 7 to 15 digits and an optional country code.",
+          "count": 1
+        },
+        "message-4": {
+          "pt-PT": "Indique o telefone ou o email.",
+          "en": "Enter a phone number or an email address.",
+          "count": 1
+        },
+        "message-5": {
+          "pt-PT": "Pedido de visita técnica",
+          "en": "Site visit request",
+          "count": 1
+        },
+        "message-6": {
+          "pt-PT": "Pedido preparado — ainda não enviado",
+          "en": "Request prepared — awaiting sending",
+          "count": 1
+        },
+        "missing-preferred-contact": {
+          "pt-PT": "Indique o contacto para a opção escolhida.",
+          "en": "Provide contact details for the selected method.",
+          "count": 1
+        }
+      }
+    },
+    "assets/estimate.js": {
+      "sha256": "4e31d77842706f0ad9b80560d9b9cbe738d4bc3d1c1b5056c263ed8f18feada1",
+      "messages": {}
+    }
+  },
+  "customizer": {
+    "defaults": {
+      "highlight": "Comfort in every room.",
+      "lead": "Air conditioning installation, maintenance and fault diagnosis. Prepare a request with details about your space."
+    }
+  }
+}

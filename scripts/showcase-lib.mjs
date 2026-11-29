@@ -210,6 +210,7 @@ export function templateArea(template) {
     ['Serviços públicos', /junta/],
     ['Hotelaria', /stay|solar-do-sossego/],
     ['Viagens', /travel-explorer/],
+    ['Construção e serviços', /^(?:ar-sereno|beiral-caleiros|traco-remodelacoes) /],
     ['Arquitetura', /forma-norte|architecture-studio/],
     ['Branding e design', /agencia-criativa/],
     ['Imobiliário', /limiar-imobiliaria/],

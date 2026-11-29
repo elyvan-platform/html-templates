@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traço Remodelações — Cozinhas, casas de banho e interiores</title>
+  <meta name="description" content="Remodelações de cozinhas, casas de banho e interiores. Partilhe as medidas e as prioridades da intervenção.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/estimate.js" defer></script>
+  <script src="assets/main.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <header>
+    <div class="demo"><p class="wrap">Negócio fictício de demonstração</p></div>
+    <div class="bar wrap">
+      <a class="brand" href="#inicio">Traço Remodelações</a>
+      <button class="menu-toggle" type="button" aria-controls="navegacao" aria-expanded="false" hidden>Menu</button>
+      <nav id="navegacao" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#estimativa">Estimativa</a>
+        <a href="#pedido">Pedido</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Uma casa à medida de quem lá vive.</h1>
+          <p>Remodelações de cozinhas, casas de banho e interiores. Partilhe as medidas e as prioridades da intervenção.</p>
+          <a class="button" href="#pedido">Pedir visita técnica</a>
+        </div>
+        <div class="art" aria-hidden="true"><span></span><span></span></div>
+      </div>
+    </section>
+    <section class="wrap" id="servicos" tabindex="-1">
+      <h2>Serviços</h2>
+      <div class="cards">
+        <article class="card"><h3>Cozinhas</h3><p>Revisão da disposição, revestimentos e pontos de água.</p></article>
+        <article class="card"><h3>Casas de banho</h3><p>Renovação de revestimentos, bases de duche e loiças.</p></article>
+        <article class="card"><h3>Pavimentos</h3><p>Avaliação da base e planeamento da troca do pavimento.</p></article>
+        <article class="card"><h3>Pintura</h3><p>Preparação de paredes e tetos antes do acabamento.</p></article>
+        <article class="card"><h3>Remodelação integral</h3><p>Coordenação da intervenção em várias divisões.</p></article>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap split">
+        <h2>Como funciona</h2>
+        <ol class="steps">
+          <li><h3>Pedido</h3><p>Descreva o trabalho e indique um meio de contacto.</p></li>
+          <li><h3>Visita técnica</h3><p>Confirme as medidas, o acesso e o estado do local.</p></li>
+          <li><h3>Proposta escrita</h3><p>Reveja os trabalhos previstos, materiais e condições antes de decidir.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap split" id="estimativa" tabindex="-1">
+      <div>
+        <h2>Estimativa demonstrativa</h2>
+      </div>
+      <form id="estimate-form" aria-describedby="estimate-note">
+        <fieldset disabled>
+          <legend>Características do trabalho</legend>
+          <div class="field"><label for="estimate-service">Tipo de serviço</label><select id="estimate-service" name="service" required><option value="kitchen">Cozinhas</option><option value="bath">Casas de banho</option><option value="floor">Pavimentos</option><option value="paint">Pintura</option><option value="full">Remodelação integral</option></select></div>
+          <div class="field"><label for="estimate-area">Área a remodelar (m²)</label><input id="estimate-area" name="area" type="number" min="1" max="500" value="12" required></div>
+          <div class="field"><label for="estimate-finish">Nível de acabamento</label><select id="estimate-finish" name="finish" required><option value="base">Base</option><option value="mid">Médio</option><option value="premium">Superior</option></select></div>
+          <div class="field"><label for="estimate-demolition">Incluir demolição</label><select id="estimate-demolition" name="demolition" required><option value="no">Não</option><option value="yes">Sim</option></select></div>
+          <button type="submit">Calcular intervalo</button>
+        </fieldset>
+        <output id="estimate-output" aria-live="polite" aria-describedby="estimate-note"></output>
+        <p id="estimate-note">Valores fictícios e indicativos. Não é orçamento nem preço final; o valor depende de visita técnica.</p>
+      </form>
+    </section>
+    <section class="band" id="pedido" tabindex="-1">
+      <div class="wrap split">
+        <div>
+          <h2>Pedir visita técnica</h2>
+          <p id="request-note">Os dados ficam no navegador até abrir o rascunho na sua aplicação de email. O envio é feito por si nessa aplicação.</p>
+          <noscript><p>Ative o JavaScript para usar os formulários ou consulte os contactos abaixo.</p></noscript>
+        </div>
+        <form id="request-form" aria-describedby="request-note" novalidate>
+          <fieldset disabled>
+            <legend>Dados do pedido</legend>
+            <p>Indique pelo menos um telefone ou endereço de email.</p>
+            <div class="field"><label for="request-name">Nome (obrigatório)</label><input id="request-name" name="name" aria-describedby="request-name-error" type="text" autocomplete="name" maxlength="80" required><span class="error" id="request-name-error"></span></div>
+            <div class="field"><label for="request-phone">Telefone</label><input id="request-phone" name="phone" aria-describedby="request-phone-error" type="tel" autocomplete="tel" maxlength="24"><span class="error" id="request-phone-error"></span></div>
+            <div class="field"><label for="request-email">Email</label><input id="request-email" name="email" aria-describedby="request-email-error" type="email" autocomplete="email" maxlength="254"><span class="error" id="request-email-error"></span></div>
+            <div class="field"><label for="request-area">Concelho (obrigatório)</label><input id="request-area" name="area" aria-describedby="request-area-error" type="text" autocomplete="address-level2" maxlength="80" required><span class="error" id="request-area-error"></span></div>
+            <div class="field"><label for="request-service">Tipo de serviço</label><select id="request-service" name="service" aria-describedby="request-service-error" required><option value="kitchen">Cozinhas</option><option value="bath">Casas de banho</option><option value="floor">Pavimentos</option><option value="paint">Pintura</option><option value="full">Remodelação integral</option></select><span class="error" id="request-service-error"></span></div>
+            <div class="field"><label for="request-timing">Prazo pretendido (opcional)</label><input id="request-timing" name="timing" aria-describedby="request-timing-error" type="text" maxlength="120"><span class="error" id="request-timing-error"></span></div>
+            <div class="field"><label for="request-preference">Preferência de contacto</label><select id="request-preference" name="preference" aria-describedby="request-preference-error" required><option value="either">Qualquer meio indicado</option><option value="phone">Por telefone</option><option value="email">Por email</option></select><span class="error" id="request-preference-error"></span></div>
+            <div class="field"><label for="request-message">Mensagem (opcional)</label><textarea id="request-message" name="message" aria-describedby="request-message-error" rows="4" maxlength="800"></textarea><span class="error" id="request-message-error"></span></div>
+            <button type="submit">Preparar pedido</button>
+          </fieldset>
+          <div id="request-status" role="status"></div>
+          <a class="button" id="email-draft" hidden>Abrir no email</a>
+        </form>
+      </div>
+    </section>
+    <section class="wrap split">
+      <h2>Perguntas frequentes</h2>
+      <div>
+        <details><summary>Quem confirma o licenciamento?</summary><p>Confirme junto da câmara municipal os requisitos aplicáveis à intervenção antes de avançar.</p></details>
+        <details><summary>Como recebo uma proposta?</summary><p>A proposta é preparada após a verificação das condições no local.</p></details>
+      </div>
+    </section>
+    <section class="band" id="contactos" tabindex="-1">
+      <div class="wrap split">
+        <div>
+          <h2>Contactos</h2>
+          <address>
+            <div><a href="mailto:ola@traco-remodelacoes.example">ola@traco-remodelacoes.example</a></div>
+            <div><a href="tel:+351210000000">+351 210 000 000</a></div>
+            <p>Rua de Exemplo, Portugal (morada ilustrativa)</p>
+          </address>
+        </div>
+        <div>
+          <dl>
+            <dt>Horário ilustrativo</dt>
+            <dd>Segunda a sexta, 09:00–18:00</dd>
+          </dl>
+          <p>Alvará IMPIC a indicar pelo titular, quando aplicável.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <p><span>Traço Remodelações</span> · <span>Negócio fictício de demonstração</span></p>
+    <a href="#inicio">Voltar ao início</a>
+  </div></footer>
+</body>
+</html>

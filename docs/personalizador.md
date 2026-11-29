@@ -23,7 +23,7 @@ Em `contrast`, cada par tem `fg`, `bg` e `min`. Use os identificadores dos campo
 
 ## Inventário e promoção
 
-`distribution/customizer-catalog.json` inventaria os 46 slugs descobertos por `listTemplateDirectories()` e declara o lote e o estado de cada um. Um template pendente mantém o viewer e o ZIP original. O motivo está registado na sua entrada. Só os templates suportados têm manifesto publicável e rota de editor.
+`distribution/customizer-catalog.json` inventaria os 49 slugs descobertos por `listTemplateDirectories()` e declara o lote e o estado de cada um. Um template pendente mantém o viewer e o ZIP original. O motivo está registado na sua entrada. Só os templates suportados têm manifesto publicável e rota de editor.
 
 Os novos editores expõem o nome no título da página e um destaque ou marca visível, com layout fixo. As descrições destes campos estão no registo. Os três contratos originais, com campos e secções específicos, têm fonte em `distribution/customizer-sources/`. Os manifestos em `distribution/customizer/` são gerados a partir dessas descrições e do ZIP original:
 

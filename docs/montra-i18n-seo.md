@@ -32,7 +32,7 @@ A montra em `/en/` traduz a interface; o conteúdo das demos é um contrato sepa
 - `<slug>.json` — mensagens estáveis (`html`, `scripts[<ficheiro>]`, `customizer`) com `pt-PT` e `en`. O HTML PT em `src/<slug>/` é a base executável; o HTML EN é materializado a partir dele por `scripts/localized-content.mjs`.
 - Uma tradução em falta, duplicada ou com parâmetros de interpolação diferentes falha com `slug / en / ficheiro: chave`. Templates fora do inventário resolvem sempre para PT-PT.
 
-**Publicados em EN:** `cafe-aurora`, `estrato-startup`, `farmacia-do-jardim`, `finance-dashboard`, `forma-norte`.
+**Publicados em EN:** `cafe-aurora`, `estrato-startup`, `farmacia-do-jardim`, `finance-dashboard`, `forma-norte`, `ar-sereno`, `beiral-caleiros`, `traco-remodelacoes`.
 
 | Destino | PT-PT | EN |
 |---|---|---|

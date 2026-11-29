@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beiral Caleiros — Caleiros, algerozes e tubos de queda</title>
+  <meta name="description" content="Instalação, limpeza e reparação de caleiros. Indique o comprimento e o tipo de acesso para preparar o pedido.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/estimate.js" defer></script>
+  <script src="assets/main.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <header>
+    <div class="demo"><p class="wrap">Negócio fictício de demonstração</p></div>
+    <div class="bar wrap">
+      <a class="brand" href="#inicio">Beiral Caleiros</a>
+      <button class="menu-toggle" type="button" aria-controls="navegacao" aria-expanded="false" hidden>Menu</button>
+      <nav id="navegacao" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#estimativa">Estimativa</a>
+        <a href="#pedido">Pedido</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>A chuva segue o seu caminho.</h1>
+          <p>Instalação, limpeza e reparação de caleiros. Indique o comprimento e o tipo de acesso para preparar o pedido.</p>
+          <a class="button" href="#pedido">Pedir visita técnica</a>
+        </div>
+        <div class="art" aria-hidden="true"><span></span><span></span></div>
+      </div>
+    </section>
+    <section class="wrap" id="servicos" tabindex="-1">
+      <h2>Serviços</h2>
+      <div class="cards">
+        <article class="card"><h3>Caleiros novos</h3><p>Instalação em zinco, alumínio ou PVC conforme as características da cobertura.</p></article>
+        <article class="card"><h3>Limpeza de caleiros</h3><p>Remoção de resíduos e inspeção dos pontos de escoamento.</p></article>
+        <article class="card"><h3>Reparação de fugas</h3><p>Avaliação de juntas, fixações e zonas de transbordo.</p></article>
+        <article class="card"><h3>Algerozes e tubos de queda</h3><p>Substituição de troços e avaliação da ligação à descarga.</p></article>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap split">
+        <h2>Como funciona</h2>
+        <ol class="steps">
+          <li><h3>Pedido</h3><p>Descreva o trabalho e indique um meio de contacto.</p></li>
+          <li><h3>Visita técnica</h3><p>Confirme as medidas, o acesso e o estado do local.</p></li>
+          <li><h3>Proposta escrita</h3><p>Reveja os trabalhos previstos, materiais e condições antes de decidir.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap split" id="estimativa" tabindex="-1">
+      <div>
+        <h2>Estimativa demonstrativa</h2>
+      </div>
+      <form id="estimate-form" aria-describedby="estimate-note">
+        <fieldset disabled>
+          <legend>Características do trabalho</legend>
+          <div class="field"><label for="estimate-service">Tipo de serviço</label><select id="estimate-service" name="service" required><option value="install">Caleiros novos</option><option value="clean">Limpeza de caleiros</option><option value="repair">Reparação de fugas</option><option value="drain">Algerozes e tubos de queda</option></select></div>
+          <div class="field"><label for="estimate-length">Comprimento (metros lineares)</label><input id="estimate-length" name="length" type="number" min="1" max="300" value="10" required></div>
+          <div class="field"><label for="estimate-material">Material</label><select id="estimate-material" name="material" required><option value="pvc">PVC</option><option value="aluminium">Alumínio</option><option value="zinc">Zinco</option></select></div>
+          <div class="field"><label for="estimate-floors">Pisos acima do solo</label><input id="estimate-floors" name="floors" type="number" min="1" max="8" value="1" required></div>
+          <div class="field"><label for="estimate-pipes">Tubos de queda</label><input id="estimate-pipes" name="pipes" type="number" min="0" max="30" value="1" required></div>
+          <div class="field"><label for="estimate-cleanup">Incluir limpeza adicional</label><select id="estimate-cleanup" name="cleanup" required><option value="no">Não</option><option value="yes">Sim</option></select></div>
+          <button type="submit">Calcular intervalo</button>
+        </fieldset>
+        <output id="estimate-output" aria-live="polite" aria-describedby="estimate-note"></output>
+        <p id="estimate-note">Valores fictícios e indicativos. Não é orçamento nem preço final; o valor depende de visita técnica.</p>
+      </form>
+    </section>
+    <section class="band" id="pedido" tabindex="-1">
+      <div class="wrap split">
+        <div>
+          <h2>Pedir visita técnica</h2>
+          <p id="request-note">Os dados ficam no navegador até abrir o rascunho na sua aplicação de email. O envio é feito por si nessa aplicação.</p>
+          <noscript><p>Ative o JavaScript para usar os formulários ou consulte os contactos abaixo.</p></noscript>
+        </div>
+        <form id="request-form" aria-describedby="request-note" novalidate>
+          <fieldset disabled>
+            <legend>Dados do pedido</legend>
+            <p>Indique pelo menos um telefone ou endereço de email.</p>
+            <div class="field"><label for="request-name">Nome (obrigatório)</label><input id="request-name" name="name" aria-describedby="request-name-error" type="text" autocomplete="name" maxlength="80" required><span class="error" id="request-name-error"></span></div>
+            <div class="field"><label for="request-phone">Telefone</label><input id="request-phone" name="phone" aria-describedby="request-phone-error" type="tel" autocomplete="tel" maxlength="24"><span class="error" id="request-phone-error"></span></div>
+            <div class="field"><label for="request-email">Email</label><input id="request-email" name="email" aria-describedby="request-email-error" type="email" autocomplete="email" maxlength="254"><span class="error" id="request-email-error"></span></div>
+            <div class="field"><label for="request-area">Concelho (obrigatório)</label><input id="request-area" name="area" aria-describedby="request-area-error" type="text" autocomplete="address-level2" maxlength="80" required><span class="error" id="request-area-error"></span></div>
+            <div class="field"><label for="request-service">Tipo de serviço</label><select id="request-service" name="service" aria-describedby="request-service-error" required><option value="install">Caleiros novos</option><option value="clean">Limpeza de caleiros</option><option value="repair">Reparação de fugas</option><option value="drain">Algerozes e tubos de queda</option></select><span class="error" id="request-service-error"></span></div>
+            <div class="field"><label for="request-access">Acesso à cobertura (opcional)</label><input id="request-access" name="access" aria-describedby="request-access-error" type="text" maxlength="120"><span class="error" id="request-access-error"></span></div>
+            <div class="field"><label for="request-preference">Preferência de contacto</label><select id="request-preference" name="preference" aria-describedby="request-preference-error" required><option value="either">Qualquer meio indicado</option><option value="phone">Por telefone</option><option value="email">Por email</option></select><span class="error" id="request-preference-error"></span></div>
+            <div class="field"><label for="request-message">Mensagem (opcional)</label><textarea id="request-message" name="message" aria-describedby="request-message-error" rows="4" maxlength="800"></textarea><span class="error" id="request-message-error"></span></div>
+            <button type="submit">Preparar pedido</button>
+          </fieldset>
+          <div id="request-status" role="status"></div>
+          <a class="button" id="email-draft" hidden>Abrir no email</a>
+        </form>
+      </div>
+    </section>
+    <section class="wrap split">
+      <h2>Perguntas frequentes</h2>
+      <div>
+        <details><summary>Quem deve aceder à cobertura?</summary><p>O trabalho em altura deve ser realizado por profissionais. Descreva o que conseguir observar do solo.</p></details>
+        <details><summary>Como recebo uma proposta?</summary><p>A proposta é preparada após a verificação das condições no local.</p></details>
+      </div>
+    </section>
+    <section class="band" id="contactos" tabindex="-1">
+      <div class="wrap split">
+        <div>
+          <h2>Contactos</h2>
+          <address>
+            <div><a href="mailto:ola@beiral-caleiros.example">ola@beiral-caleiros.example</a></div>
+            <div><a href="tel:+351210000000">+351 210 000 000</a></div>
+            <p>Rua de Exemplo, Portugal (morada ilustrativa)</p>
+          </address>
+        </div>
+        <div>
+          <dl>
+            <dt>Horário ilustrativo</dt>
+            <dd>Segunda a sexta, 09:00–18:00</dd>
+          </dl>
+          <p>Alvará IMPIC a indicar pelo titular, quando aplicável.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <p><span>Beiral Caleiros</span> · <span>Negócio fictício de demonstração</span></p>
+    <a href="#inicio">Voltar ao início</a>
+  </div></footer>
+</body>
+</html>

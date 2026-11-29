@@ -22,7 +22,7 @@ const manifests = await loadCustomizerManifests();
 const templates = await listTemplateDirectories();
 
 test("o inventário e os manifestos gerados correspondem aos ZIPs originais", async () => {
-  assert.equal((await verifyCatalog()).length, 46);
+  assert.equal((await verifyCatalog()).length, 49);
   assert.throws(() => validateManifest({ slug: "invalid", schemaVersion: 1 }, "invalid"), /Manifesto inválido/);
   const manifest = manifests.get("cafe-aurora");
   const files = unpack(await buildTemplateZip(templates.find(item => item.slug === manifest.slug)), manifest.slug);

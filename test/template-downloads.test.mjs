@@ -195,7 +195,7 @@ test("servidor Node: rota /downloads/", async () => {
 });
 
 test("licenças por slug: MIT só com confirmação, avaliação por omissão e texto legal obrigatório", async () => {
-  assert.equal(Object.keys(manifest.templates).length, 46);
+  assert.equal(Object.keys(manifest.templates).length, 49);
   for (const slug of Object.keys(manifest.templates)) {
     const l = await resolveLicense(manifest, slug);
     assert.equal(l.permissive, false, `${slug}: MIT sem confirmação documentada`);

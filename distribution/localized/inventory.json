@@ -54,5 +54,35 @@
       "service-detail.html",
       "services.html"
     ]
+  },
+  "ar-sereno": {
+    "defaultLanguage": "pt-PT",
+    "languages": [
+      "pt-PT",
+      "en"
+    ],
+    "pages": [
+      "index.html"
+    ]
+  },
+  "beiral-caleiros": {
+    "defaultLanguage": "pt-PT",
+    "languages": [
+      "pt-PT",
+      "en"
+    ],
+    "pages": [
+      "index.html"
+    ]
+  },
+  "traco-remodelacoes": {
+    "defaultLanguage": "pt-PT",
+    "languages": [
+      "pt-PT",
+      "en"
+    ],
+    "pages": [
+      "index.html"
+    ]
   }
 }

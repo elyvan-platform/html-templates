@@ -17,6 +17,7 @@ export const AREA_LABELS_EN = {
   "Serviços públicos": "Public services",
   "Hotelaria": "Hospitality",
   "Viagens": "Travel",
+  "Construção e serviços": "Construction and home services",
   "Arquitetura": "Architecture",
   "Branding e design": "Branding and design",
   "Imobiliário": "Real estate",

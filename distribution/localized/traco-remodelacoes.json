@@ -1,0 +1,332 @@
+{
+  "html": {
+    "text-1": {
+      "pt-PT": "Remodelações de cozinhas, casas de banho e interiores. Partilhe as medidas e as prioridades da intervenção.",
+      "en": "Kitchen, bathroom and interior renovations. Share the measurements and priorities for your project."
+    },
+    "text-2": {
+      "pt-PT": "Traço Remodelações",
+      "en": "Traço Remodelações"
+    },
+    "text-3": {
+      "pt-PT": "Cozinhas",
+      "en": "Kitchens"
+    },
+    "text-4": {
+      "pt-PT": "Revisão da disposição, revestimentos e pontos de água.",
+      "en": "Review of the layout, finishes and plumbing points."
+    },
+    "text-5": {
+      "pt-PT": "Casas de banho",
+      "en": "Bathrooms"
+    },
+    "text-6": {
+      "pt-PT": "Renovação de revestimentos, bases de duche e loiças.",
+      "en": "Renewal of finishes, shower trays and bathroom fittings."
+    },
+    "text-7": {
+      "pt-PT": "Pavimentos",
+      "en": "Flooring"
+    },
+    "text-8": {
+      "pt-PT": "Avaliação da base e planeamento da troca do pavimento.",
+      "en": "Subfloor assessment and planning for replacement flooring."
+    },
+    "text-9": {
+      "pt-PT": "Pintura",
+      "en": "Painting"
+    },
+    "text-10": {
+      "pt-PT": "Preparação de paredes e tetos antes do acabamento.",
+      "en": "Preparation of walls and ceilings before finishing."
+    },
+    "text-11": {
+      "pt-PT": "Remodelação integral",
+      "en": "Full renovation"
+    },
+    "text-12": {
+      "pt-PT": "Coordenação da intervenção em várias divisões.",
+      "en": "Coordination of work across multiple rooms."
+    },
+    "text-13": {
+      "pt-PT": "Tipo de serviço",
+      "en": "Service type"
+    },
+    "text-14": {
+      "pt-PT": "Área a remodelar (m²)",
+      "en": "Renovation area (m²)"
+    },
+    "text-15": {
+      "pt-PT": "Base",
+      "en": "Basic"
+    },
+    "text-16": {
+      "pt-PT": "Médio",
+      "en": "Mid-range"
+    },
+    "text-17": {
+      "pt-PT": "Superior",
+      "en": "Premium"
+    },
+    "text-18": {
+      "pt-PT": "Nível de acabamento",
+      "en": "Finish level"
+    },
+    "text-19": {
+      "pt-PT": "Não",
+      "en": "No"
+    },
+    "text-20": {
+      "pt-PT": "Sim",
+      "en": "Yes"
+    },
+    "text-21": {
+      "pt-PT": "Incluir demolição",
+      "en": "Include demolition"
+    },
+    "text-22": {
+      "pt-PT": "Nome (obrigatório)",
+      "en": "Name (required)"
+    },
+    "text-23": {
+      "pt-PT": "Telefone",
+      "en": "Phone"
+    },
+    "text-24": {
+      "pt-PT": "Email",
+      "en": "Email"
+    },
+    "text-25": {
+      "pt-PT": "Concelho (obrigatório)",
+      "en": "Municipality (required)"
+    },
+    "text-26": {
+      "pt-PT": "Prazo pretendido (opcional)",
+      "en": "Preferred timeframe (optional)"
+    },
+    "text-27": {
+      "pt-PT": "Qualquer meio indicado",
+      "en": "Either contact method"
+    },
+    "text-28": {
+      "pt-PT": "Por telefone",
+      "en": "By phone"
+    },
+    "text-29": {
+      "pt-PT": "Por email",
+      "en": "By email"
+    },
+    "text-30": {
+      "pt-PT": "Preferência de contacto",
+      "en": "Contact preference"
+    },
+    "text-31": {
+      "pt-PT": "Mensagem (opcional)",
+      "en": "Message (optional)"
+    },
+    "text-32": {
+      "pt-PT": "Negócio fictício de demonstração",
+      "en": "Fictional demo business"
+    },
+    "text-33": {
+      "pt-PT": "Valores fictícios e indicativos. Não é orçamento nem preço final; o valor depende de visita técnica.",
+      "en": "Fictional figures for illustration only. A quote and final price depend on a site visit."
+    },
+    "text-34": {
+      "pt-PT": "Pedir visita técnica",
+      "en": "Request a site visit"
+    },
+    "text-35": {
+      "pt-PT": "Serviços",
+      "en": "Services"
+    },
+    "text-36": {
+      "pt-PT": "Estimativa",
+      "en": "Estimate"
+    },
+    "text-37": {
+      "pt-PT": "Pedido",
+      "en": "Request"
+    },
+    "text-38": {
+      "pt-PT": "Contactos",
+      "en": "Contact"
+    },
+    "text-39": {
+      "pt-PT": "Descreva o trabalho e indique um meio de contacto.",
+      "en": "Describe the work and provide a way to contact you."
+    },
+    "text-40": {
+      "pt-PT": "Visita técnica",
+      "en": "Site visit"
+    },
+    "text-41": {
+      "pt-PT": "Confirme as medidas, o acesso e o estado do local.",
+      "en": "Confirm measurements, access and site conditions."
+    },
+    "text-42": {
+      "pt-PT": "Proposta escrita",
+      "en": "Written proposal"
+    },
+    "text-43": {
+      "pt-PT": "Reveja os trabalhos previstos, materiais e condições antes de decidir.",
+      "en": "Review the scope, materials and terms before deciding."
+    },
+    "text-44": {
+      "pt-PT": "Traço Remodelações — Cozinhas, casas de banho e interiores",
+      "en": "Traço Remodelações — Kitchens, bathrooms and interiors"
+    },
+    "text-45": {
+      "pt-PT": "Saltar para o conteúdo",
+      "en": "Skip to content"
+    },
+    "text-46": {
+      "pt-PT": "Menu",
+      "en": "Menu"
+    },
+    "text-47": {
+      "pt-PT": "Navegação principal",
+      "en": "Main navigation"
+    },
+    "text-48": {
+      "pt-PT": "Uma casa à medida de quem lá vive.",
+      "en": "A home that fits the way you live."
+    },
+    "text-49": {
+      "pt-PT": "Como funciona",
+      "en": "How it works"
+    },
+    "text-50": {
+      "pt-PT": "Estimativa demonstrativa",
+      "en": "Demo estimate"
+    },
+    "text-51": {
+      "pt-PT": "Características do trabalho",
+      "en": "Job details"
+    },
+    "text-52": {
+      "pt-PT": "Calcular intervalo",
+      "en": "Calculate range"
+    },
+    "text-53": {
+      "pt-PT": "Os dados ficam no navegador até abrir o rascunho na sua aplicação de email. O envio é feito por si nessa aplicação.",
+      "en": "Your data stays in the browser until you open the draft in your email app. You send it yourself from that app."
+    },
+    "text-54": {
+      "pt-PT": "Ative o JavaScript para usar os formulários ou consulte os contactos abaixo.",
+      "en": "Enable JavaScript to use the forms, or see the contact details below."
+    },
+    "text-55": {
+      "pt-PT": "Dados do pedido",
+      "en": "Request details"
+    },
+    "text-56": {
+      "pt-PT": "Indique pelo menos um telefone ou endereço de email.",
+      "en": "Provide at least a phone number or an email address."
+    },
+    "text-57": {
+      "pt-PT": "Preparar pedido",
+      "en": "Prepare request"
+    },
+    "text-58": {
+      "pt-PT": "Abrir no email",
+      "en": "Open in email"
+    },
+    "text-59": {
+      "pt-PT": "Perguntas frequentes",
+      "en": "Frequently asked questions"
+    },
+    "text-60": {
+      "pt-PT": "Quem confirma o licenciamento?",
+      "en": "Who confirms permit requirements?"
+    },
+    "text-61": {
+      "pt-PT": "Confirme junto da câmara municipal os requisitos aplicáveis à intervenção antes de avançar.",
+      "en": "Check applicable requirements with the local council before proceeding."
+    },
+    "text-62": {
+      "pt-PT": "Como recebo uma proposta?",
+      "en": "How do I get a proposal?"
+    },
+    "text-63": {
+      "pt-PT": "A proposta é preparada após a verificação das condições no local.",
+      "en": "A proposal is prepared after checking the site conditions."
+    },
+    "text-64": {
+      "pt-PT": "ola@traco-remodelacoes.example",
+      "en": "ola@traco-remodelacoes.example"
+    },
+    "text-65": {
+      "pt-PT": "Rua de Exemplo, Portugal (morada ilustrativa)",
+      "en": "Example Street, Portugal (illustrative address)"
+    },
+    "text-66": {
+      "pt-PT": "Horário ilustrativo",
+      "en": "Example hours"
+    },
+    "text-67": {
+      "pt-PT": "Segunda a sexta, 09:00–18:00",
+      "en": "Monday to Friday, 09:00–18:00"
+    },
+    "text-68": {
+      "pt-PT": "Alvará IMPIC a indicar pelo titular, quando aplicável.",
+      "en": "The operator should provide IMPIC registration details where applicable."
+    },
+    "text-69": {
+      "pt-PT": "Voltar ao início",
+      "en": "Back to top"
+    }
+  },
+  "scripts": {
+    "assets/main.js": {
+      "sha256": "eaa757ef9054962c5ef8642424b9c72a40c25c221fe78266359aeac922318750",
+      "messages": {
+        "message-1": {
+          "pt-PT": "Preencha este campo.",
+          "en": "Fill in this field.",
+          "count": 1
+        },
+        "message-2": {
+          "pt-PT": "Introduza um endereço de email válido.",
+          "en": "Enter a valid email address.",
+          "count": 1
+        },
+        "message-3": {
+          "pt-PT": "Introduza um telefone com 7 a 15 algarismos, com indicativo opcional.",
+          "en": "Enter a phone number with 7 to 15 digits and an optional country code.",
+          "count": 1
+        },
+        "message-4": {
+          "pt-PT": "Indique o telefone ou o email.",
+          "en": "Enter a phone number or an email address.",
+          "count": 1
+        },
+        "message-5": {
+          "pt-PT": "Pedido de visita técnica",
+          "en": "Site visit request",
+          "count": 1
+        },
+        "message-6": {
+          "pt-PT": "Pedido preparado — ainda não enviado",
+          "en": "Request prepared — awaiting sending",
+          "count": 1
+        },
+        "missing-preferred-contact": {
+          "pt-PT": "Indique o contacto para a opção escolhida.",
+          "en": "Provide contact details for the selected method.",
+          "count": 1
+        }
+      }
+    },
+    "assets/estimate.js": {
+      "sha256": "9f5f794a7a86f5cc7ab45471ede5997917a452f964f42efb69e380ef99e5ae83",
+      "messages": {}
+    }
+  },
+  "customizer": {
+    "defaults": {
+      "highlight": "A home that fits the way you live.",
+      "lead": "Kitchen, bathroom and interior renovations. Share the measurements and priorities for your project."
+    }
+  }
+}

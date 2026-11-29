@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ar Sereno Climatização — Instalação e manutenção de ar condicionado</title>
+  <meta name="description" content="Instalação, manutenção e diagnóstico de ar condicionado. Prepare um pedido com as características do seu espaço.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/estimate.js" defer></script>
+  <script src="assets/main.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <header>
+    <div class="demo"><p class="wrap">Negócio fictício de demonstração</p></div>
+    <div class="bar wrap">
+      <a class="brand" href="#inicio">Ar Sereno Climatização</a>
+      <button class="menu-toggle" type="button" aria-controls="navegacao" aria-expanded="false" hidden>Menu</button>
+      <nav id="navegacao" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#estimativa">Estimativa</a>
+        <a href="#pedido">Pedido</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Conforto em cada divisão.</h1>
+          <p>Instalação, manutenção e diagnóstico de ar condicionado. Prepare um pedido com as características do seu espaço.</p>
+          <a class="button" href="#pedido">Pedir visita técnica</a>
+        </div>
+        <div class="art" aria-hidden="true"><span></span><span></span></div>
+      </div>
+    </section>
+    <section class="wrap" id="servicos" tabindex="-1">
+      <h2>Serviços</h2>
+      <div class="cards">
+        <article class="card"><h3>Instalação split e multisplit</h3><p>Dimensionamento das unidades e avaliação dos percursos de tubagem.</p></article>
+        <article class="card"><h3>Manutenção e limpeza</h3><p>Limpeza de filtros e verificação de drenagem e funcionamento.</p></article>
+        <article class="card"><h3>Diagnóstico de avarias</h3><p>Avaliação de ruído, fugas ou perda de desempenho.</p></article>
+        <article class="card"><h3>Substituição</h3><p>Avaliação de equipamentos antigos e das ligações existentes.</p></article>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap split">
+        <h2>Como funciona</h2>
+        <ol class="steps">
+          <li><h3>Pedido</h3><p>Descreva o trabalho e indique um meio de contacto.</p></li>
+          <li><h3>Visita técnica</h3><p>Confirme as medidas, o acesso e o estado do local.</p></li>
+          <li><h3>Proposta escrita</h3><p>Reveja os trabalhos previstos, materiais e condições antes de decidir.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap split" id="estimativa" tabindex="-1">
+      <div>
+        <h2>Estimativa demonstrativa</h2>
+      </div>
+      <form id="estimate-form" aria-describedby="estimate-note">
+        <fieldset disabled>
+          <legend>Características do trabalho</legend>
+          <div class="field"><label for="estimate-service">Tipo de serviço</label><select id="estimate-service" name="service" required><option value="install">Instalação split e multisplit</option><option value="maintain">Manutenção e limpeza</option><option value="repair">Diagnóstico de avarias</option><option value="replace">Substituição</option></select></div>
+          <div class="field"><label for="estimate-units">Divisões ou unidades</label><input id="estimate-units" name="units" type="number" min="1" max="20" value="1" required></div>
+          <div class="field"><label for="estimate-area">Área aproximada (m²)</label><input id="estimate-area" name="area" type="number" min="1" max="500" value="25" required></div>
+          <div class="field"><label for="estimate-prepared">Pré-instalação existente</label><select id="estimate-prepared" name="prepared" required><option value="no">Não</option><option value="yes">Sim</option></select></div>
+          <div class="field"><label for="estimate-access">Acesso à unidade exterior</label><select id="estimate-access" name="access" required><option value="easy">Acesso direto</option><option value="limited">Piso elevado ou acesso condicionado</option></select></div>
+          <button type="submit">Calcular intervalo</button>
+        </fieldset>
+        <output id="estimate-output" aria-live="polite" aria-describedby="estimate-note"></output>
+        <p id="estimate-note">Valores fictícios e indicativos. Não é orçamento nem preço final; o valor depende de visita técnica.</p>
+      </form>
+    </section>
+    <section class="band" id="pedido" tabindex="-1">
+      <div class="wrap split">
+        <div>
+          <h2>Pedir visita técnica</h2>
+          <p id="request-note">Os dados ficam no navegador até abrir o rascunho na sua aplicação de email. O envio é feito por si nessa aplicação.</p>
+          <noscript><p>Ative o JavaScript para usar os formulários ou consulte os contactos abaixo.</p></noscript>
+        </div>
+        <form id="request-form" aria-describedby="request-note" novalidate>
+          <fieldset disabled>
+            <legend>Dados do pedido</legend>
+            <p>Indique pelo menos um telefone ou endereço de email.</p>
+            <div class="field"><label for="request-name">Nome (obrigatório)</label><input id="request-name" name="name" aria-describedby="request-name-error" type="text" autocomplete="name" maxlength="80" required><span class="error" id="request-name-error"></span></div>
+            <div class="field"><label for="request-phone">Telefone</label><input id="request-phone" name="phone" aria-describedby="request-phone-error" type="tel" autocomplete="tel" maxlength="24"><span class="error" id="request-phone-error"></span></div>
+            <div class="field"><label for="request-email">Email</label><input id="request-email" name="email" aria-describedby="request-email-error" type="email" autocomplete="email" maxlength="254"><span class="error" id="request-email-error"></span></div>
+            <div class="field"><label for="request-area">Concelho (obrigatório)</label><input id="request-area" name="area" aria-describedby="request-area-error" type="text" autocomplete="address-level2" maxlength="80" required><span class="error" id="request-area-error"></span></div>
+            <div class="field"><label for="request-service">Tipo de serviço</label><select id="request-service" name="service" aria-describedby="request-service-error" required><option value="install">Instalação split e multisplit</option><option value="maintain">Manutenção e limpeza</option><option value="repair">Diagnóstico de avarias</option><option value="replace">Substituição</option></select><span class="error" id="request-service-error"></span></div>
+            <div class="field"><label for="request-rooms">Divisões a climatizar (opcional)</label><input id="request-rooms" name="rooms" aria-describedby="request-rooms-error" type="text" maxlength="120"><span class="error" id="request-rooms-error"></span></div>
+            <div class="field"><label for="request-preference">Preferência de contacto</label><select id="request-preference" name="preference" aria-describedby="request-preference-error" required><option value="either">Qualquer meio indicado</option><option value="phone">Por telefone</option><option value="email">Por email</option></select><span class="error" id="request-preference-error"></span></div>
+            <div class="field"><label for="request-message">Mensagem (opcional)</label><textarea id="request-message" name="message" aria-describedby="request-message-error" rows="4" maxlength="800"></textarea><span class="error" id="request-message-error"></span></div>
+            <button type="submit">Preparar pedido</button>
+          </fieldset>
+          <div id="request-status" role="status"></div>
+          <a class="button" id="email-draft" hidden>Abrir no email</a>
+        </form>
+      </div>
+    </section>
+    <section class="wrap split">
+      <h2>Perguntas frequentes</h2>
+      <div>
+        <details><summary>O que é avaliado na visita?</summary><p>A área, o percurso de tubagem, a drenagem e o acesso para instalar a unidade exterior.</p></details>
+        <details><summary>Como recebo uma proposta?</summary><p>A proposta é preparada após a verificação das condições no local.</p></details>
+      </div>
+    </section>
+    <section class="band" id="contactos" tabindex="-1">
+      <div class="wrap split">
+        <div>
+          <h2>Contactos</h2>
+          <address>
+            <div><a href="mailto:ola@ar-sereno.example">ola@ar-sereno.example</a></div>
+            <div><a href="tel:+351210000000">+351 210 000 000</a></div>
+            <p>Rua de Exemplo, Portugal (morada ilustrativa)</p>
+          </address>
+        </div>
+        <div>
+          <dl>
+            <dt>Horário ilustrativo</dt>
+            <dd>Segunda a sexta, 09:00–18:00</dd>
+          </dl>
+          <p>Certificação de técnicos de gases fluorados a indicar pelo titular.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <p><span>Ar Sereno Climatização</span> · <span>Negócio fictício de demonstração</span></p>
+    <a href="#inicio">Voltar ao início</a>
+  </div></footer>
+</body>
+</html>

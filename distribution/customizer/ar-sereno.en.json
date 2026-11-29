@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "slug": "ar-sereno",
+  "title": "Ar Sereno Climatização",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Nome",
+      "required": true,
+      "default": "Ar Sereno Climatização",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Ar Sereno Climatização",
+          "count": 3
+        }
+      ],
+      "maxLength": 60
+    },
+    {
+      "id": "highlight",
+      "type": "text",
+      "label": "Título principal",
+      "required": true,
+      "default": "Comfort in every room.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Comfort in every room."
+        }
+      ],
+      "maxLength": 140
+    },
+    {
+      "id": "lead",
+      "type": "text",
+      "label": "Texto introdutório",
+      "required": true,
+      "default": "Air conditioning installation, maintenance and fault diagnosis. Prepare a request with details about your space.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Air conditioning installation, maintenance and fault diagnosis. Prepare a request with details about your space.",
+          "count": 2
+        }
+      ],
+      "maxLength": 240
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "E-mail",
+      "required": true,
+      "default": "ola@ar-sereno.example",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "href=\"mailto:ola@ar-sereno.example\"",
+          "replace": "href=\"mailto:{{email}}\""
+        },
+        {
+          "file": "index.html",
+          "find": ">ola@ar-sereno.example<",
+          "replace": ">{{value}}<"
+        }
+      ],
+      "maxLength": 254
+    },
+    {
+      "id": "phone",
+      "type": "tel",
+      "label": "Telefone",
+      "required": true,
+      "default": "+351 210 000 000",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "href=\"tel:+351210000000\"",
+          "replace": "href=\"tel:{{tel}}\""
+        },
+        {
+          "file": "index.html",
+          "find": ">+351 210 000 000<",
+          "replace": ">{{value}}<"
+        }
+      ],
+      "maxLength": 21
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "Cor dos botões e ligações",
+      "required": true,
+      "default": "#14535d",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "cssVar": "--accent"
+        }
+      ]
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "Cor do texto",
+      "required": true,
+      "default": "#132f37",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "cssVar": "--ink"
+        }
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "fg": "#ffffff",
+      "bg": "accent",
+      "min": 4.5
+    },
+    {
+      "fg": "accent",
+      "bg": "#ebf6f5",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#ffffff",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#ebf6f5",
+      "min": 4.5
+    }
+  ],
+  "language": "en"
+}

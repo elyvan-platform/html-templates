@@ -1,0 +1,77 @@
+:root {
+  --accent: #783b36;
+  --ink: #352422;
+  --paper: #f9eeea;
+  --canvas: #e9b7a9;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color: var(--ink); background: #fff; font-family: system-ui, sans-serif; }
+body { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+h1, h2, h3, p { margin: 0 0 .75rem; }
+h1, h2, h3 { line-height: 1.12; }
+h1 { font-size: clamp(2.4rem, 6vw, 5.6rem); letter-spacing: -.055em; }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.045em; }
+h3 { font-size: 1.3rem; }
+.wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.skip { position: absolute; top: .5rem; left: .5rem; z-index: 1; background: white; padding: .75rem; }
+.skip:not(:focus) { clip-path: inset(50%); }
+.demo { background: var(--accent); color: white; padding-block: .45rem; font-size: .9rem; }
+.bar { padding-block: .65rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.brand { font-weight: 800; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+nav a, .brand, address a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.button, button { display: inline-flex; align-items: center; min-height: 44px; padding: .6rem 1rem; border: 0; border-radius: .35rem; background: var(--accent); color: white; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button:focus-visible, button:focus-visible { outline-color: var(--ink); }
+button:disabled { cursor: default; }
+.hero, .band { background: var(--paper); }
+.hero .wrap, .split { display: grid; gap: 2rem; align-items: start; }
+.hero .wrap { align-items: center; }
+.hero p { max-width: 43ch; font-size: 1.15rem; }
+section { padding-block: clamp(2.5rem, 7vw, 6rem); }
+.cards { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.card { border: 1px solid var(--accent); border-radius: .5rem; padding: 1.25rem; }
+.card p, .demo p { margin: 0; }
+.steps { padding-inline-start: 1.6rem; }
+.steps li { margin-bottom: 1rem; padding-inline-start: .35rem; }
+.steps li::marker { color: var(--accent); font-weight: 800; }
+.art { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 5 / 4; border-radius: .6rem; background: var(--canvas); }
+.art span, .art::before, .art::after { position: absolute; display: block; }
+.art::before, .art::after { content: ""; }
+form { background: white; border: 1px solid var(--accent); border-radius: .5rem; padding: clamp(.85rem, 3vw, 1.75rem); min-width: 0; }
+fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+legend { font-weight: 800; padding: 0; margin-bottom: .75rem; }
+.field { margin-bottom: .85rem; }
+label, output { display: block; font-weight: 700; }
+input, select, textarea { width: 100%; min-height: 44px; border: 1px solid var(--ink); border-radius: .3rem; background: white; color: var(--ink); font: inherit; padding: .45rem .55rem; }
+textarea { resize: vertical; }
+[aria-invalid="true"] { border: 2px solid #9b2020; }
+.error { display: block; color: #9b2020; }
+output:not(:empty), #request-status:not(:empty) { margin-block: .85rem; font-weight: 800; }
+.form-note { margin-top: .85rem; }
+details { border-bottom: 1px solid var(--accent); }
+summary { min-height: 44px; padding: .65rem 0; cursor: pointer; font-weight: 700; }
+address { font-style: normal; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+footer { background: var(--paper); padding-block: 1.5rem; }
+@media (max-width: 47.99rem) {
+  .js nav:not(.open) { display: none; }
+  nav { width: 100%; }
+}
+@media (min-width: 48rem) {
+  .menu-toggle { display: none; }
+  .hero .wrap, .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto; }
+}
+
+.art::before { inset: 19% 17% 0; border: min(2vw, .85rem) solid #7f4942; border-bottom: 0; border-radius: 46% 46% 0 0; background: #f9eeea; }
+.art::after { inset: 62% 0 0; z-index: -1; background: #bc7b6e; }
+.art span { inset: 54% 28% 0; background: #c48679; border: min(1vw, .45rem) solid #7f4942; border-bottom: 0; }
+.art span + span { inset: 66% 42% 25%; border: 0; border-radius: 1rem; background: #fff7ee; }

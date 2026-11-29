@@ -42,6 +42,11 @@
     }
   },
   {
+    "slug": "ar-sereno",
+    "batch": 0,
+    "status": "supported"
+  },
+  {
     "slug": "architecture-studio",
     "batch": 3,
     "status": "supported",
@@ -130,6 +135,11 @@
       "highlight": "<h1 id=\"hero-titulo\">Sente a estrada<br><em>antes de ligar o motor.</em></h1>",
       "highlightText": "Sente a estrada"
     }
+  },
+  {
+    "slug": "beiral-caleiros",
+    "batch": 0,
+    "status": "supported"
   },
   {
     "slug": "cafe-aurora",
@@ -432,6 +442,11 @@
       "highlight": "<h1 id=\"hero-title\">Um solar à beira do silêncio.</h1>",
       "highlightText": "Um solar à beira do silêncio."
     }
+  },
+  {
+    "slug": "traco-remodelacoes",
+    "batch": 0,
+    "status": "supported"
   },
   {
     "slug": "travel-explorer",

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "slug": "beiral-caleiros",
+  "title": "Beiral Caleiros",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Nome",
+      "required": true,
+      "default": "Beiral Caleiros",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Beiral Caleiros",
+          "count": 3
+        }
+      ],
+      "maxLength": 60
+    },
+    {
+      "id": "highlight",
+      "type": "text",
+      "label": "Título principal",
+      "required": true,
+      "default": "A chuva segue o seu caminho.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "A chuva segue o seu caminho."
+        }
+      ],
+      "maxLength": 140
+    },
+    {
+      "id": "lead",
+      "type": "text",
+      "label": "Texto introdutório",
+      "required": true,
+      "default": "Instalação, limpeza e reparação de caleiros. Indique o comprimento e o tipo de acesso para preparar o pedido.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Instalação, limpeza e reparação de caleiros. Indique o comprimento e o tipo de acesso para preparar o pedido.",
+          "count": 2
+        }
+      ],
+      "maxLength": 240
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "E-mail",
+      "required": true,
+      "default": "ola@beiral-caleiros.example",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "href=\"mailto:ola@beiral-caleiros.example\"",
+          "replace": "href=\"mailto:{{email}}\""
+        },
+        {
+          "file": "index.html",
+          "find": ">ola@beiral-caleiros.example<",
+          "replace": ">{{value}}<"
+        }
+      ],
+      "maxLength": 254
+    },
+    {
+      "id": "phone",
+      "type": "tel",
+      "label": "Telefone",
+      "required": true,
+      "default": "+351 210 000 000",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "href=\"tel:+351210000000\"",
+          "replace": "href=\"tel:{{tel}}\""
+        },
+        {
+          "file": "index.html",
+          "find": ">+351 210 000 000<",
+          "replace": ">{{value}}<"
+        }
+      ],
+      "maxLength": 21
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "Cor dos botões e ligações",
+      "required": true,
+      "default": "#654017",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "cssVar": "--accent"
+        }
+      ]
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "Cor do texto",
+      "required": true,
+      "default": "#332715",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "cssVar": "--ink"
+        }
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "fg": "#ffffff",
+      "bg": "accent",
+      "min": 4.5
+    },
+    {
+      "fg": "accent",
+      "bg": "#faf1df",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#ffffff",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#faf1df",
+      "min": 4.5
+    }
+  ]
+}
