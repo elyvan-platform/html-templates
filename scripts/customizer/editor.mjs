@@ -8,7 +8,20 @@ import { defaultLayout, isDefaultLayout, sectionsOf, validateLayout } from "./se
 import { initProjects } from "./projects-ui.mjs";
 
 const byId = id => document.getElementById(id);
-const manifest = JSON.parse(byId("customizer-manifest").textContent);
+const variants = JSON.parse(byId("customizer-variants").textContent);
+let variant = variants["pt-PT"];
+let manifest = variant.manifest;
+const defaultManifest = manifest;
+const languagePicker = byId("content-language");
+const requestedLanguage = new URLSearchParams(location.search).get("lang") ?? "pt-PT";
+
+function resolveVariant(language = "pt-PT") {
+  if (typeof language !== "string" || !Object.hasOwn(variants, language)) {
+    throw new Error("O idioma do conteúdo não está disponível neste template.");
+  }
+  return variants[language];
+}
+const manifestForLanguage = language => resolveVariant(language).manifest;
 const form = byId("customizer-form");
 const frame = byId("device-frame");
 const alert = byId("customizer-errors");
@@ -23,10 +36,11 @@ let previewPage = entryPage(manifest);
 let previewFragment = "";
 let lastValidFiles;
 if (pagePicker) pagePicker.value = previewPage;
-const root = new URL(`/src/${manifest.slug}/`, location.origin).href;
+let root = new URL(variant.root, location.origin).href;
 const fields = manifest.fields.map(field => ({ ...field, input: byId(`field-${field.id}`) }));
 const images = fields.filter(field => field.type === "image");
 const textFields = fields.filter(field => field.type !== "image");
+const edited = new Set();
 const assets = new Map();
 const imageErrors = new Map();
 const pending = new Set();
@@ -39,6 +53,7 @@ let layout = defaultLayout(manifest);
 let originals;
 let timer;
 let exporting = false;
+let variantLoading = false;
 let silent = false;
 let notify = () => {};
 
@@ -55,7 +70,8 @@ const canInflate = supportsStream(globalThis.DecompressionStream);
 const canDeflate = supportsStream(globalThis.CompressionStream);
 
 function updateButtons() {
-  jsonButton.disabled = exporting || pending.size > 0;
+  if (languagePicker) languagePicker.disabled = exporting || pending.size > 0;
+  jsonButton.disabled = exporting || variantLoading || pending.size > 0;
   zipButton.disabled = jsonButton.disabled || !canInflate;
 }
 
@@ -185,7 +201,10 @@ async function readImage(field) {
     const asset = await loadAsset(field, new Uint8Array(await file.arrayBuffer()));
     if (field.input.files[0] !== file) return;
     assets.set(field.id, asset);
-    if (alt && alt.input.value === oldAlt && (oldAlt === alt.default || previous)) alt.input.value = "";
+    if (alt && alt.input.value === oldAlt && (oldAlt === alt.default || previous)) {
+      alt.input.value = "";
+      edited.add(alt.id);
+    }
   } catch (error) {
     if (field.input.files[0] === file) imageErrors.set(field.id, error.message);
   } finally {
@@ -199,7 +218,8 @@ async function readImage(field) {
 
 function getState() {
   return {
-    values: Object.fromEntries(textFields.map(field => [field.id, field.input.value])),
+    language: variant.language,
+    values: Object.fromEntries(textFields.filter(field => edited.has(field.id)).map(field => [field.id, field.input.value])),
     assets: new Map([...assets].map(([id, { file, type, bytes }]) => [id, { file, type, bytes }])),
     layout: structuredClone(layout),
   };
@@ -284,23 +304,29 @@ function resetSections() {
 async function resetAll() {
   const before = getState();
   const isBase = !before.assets.size && isDefaultLayout(manifest, before.layout)
-    && textFields.every(field => before.values[field.id] === field.default);
+    && !edited.size;
   if (isBase) return;
-  await setState({});
+  await setState({ language: variant.language });
   commit(null);
   notify();
   status.textContent = "Tudo reposto. Pode anular esta ação.";
 }
 
 // Substitui o estado do editor; os valores em falta voltam ao valor por omissão.
-async function setState({ values = {}, assets: next = new Map(), layout: nextLayout }) {
+async function setState({ values = {}, assets: next = new Map(), layout: nextLayout, language, legacy = false }) {
+  if (!await activateVariant(resolveVariant(language))) return false;
   silent = true;
   try {
     for (const field of images) clearImage(field);
     rights.checked = false;
     layout = validateLayout(manifest, nextLayout).layout;
     syncSections();
-    for (const field of textFields) field.input.value = Object.hasOwn(values, field.id) ? values[field.id] : field.default;
+    edited.clear();
+    for (const field of textFields) {
+      const hasValue = Object.hasOwn(values, field.id);
+      field.input.value = hasValue ? values[field.id] : field.default;
+      if (hasValue && (!legacy || values[field.id] !== field.default)) edited.add(field.id);
+    }
     const token = {};
     setState.token = token;
     for (const field of images) {
@@ -308,7 +334,9 @@ async function setState({ values = {}, assets: next = new Map(), layout: nextLay
       if (!asset) continue;
       pending.add(field.id);
       try {
-        assets.set(field.id, await loadAsset(field, asset.bytes));
+        const loaded = await loadAsset(field, asset.bytes);
+        if (setState.token !== token) return;
+        assets.set(field.id, loaded);
         document.querySelector(`[data-remove="${field.id}"]`).hidden = false;
       } catch (error) {
         imageErrors.set(field.id, error.message);
@@ -319,6 +347,7 @@ async function setState({ values = {}, assets: next = new Map(), layout: nextLay
     }
     updateImages();
     refresh();
+    return true;
   } finally {
     silent = false;
   }
@@ -336,7 +365,7 @@ async function transform(bytes, stream) {
 
 async function loadZip() {
   const prefix = `${manifest.slug}/`;
-  const entries = parseZip(await fetchBytes(`/downloads/${manifest.slug}.zip`));
+  const entries = parseZip(await fetchBytes(variant.download));
   const files = new Map();
   for (const { name, method, raw, crc, size } of entries) {
     if (!name.startsWith(prefix) || files.has(name.slice(prefix.length))) throw new Error("O ZIP do template é inválido.");
@@ -364,6 +393,7 @@ async function exportZip(event) {
   if (zipButton.disabled) return;
   const { values, errors } = currentConfig(true);
   const exportLayout = structuredClone(layout);
+  const overrides = [...edited];
   showErrors(errors, true);
   if (errors.length) return;
   const selectedAssets = new Map(assets);
@@ -372,7 +402,7 @@ async function exportZip(event) {
   status.textContent = "A preparar o ZIP…";
   try {
     const files = await loadZip();
-    const entries = packageCustomization({ manifest, files, values, assets: selectedAssets, layout: exportLayout });
+    const entries = packageCustomization({ manifest, files, values, assets: selectedAssets, layout: exportLayout, overrides });
     if (canDeflate) {
       for (const entry of entries) entry.deflated = await transform(entry.data, new CompressionStream("deflate-raw"));
     }
@@ -398,18 +428,18 @@ async function importJson() {
       throw new Error("O ficheiro não contém uma configuração JSON válida.");
     }
     if (importer.files[0] !== file) return;
-    const imported = readConfig(manifest, config);
-    const { values, errors } = validateConfig(manifest, imported.values);
+    const next = resolveVariant(config?.language);
+    const imported = readConfig(next.manifest, config);
+    const { values, errors } = validateConfig(next.manifest, imported.values);
     if (errors.length) {
       const details = errors.map(({ field, message }) => `${fields.find(item => item.id === field).label}: ${message}`);
       throw new Error(details.join(" "));
     }
-    for (const field of textFields) field.input.value = values[field.id];
-    for (const field of images) clearImage(field);
-    layout = imported.layout ?? defaultLayout(manifest);
-    syncSections();
-    updateImages();
+    if (importer.files[0] !== file) return;
+    const overrides = Object.fromEntries(Object.keys(imported.values).map(id => [id, values[id]]));
+    if (!await setState({ values: overrides, layout: imported.layout, language: next.language, legacy: config.language === undefined })) return;
     commit(null);
+    notify();
     status.textContent = [
       "Configuração importada.",
       imported.unknown ? "Foram ignoradas chaves desconhecidas." : "",
@@ -432,8 +462,12 @@ for (const field of images) {
   });
 }
 form.addEventListener("input", event => {
-  if (event.target.closest("#section-list")) return;
-  if (textFields.some(field => field.input === event.target)) commit(`field:${event.target.id}`);
+  if (event.target === languagePicker || event.target.closest("#section-list")) return;
+  const field = textFields.find(field => field.input === event.target);
+  if (field) {
+    edited.add(field.id);
+    commit(`field:${field.id}`);
+  }
   scheduleRefresh();
   notify();
 });
@@ -469,27 +503,87 @@ jsonButton.addEventListener("click", () => {
   const { values, errors } = currentConfig();
   showErrors(errors, true);
   if (errors.length) return;
-  download(exportConfig(manifest, values, assets, layout), "application/json", `${manifest.slug}-personalizacao.json`);
+  download(exportConfig(manifest, values, assets, layout, [...edited]), "application/json", `${manifest.slug}-personalizacao.json`);
   status.textContent = "Configuração JSON pronta.";
 });
 
 // Abrir um projeto (ou começar um novo) torna esse estado a base do histórico.
 async function openState(state) {
-  await setState(state);
+  if (!await setState(state)) return false;
   history.reset(getState());
   updateHistoryButtons();
+  return true;
 }
 
-initProjects({ manifest, getState, setState: openState, subscribe: callback => { notify = callback; }, download });
+let requestId = 0;
+async function activateVariant(next) {
+  if (exporting && next !== variant) throw new Error("Aguarde pela exportação do ZIP.");
+  const id = ++requestId;
+  if (next === variant && originals) {
+    variantLoading = false;
+    updateButtons();
+    return true;
+  }
+  const nextRoot = new URL(next.root, location.origin).href;
+  const nextManifest = next.manifest;
+  const paths = new Set([...editablePages(nextManifest),
+    ...nextManifest.fields.flatMap(field => field.targets.map(target => target.file))]);
+  if (sections.some(section => section.variants?.length)) paths.add(variantFile(nextManifest));
+  variantLoading = true;
+  updateButtons();
+  let files;
+  try {
+    files = new Map(await Promise.all([...paths].map(async file => [file, await fetchBytes(nextRoot + file)])));
+  } catch (error) {
+    if (id === requestId) throw error;
+    return false;
+  } finally {
+    if (id === requestId) {
+      variantLoading = false;
+      updateButtons();
+    }
+  }
+  if (id !== requestId) return false;
+  for (const field of textFields) {
+    const nextDefault = nextManifest.fields.find(candidate => candidate.id === field.id).default;
+    if (field.input.value !== field.default) edited.add(field.id);
+    if (!edited.has(field.id)) field.input.value = nextDefault;
+    field.default = nextDefault;
+    field.input.defaultValue = nextDefault;
+  }
+  variant = next;
+  manifest = nextManifest;
+  root = nextRoot;
+  originals = files;
+  if (languagePicker) languagePicker.value = next.language;
+  if (next.language !== (new URLSearchParams(location.search).get("lang") ?? "pt-PT")) {
+    window.history.replaceState(null, "", next.customizer);
+  }
+  return true;
+}
+
 syncSections();
-history.reset(getState());
-updateButtons();
 byId("zip-compatibility").hidden = canInflate;
 try {
-  const paths = new Set([...pages, ...fields.flatMap(field => field.targets.map(target => target.file))]);
-  if (sections.some(section => section.variants?.length)) paths.add(variantFile(manifest));
-  originals = new Map(await Promise.all([...paths].map(async file => [file, await fetchBytes(root + file)])));
+  await activateVariant(Object.hasOwn(variants, requestedLanguage) ? variants[requestedLanguage] : variant);
   refresh();
 } catch (error) {
   status.textContent = `Não foi possível carregar a pré-visualização. ${error.message}`;
 }
+history.reset(getState());
+updateButtons();
+
+languagePicker?.addEventListener("change", async () => {
+  try {
+    if (!await activateVariant(resolveVariant(languagePicker.value))) return;
+    refresh();
+    commit(null);
+    notify();
+  } catch (error) {
+    languagePicker.value = variant.language;
+    status.textContent = error.message;
+  }
+});
+
+initProjects({ manifest: defaultManifest, manifestForLanguage, getState, setState: openState,
+  subscribe: callback => { notify = callback; }, download });

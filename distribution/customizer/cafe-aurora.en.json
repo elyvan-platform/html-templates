@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "slug": "cafe-aurora",
+  "title": "Café Aurora",
+  "fields": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Nome",
+      "required": true,
+      "default": "Café Aurora",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Café Aurora",
+          "count": 4
+        },
+        {
+          "file": "index.html",
+          "find": "<span>café<br><strong>aurora.</strong></span>",
+          "replace": "<span><strong>{{value}}</strong></span>"
+        },
+        {
+          "file": "index.html",
+          "find": "café aurora<span>.</span>",
+          "replace": "{{value}}<span>.</span>"
+        }
+      ],
+      "maxLength": 60
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "label": "Título principal",
+      "required": true,
+      "default": "There's always time for a coffee.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "There's always time <em>for a coffee.</em>"
+        }
+      ],
+      "maxLength": 140,
+      "section": "inicio"
+    },
+    {
+      "id": "lead",
+      "type": "text",
+      "label": "Texto introdutório",
+      "required": true,
+      "default": "A place to slow down, meet friends and enjoy the good things, one cup at a time.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "A place to slow down, meet friends and enjoy the good things, one cup at a time."
+        }
+      ],
+      "maxLength": 240,
+      "section": "inicio"
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "E-mail",
+      "required": true,
+      "default": "ola@cafeaurora.pt",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "href=\"mailto:ola@cafeaurora.pt\"",
+          "replace": "href=\"mailto:{{email}}\""
+        },
+        {
+          "file": "index.html",
+          "find": ">ola@cafeaurora.pt ↗<",
+          "replace": ">{{value}} ↗<"
+        }
+      ],
+      "maxLength": 254,
+      "section": "visita"
+    },
+    {
+      "id": "map",
+      "type": "url",
+      "label": "Ligação para o mapa",
+      "required": true,
+      "default": "https://maps.google.com/?q=Rua+das+Flores+24+Lisboa",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "href=\"https://maps.google.com/?q=Rua+das+Flores+24+Lisboa\"",
+          "replace": "href=\"{{value}}\""
+        }
+      ],
+      "maxLength": 2048,
+      "section": "visita"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "Cor do texto e dos botões",
+      "required": true,
+      "default": "#303a2e",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "cssVar": "--ink"
+        }
+      ],
+      "group": "theme"
+    },
+    {
+      "id": "cream",
+      "type": "color",
+      "label": "Cor do fundo",
+      "required": true,
+      "default": "#f6f2e8",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "cssVar": "--cream"
+        }
+      ],
+      "group": "theme"
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "label": "Logótipo",
+      "required": false,
+      "default": "",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<span class=\"logo-mark\">✳</span>",
+          "replace": "<img src=\"{{src}}\" alt=\"\" width=\"44\" height=\"44\" style=\"width:44px;height:44px;object-fit:contain\">"
+        }
+      ],
+      "maxBytes": 300000
+    },
+    {
+      "id": "hero-image",
+      "type": "image",
+      "label": "Fotografia de fundo da capa",
+      "required": false,
+      "default": "",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "find": "url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1400&q=85')",
+          "replace": "url('{{src}}')"
+        }
+      ],
+      "maxBytes": 1500000,
+      "section": "inicio"
+    },
+    {
+      "id": "about-image",
+      "type": "image",
+      "label": "Fotografia da secção de apresentação",
+      "required": false,
+      "default": "",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "src=\"https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80\"",
+          "replace": "src=\"{{src}}\""
+        }
+      ],
+      "maxBytes": 1500000,
+      "altField": "about-alt",
+      "section": "sobre"
+    },
+    {
+      "id": "about-alt",
+      "type": "text",
+      "label": "Texto alternativo da fotografia",
+      "required": false,
+      "default": "Preparing freshly ground coffee",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "alt=\"Preparing freshly ground coffee\"",
+          "replace": "alt=\"{{value}}\""
+        }
+      ],
+      "maxLength": 180,
+      "help": "Descreva a imagem carregada. Obrigatório se substituir a fotografia.",
+      "section": "sobre"
+    },
+    {
+      "id": "visit-image",
+      "type": "image",
+      "label": "Fotografia de fundo da secção de visita",
+      "required": false,
+      "default": "",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "find": "url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80')",
+          "replace": "url('{{src}}')"
+        }
+      ],
+      "maxBytes": 1500000,
+      "altField": "visit-alt",
+      "section": "visita"
+    },
+    {
+      "id": "visit-alt",
+      "type": "text",
+      "label": "Texto alternativo da imagem da secção de visita",
+      "required": false,
+      "default": "Cosy café interior",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "aria-label=\"Cosy café interior\"",
+          "replace": "aria-label=\"{{value}}\""
+        }
+      ],
+      "maxLength": 180,
+      "help": "Descreva a imagem carregada. Obrigatório se substituir a fotografia.",
+      "section": "visita"
+    }
+  ],
+  "sections": [
+    {
+      "id": "inicio",
+      "label": "Capa",
+      "start": "<section class=\"hero\" id=\"inicio\">",
+      "locked": true
+    },
+    {
+      "id": "sobre",
+      "label": "A nossa casa",
+      "start": "<section class=\"about section\" id=\"sobre\">",
+      "optional": true,
+      "nav": "<a href=\"#sobre\">Our café</a>",
+      "variants": [
+        {
+          "id": "flip",
+          "label": "Imagem à direita",
+          "class": "about-flip",
+          "css": "@media(min-width:801px){.about-flip .about-image{order:2}}"
+        }
+      ]
+    },
+    {
+      "id": "ementa",
+      "label": "Ementa",
+      "start": "<section class=\"menu-section section\" id=\"ementa\">",
+      "optional": true,
+      "nav": "<a href=\"#ementa\">Food and drink</a>",
+      "links": [
+        "<a class=\"button\" href=\"#ementa\">Browse the menu <span aria-hidden=\"true\">↗</span></a>"
+      ],
+      "variants": [
+        {
+          "id": "two",
+          "label": "Duas colunas",
+          "class": "menu-two",
+          "css": "@media(min-width:801px){.menu-two .menu-grid{grid-template-columns:repeat(2,1fr)}}"
+        }
+      ]
+    },
+    {
+      "id": "visita",
+      "label": "Visita",
+      "start": "<section class=\"visit\" id=\"visita\">",
+      "nav": "<a href=\"#visita\">Visit</a>"
+    }
+  ],
+  "contrast": [
+    {
+      "fg": "ink",
+      "bg": "cream",
+      "min": 4.5
+    },
+    {
+      "fg": "#ffffff",
+      "bg": "ink",
+      "min": 4.5
+    },
+    {
+      "fg": "#f6f2e8",
+      "bg": "ink",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#ffffff",
+      "min": 4.5
+    },
+    {
+      "fg": "#cf6845",
+      "bg": "cream",
+      "min": 3
+    },
+    {
+      "fg": "#687063",
+      "bg": "cream",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#eec96e",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#d5dfc2",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#e9e9dc",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#dce5ce",
+      "min": 4.5
+    },
+    {
+      "fg": "ink",
+      "bg": "#e8c875",
+      "min": 4.5
+    },
+    {
+      "fg": "#e8c875",
+      "bg": "ink",
+      "min": 4.5
+    },
+    {
+      "fg": "#c8d0bf",
+      "bg": "ink",
+      "min": 4.5
+    }
+  ],
+  "language": "en"
+}

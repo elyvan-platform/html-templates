@@ -218,6 +218,7 @@ function initContactForm() {
     const phoneInput = document.getElementById('contact-phone');
     const projectType = document.getElementById('contact-service');
     const budgetInput = document.getElementById('contact-budget');
+    const locationInput = document.getElementById('contact-location');
     const messageInput = document.getElementById('contact-message');
     
     // Validar Nome
@@ -241,6 +242,10 @@ function initContactForm() {
       clearError(phoneInput);
     }
     
+    for (const field of [projectType, locationInput, budgetInput]) {
+      if (!validateField(field, field.value.trim().length > 0)) isFormValid = false;
+    }
+
     // Validar Mensagem
     if (!validateField(messageInput, messageInput.value.trim().length >= 10)) {
       isFormValid = false;
@@ -274,6 +279,7 @@ function initContactForm() {
     if (!inputElement) return true;
     if (!validationCondition) {
       inputElement.classList.add('has-error');
+      inputElement.setAttribute('aria-invalid', 'true');
       return false;
     } else {
       clearError(inputElement);
@@ -283,6 +289,7 @@ function initContactForm() {
   
   function clearError(inputElement) {
     inputElement.classList.remove('has-error');
+    inputElement.removeAttribute('aria-invalid');
   }
 }
 

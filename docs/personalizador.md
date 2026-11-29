@@ -77,3 +77,9 @@ O painel "Os meus projetos" guarda vários projetos no próprio browser, sem con
 ### Privacidade
 
 Os projetos nunca saem do browser: não há pedidos de rede com o id ou o nome, e a pré-visualização corre num iframe de origem opaca sem acesso a esta base. Os templates em `/src/` partilham a origem do editor; não inclua scripts de terceiros neles sem rever este ponto. Para apagar os dados, use os botões de apagar ou limpe os dados do site no browser.
+
+## Idioma do conteúdo
+
+Nos templates publicados em EN (ver [montra-i18n-seo.md](montra-i18n-seo.md)), o formulário tem o seletor «Idioma do conteúdo». `?lang=en` abre diretamente em inglês; sem parâmetro, PT-PT. A mesma variante determina o manifesto (`distribution/customizer/<slug>.en.json`), a base da pré-visualização e o ZIP usado na exportação. Ao trocar de idioma, os valores por omissão mudam, mas as edições explícitas, imagens e disposição mantêm-se.
+
+O idioma é guardado em `personalizacao.json`, nos projetos e no histórico (`language`). Documentos antigos sem `language` são lidos como PT-PT; um idioma inexistente para o template gera erro e preserva o projeto aberto. Apenas os campos editados são gravados como alterações, para que a mudança de idioma não fixe o texto por omissão.

@@ -1,3 +1,4 @@
+import { contentLanguages, localizeCustomizerManifest, validateLocalizedInventory } from "./localized-content.mjs";
 import assert from "node:assert/strict";
 import { readdir, readFile, writeFile, unlink } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -7,7 +8,7 @@ import { validateConfig, validateImage } from "./customizer/fields.mjs";
 import { editablePages } from "./customizer/paths.mjs";
 import { defaultLayout } from "./customizer/sections.mjs";
 import { listTemplateDirectories } from "./showcase-lib.mjs";
-import { buildTemplateZip } from "./template-package.mjs";
+import { buildTemplateZip, collectTemplateFiles } from "./template-package.mjs";
 import { createZip, readZip } from "./zip-lib.mjs";
 
 const sourceDir = new URL("../distribution/customizer-sources/", import.meta.url);
@@ -146,6 +147,7 @@ export function verifyPackage(manifest, files) {
 export async function verifyCatalog({ check = true } = {}) {
   const templates = await listTemplateDirectories();
   validateInventory(templates);
+  await validateLocalizedInventory(templates, collectTemplateFiles);
   const entries = await readdir(manifestDir);
   const expected = new Map();
   for (const item of catalog) {
@@ -155,6 +157,11 @@ export async function verifyCatalog({ check = true } = {}) {
     const manifest = validateManifest(await generateManifest(item, files), item.slug);
     verifyPackage(manifest, files);
     expected.set(`${item.slug}.json`, JSON.stringify(manifest, null, 2) + "\n");
+    if (contentLanguages(item.slug).includes("en")) {
+      const english = validateManifest(localizeCustomizerManifest(manifest), item.slug);
+      verifyPackage(english, unpack(await buildTemplateZip(template, { language: "en" }), item.slug));
+      expected.set(`${item.slug}.en.json`, JSON.stringify(english, null, 2) + "\n");
+    }
   }
   const jsonFiles = entries.filter(file => file.endsWith(".json"));
   if (check) {

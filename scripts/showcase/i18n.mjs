@@ -157,7 +157,7 @@ const UI = {
     ctaExplore: "Explore all {count} templates", ctaCustomize: "See customisable templates",
     licenseHero: "ZIP files are for local evaluation. Each template's licence is shown on its own page.",
     licenseHeroReuse: "{count} templates with a confirmed MIT licence for code reuse.",
-    customizableBadge: "Customisable", customizeLink: "Customise", customizeLinkNote: "(editor in Portuguese)",
+    customizableBadge: "Customisable", customizeLink: "Customise", customizeLinkNote: "(editor in Portuguese)", customizeEnglishNote: "(English content · editor in Portuguese)",
     reuseBadge: "MIT reuse", reuseNote: "Code reuse allowed under the confirmed MIT licence.",
     filterCustomizable: "Customisable only", customizableKeywords: "customisable customizable customise",
     collection: "Collection / {count} templates",

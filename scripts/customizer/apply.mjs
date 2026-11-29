@@ -145,11 +145,12 @@ export function applyCustomization({ manifest, files, values, assets = new Map()
   return result;
 }
 
-export function exportConfig(manifest, values, assets, layout) {
+export function exportConfig(manifest, values, assets, layout, overrides) {
   return JSON.stringify({
     schemaVersion: manifest.schemaVersion,
     template: manifest.slug,
-    values,
+    language: manifest.language ?? "pt-PT",
+    values: overrides ? Object.fromEntries(overrides.map(id => [id, values[id]])) : values,
     assets: Object.fromEntries([...assets].map(([id, { file, type, bytes }]) =>
       [id, { file, type, bytes: bytes.length }])),
     ...(isDefaultLayout(manifest, layout) ? {} : { layout }),
@@ -169,7 +170,7 @@ function layoutSummary(manifest, layout) {
   ];
 }
 
-export function packageCustomization({ manifest, files, values, assets, layout }) {
+export function packageCustomization({ manifest, files, values, assets, layout, overrides }) {
   const result = applyCustomization({ manifest, files, values, assets, layout });
   const changed = manifest.fields.filter(field => {
     if (field.type === "image") return assets.has(field.id);
@@ -193,6 +194,6 @@ export function packageCustomization({ manifest, files, values, assets, layout }
       uploads.map(({ file }) => `- \`${file}\`\n`).join(""));
   }
   for (const { file, bytes } of uploads) result.set(file, bytes);
-  result.set("personalizacao.json", encoder.encode(exportConfig(manifest, values, assets, layout)));
+  result.set("personalizacao.json", encoder.encode(exportConfig(manifest, values, assets, layout, overrides)));
   return [...result].map(([file, data]) => ({ name: `${manifest.slug}/${file}`, data }));
 }

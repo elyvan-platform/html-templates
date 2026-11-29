@@ -1,3 +1,4 @@
+import { contentLanguages, readVariantFile, templateVariant, validateLocalizedInventory } from "./localized-content.mjs";
 import { validateInventory } from "./customizer-catalog.mjs";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -15,7 +16,7 @@ import {
 import { resolveSiteConfig } from "./site-config.mjs";
 import { hasEnglishDescription } from "./showcase/i18n.mjs";
 import { auditAll } from "./license-audit.mjs";
-import { buildDownloads } from "./template-package.mjs";
+import { collectTemplateFiles, buildDownloads } from "./template-package.mjs";
 import { customizerModules, loadCustomizerManifests, renderCustomizerPage } from "./customizer-page.mjs";
 
 // Limites do plano Free do Cloudflare Workers Static Assets.
@@ -76,6 +77,7 @@ export async function buildStatic({ outDir = "dist", publicBuild = false, origin
 
   const templates = await listTemplateDirectories();
   validateInventory(templates);
+  await validateLocalizedInventory(templates, collectTemplateFiles);
   const customizers = await loadCustomizerManifests();
 
   await fs.rm(out, { recursive: true, force: true });
@@ -121,6 +123,15 @@ export async function buildStatic({ outDir = "dist", publicBuild = false, origin
   });
 
   // Os ZIPs entram antes de checkAssetLimits para contarem na quota do Cloudflare.
+  for (const { slug } of templates) {
+    if (!contentLanguages(slug).includes("en")) continue;
+    const root = path.join(out, templateVariant(slug, "en").root);
+    for (const file of await collectTemplateFiles(slug)) {
+      const target = path.join(root, file);
+      await fs.mkdir(path.dirname(target), { recursive: true });
+      await fs.writeFile(target, await readVariantFile(slug, "en", file));
+    }
+  }
   const audits = await auditAll();
   const zipCount = await buildDownloads({ templates, outDir: path.join(out, "downloads"), audits });
 

@@ -60,12 +60,13 @@ export function projectFilename(manifest, name) {
 
 const newId = () => globalThis.crypto.randomUUID();
 
-export function createProject(manifest, { name, values = {}, assets = {}, layout, thumbnail, now = new Date() } = {}) {
+export function createProject(manifest, { name, language = manifest.language ?? "pt-PT", values = {}, assets = {}, layout, thumbnail, now = new Date() } = {}) {
   const stamp = now.toISOString();
   return {
     schemaVersion: PROJECT_SCHEMA_VERSION,
     id: newId(),
     template: manifest.slug,
+    language,
     name: normalizeName(name),
     createdAt: stamp,
     updatedAt: stamp,
@@ -79,7 +80,7 @@ export function createProject(manifest, { name, values = {}, assets = {}, layout
 
 export function duplicateProject(manifest, source, now = new Date()) {
   const copy = createProject(manifest, {
-    name: normalizeName(`Cópia de ${source.name}`), values: source.values, assets: source.assets, layout: source.layout, thumbnail: source.thumbnail, now,
+    name: normalizeName(`Cópia de ${source.name}`), language: source.language ?? "pt-PT", values: source.values, assets: source.assets, layout: source.layout, thumbnail: source.thumbnail, now,
   });
   return copy;
 }
@@ -151,7 +152,7 @@ export function projectState(manifest, value) {
       assets.set(field.id, validateImage(field, value.assets[field.id].bytes));
     }
   }
-  return { values, assets, layout: validateLayout(manifest, value.layout).layout };
+  return { language: value.language === undefined ? "pt-PT" : value.language, legacy: value.language === undefined, values, assets, layout: validateLayout(manifest, value.layout).layout };
 }
 
 export function serializeProject(manifest, value) {
@@ -171,6 +172,7 @@ export function serializeProject(manifest, value) {
     format: PROJECT_FORMAT,
     schemaVersion: PROJECT_SCHEMA_VERSION,
     template: manifest.slug,
+    language: value.language === undefined ? "pt-PT" : value.language,
     name: normalizeName(value.name),
     createdAt: typeof value.createdAt === "string" ? value.createdAt : new Date().toISOString(),
     updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : new Date().toISOString(),
@@ -181,7 +183,10 @@ export function serializeProject(manifest, value) {
 }
 
 // Devolve { name, values, assets, unknown } pronto para createProject; lança em ficheiros inválidos.
-export function parseProjectFile(manifest, text) {
+export function parseProjectFile(manifest, text, resolveManifest = language => {
+  if (language !== (manifest.language ?? "pt-PT")) throw new Error("O idioma do projeto é incompatível.");
+  return manifest;
+}) {
   if (typeof text !== "string" || text.length > MAX_PROJECT_FILE) throw new Error("O ficheiro excede 8 MiB.");
   let data;
   try {
@@ -190,13 +195,15 @@ export function parseProjectFile(manifest, text) {
     throw new Error("O ficheiro não contém JSON válido.");
   }
   if (!record(data)) throw new Error("O ficheiro de projeto é inválido.");
+  const language = data.language === undefined ? "pt-PT" : data.language;
+  manifest = resolveManifest(language);
   const textIds = new Set(manifest.fields.filter(field => field.type !== "image").map(field => field.id));
   if (!Object.hasOwn(data, "format")) {
     const legacy = readConfig(manifest, data);
     for (const item of Object.values(legacy.values)) {
       if (typeof item !== "string") throw new Error("Os valores do ficheiro têm de ser texto.");
     }
-    return { name: DEFAULT_NAME, values: legacy.values, assets: {}, layout: legacy.layout, unknown: legacy.unknown };
+    return { name: DEFAULT_NAME, language, values: legacy.values, assets: {}, layout: legacy.layout, unknown: legacy.unknown };
   }
   if (data.format !== PROJECT_FORMAT) throw new Error("O formato do ficheiro não é reconhecido.");
   if (data.schemaVersion !== PROJECT_SCHEMA_VERSION) throw new Error("A versão do ficheiro de projeto é incompatível.");
@@ -221,5 +228,5 @@ export function parseProjectFile(manifest, text) {
   }
   const parsed = validateLayout(manifest, data.layout);
   if (parsed.errors.length) throw new Error(parsed.errors.join(" "));
-  return { name: normalizeName(data.name), values, assets, layout: parsed.layout, unknown: parsed.unknown };
+  return { name: normalizeName(data.name), language, values, assets, layout: parsed.layout, unknown: parsed.unknown };
 }

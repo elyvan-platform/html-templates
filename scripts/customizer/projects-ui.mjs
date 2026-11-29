@@ -31,7 +31,7 @@ async function makeThumbnail(bytes, type) {
   return undefined;
 }
 
-export async function initProjects({ manifest, getState, setState, subscribe, download }) {
+export async function initProjects({ manifest, manifestForLanguage, getState, setState, subscribe, download }) {
   const nameInput = byId("project-name");
   const statusEl = byId("projects-status");
   const savedEl = byId("projects-saved");
@@ -96,7 +96,7 @@ export async function initProjects({ manifest, getState, setState, subscribe, do
   }
 
   async function doSave({ auto, asCopy }) {
-    const { values, assets, layout } = getState();
+    const { language, values, assets, layout } = getState();
     const bytes = Object.fromEntries([...assets].map(([id, { type, bytes }]) => [id, { type, bytes }]));
     const thumbnail = await thumbnailFor(assets);
     const name = normalizeName(nameInput.value);
@@ -105,13 +105,13 @@ export async function initProjects({ manifest, getState, setState, subscribe, do
     if (current && !asCopy) {
       value = {
         schemaVersion: 1, id: current.id, template: manifest.slug, name, createdAt: current.createdAt,
-        updatedAt: new Date().toISOString(), revision: current.revision + 1, values, assets: bytes,
+        updatedAt: new Date().toISOString(), revision: current.revision + 1, language, values, assets: bytes,
         ...(layout && !isDefaultLayout(manifest, layout) ? { layout } : {}),
         ...(thumbnail ? { thumbnail } : {}),
       };
       expected = current.revision;
     } else {
-      value = createProject(manifest, { name: asCopy ? normalizeName(`Cópia de ${name}`) : name, values, assets: bytes, layout, thumbnail });
+      value = createProject(manifest, { name: asCopy ? normalizeName(`Cópia de ${name}`) : name, language, values, assets: bytes, layout, thumbnail });
     }
     try {
       await store.put(value, expected);
@@ -139,14 +139,22 @@ export async function initProjects({ manifest, getState, setState, subscribe, do
       say(describeError(error));
       return;
     }
-    const info = stored && inspectProject(manifest, stored);
+    let localized;
+    try {
+      localized = manifestForLanguage(stored?.language);
+    } catch (error) {
+      say(error.message);
+      return;
+    }
+    const info = stored && inspectProject(localized, stored);
     if (!info || info.status !== "ok") {
       say("Este projeto não pode ser aberto.");
       return;
     }
     let state;
     try {
-      state = projectState(manifest, info.record);
+      state = projectState(localized, info.record);
+      if (!await setState(state)) return;
     } catch (error) {
       say(`O projeto está danificado. ${error.message}`);
       return;
@@ -163,7 +171,6 @@ export async function initProjects({ manifest, getState, setState, subscribe, do
     nameInput.value = info.record.name;
     const first = manifest.fields.filter(field => field.type === "image").map(field => state.assets.get(field.id)).find(Boolean);
     thumbCache = first && info.record.thumbnail ? { bytes: first.bytes, thumbnail: info.record.thumbnail } : null;
-    await setState(state);
     dirty = false;
     savedEl.textContent = "";
     say(`Projeto «${info.record.name}» aberto. Volte a confirmar os direitos sobre as imagens antes de exportar o ZIP.`);
@@ -254,7 +261,7 @@ export async function initProjects({ manifest, getState, setState, subscribe, do
     dirty = false;
     nameInput.value = "";
     savedEl.textContent = "";
-    await setState({});
+    await setState({ language: getState().language });
     say("Novo projeto em branco.");
   });
   byId("project-clear").addEventListener("click", () => act(async () => {
@@ -278,7 +285,7 @@ export async function initProjects({ manifest, getState, setState, subscribe, do
     if (!file) return;
     try {
       if (file.size > MAX_PROJECT_FILE) throw new Error("O ficheiro excede 8 MiB.");
-      const parsed = parseProjectFile(manifest, await file.text());
+      const parsed = parseProjectFile(manifest, await file.text(), manifestForLanguage);
       await store.put(createProject(manifest, parsed), null);
       say(`Projeto «${normalizeName(parsed.name)}» importado.${parsed.unknown ? " Foram ignorados dados desconhecidos." : ""}`);
       await render();

@@ -26,3 +26,7 @@ Corre no build. Falha se: houver ficheiro que não seja html/css/js/md/svg sem d
 `node scripts/template-package.mjs <slug> --out /tmp/x` e `npm test` (`test/template-downloads.test.mjs` extrai cada ZIP e abre-o via `file://` sem rede).
 
 Para editar os templates compatíveis no browser e descarregar um ZIP personalizado, consulte o [guia do personalizador](personalizador.md).
+
+## Variantes EN
+
+Para os templates com EN publicado, o build escreve `downloads/en/<slug>.zip` e `src/_localized/en/<slug>/`; o servidor Node serve os mesmos destinos e devolve 404 para idiomas ou slugs inexistentes. O ZIP EN tem a mesma estrutura (`<slug>/`, `index.html` na raiz, ligações relativas), instruções em inglês, licença e créditos. O ZIP personalizado parte do ZIP base do idioma escolhido.

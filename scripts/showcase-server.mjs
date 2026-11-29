@@ -1,3 +1,4 @@
+import { contentLanguages, defaultContentLanguage, readVariantFile } from "./localized-content.mjs";
 import { createReadStream } from "node:fs";
 import { promises as fs } from "node:fs";
 import http from "node:http";
@@ -101,15 +102,16 @@ const server = http.createServer(async (request, response) => {
     }
 
     if (pathname.startsWith("/downloads/")) {
-      const match = pathname.match(/^\/downloads\/([a-z0-9][a-z0-9-]*)\.zip$/);
+      const match = pathname.match(/^\/downloads\/(?:(en)\/)?([a-z0-9][a-z0-9-]*)\.zip$/);
       const templates = await listTemplateDirectories();
-      const template = match && templates.find((item) => item.slug === match[1]);
+      const template = match && templates.find((item) => item.slug === match[2]);
+      const language = match?.[1] ?? defaultContentLanguage;
 
-      if (!template) {
+      if (!template || !contentLanguages(template.slug).includes(language)) {
         return sendHtml(response, 404, renderNotFoundPage("Download não encontrado."));
       }
 
-      const zip = await buildTemplateZip(template);
+      const zip = await buildTemplateZip(template, { language });
       response.writeHead(200, {
         "content-type": "application/zip",
         "content-disposition": `attachment; filename="${template.slug}.zip"`,
@@ -123,6 +125,20 @@ const server = http.createServer(async (request, response) => {
       response.writeHead(200, { "content-type": "application/json; charset=utf-8" });
       response.end(JSON.stringify({ ok: true }));
       return;
+    }
+
+    if (pathname.startsWith("/src/_localized/")) {
+      const match = pathname.match(/^\/src\/_localized\/(en)\/([a-z0-9-]+)\/(.+)$/);
+      if (match) {
+        const [, language, slug, file] = match;
+        try {
+          const bytes = await readVariantFile(slug, language, file);
+          return sendText(response, mimeTypes.get(path.extname(file)) ?? "application/octet-stream", bytes);
+        } catch (error) {
+          if (error.code !== "ENOENT" && error.code !== "EISDIR") throw error;
+        }
+      }
+      return sendHtml(response, 404, renderNotFoundPage("Template file not found.", { lang: "en" }));
     }
 
     if (pathname.startsWith("/src/")) {

@@ -1,0 +1,864 @@
+{
+  "html": {
+    "estrato-startup-pitch-uma-nova-camada-de": {
+      "pt-PT": "Estrato — Startup Pitch. Uma nova camada de inteligência para a economia circular. Conheça a visão, o produto e a equipa nesta demonstração para investidores e parceiros.",
+      "en": "Estrato — Startup Pitch. A new layer of intelligence for the circular economy. Explore our vision, product and team in this demo for investors and partners."
+    },
+    "estrato-startup-pitch": {
+      "pt-PT": "Estrato | Startup Pitch",
+      "en": "Estrato | Startup Pitch"
+    },
+    "saltar-para-o-conteudo": {
+      "pt-PT": "Saltar para o conteúdo",
+      "en": "Skip to content"
+    },
+    "estrato-inicio": {
+      "pt-PT": "Estrato — início",
+      "en": "Estrato — home"
+    },
+    "estrato": {
+      "pt-PT": "estrato",
+      "en": "estrato"
+    },
+    "menu": {
+      "pt-PT": "Menu",
+      "en": "Menu"
+    },
+    "navegacao-principal": {
+      "pt-PT": "Navegação principal",
+      "en": "Main navigation"
+    },
+    "a-visao": {
+      "pt-PT": "A visão",
+      "en": "Our vision"
+    },
+    "produto": {
+      "pt-PT": "Produto",
+      "en": "Product"
+    },
+    "tracao": {
+      "pt-PT": "Tração",
+      "en": "Traction"
+    },
+    "equipa": {
+      "pt-PT": "Equipa",
+      "en": "Team"
+    },
+    "vamos-conversar": {
+      "pt-PT": "Vamos conversar",
+      "en": "Let's talk"
+    },
+    "operacoes-circulares-por-natureza": {
+      "pt-PT": "OPERAÇÕES CIRCULARES, POR NATUREZA.",
+      "en": "CIRCULAR OPERATIONS BY NATURE."
+    },
+    "portugal-visao-2027": {
+      "pt-PT": "PORTUGAL · VISÃO 2027",
+      "en": "PORTUGAL · 2027 VISION"
+    },
+    "o-proximo-ciclo": {
+      "pt-PT": "O próximo ciclo",
+      "en": "The next cycle"
+    },
+    "comeca": {
+      "pt-PT": "começa",
+      "en": "starts"
+    },
+    "aqui": {
+      "pt-PT": "aqui.",
+      "en": "here."
+    },
+    "transformamos-excedentes-industriais-em-novas-possibilidades-uma": {
+      "pt-PT": "Transformamos excedentes industriais em novas possibilidades. Uma plataforma que liga materiais, empresas e decisões melhores.",
+      "en": "We turn industrial surplus into new opportunities. Our platform connects materials and companies so they can make better decisions."
+    },
+    "conhecer-o-produto": {
+      "pt-PT": "Conhecer o produto",
+      "en": "Discover the product"
+    },
+    "explorar-a-nossa-visao": {
+      "pt-PT": "Explorar a nossa visão",
+      "en": "Explore our vision"
+    },
+    "diagrama-de-um-ciclo-circular-origem-ligacao": {
+      "pt-PT": "Diagrama de um ciclo circular: origem, ligação e novo valor",
+      "en": "Circular flow diagram: source, match and new value"
+    },
+    "sistema-estrato-001": {
+      "pt-PT": "SISTEMA ESTRATO / 001",
+      "en": "ESTRATO SYSTEM / 001"
+    },
+    "menos-desperdicio": {
+      "pt-PT": "MENOS DESPERDÍCIO.",
+      "en": "LESS WASTE."
+    },
+    "mais-possibilidades": {
+      "pt-PT": "MAIS POSSIBILIDADES.",
+      "en": "MORE POSSIBILITIES."
+    },
+    "origem": {
+      "pt-PT": "Origem",
+      "en": "Source"
+    },
+    "ligacao": {
+      "pt-PT": "Ligação",
+      "en": "Match"
+    },
+    "novo-valor": {
+      "pt-PT": "Novo valor",
+      "en": "New value"
+    },
+    "o-fim-de-um-processo": {
+      "pt-PT": "O fim de um processo.",
+      "en": "The end of one process."
+    },
+    "o-principio-de-outro": {
+      "pt-PT": "O princípio de outro.",
+      "en": "The beginning of another."
+    },
+    "da-industria-para-a-proxima-industria": {
+      "pt-PT": "DA INDÚSTRIA PARA A PRÓXIMA INDÚSTRIA.",
+      "en": "FROM ONE INDUSTRY TO THE NEXT."
+    },
+    "uma-visao-partilhada-um-ciclo-de-cada": {
+      "pt-PT": "Uma visão partilhada, um ciclo de cada vez.",
+      "en": "A shared vision, one cycle at a time."
+    },
+    "projeto-demonstrativo": {
+      "pt-PT": "PROJETO DEMONSTRATIVO",
+      "en": "DEMO PROJECT"
+    },
+    "marca-equipa-metricas-e-cenarios-ficticios-sem": {
+      "pt-PT": "Marca, equipa, métricas e cenários fictícios. Sem dados financeiros reais.",
+      "en": "Fictional brand, team, metrics and scenarios. No real financial data."
+    },
+    "01-a-tese": {
+      "pt-PT": "01 / A TESE",
+      "en": "01 / THE THESIS"
+    },
+    "o-que-hoje-sobra-amanha-importa": {
+      "pt-PT": "O que hoje sobra, amanhã importa.",
+      "en": "Today's surplus is tomorrow's resource."
+    },
+    "o-problema-nao-e": {
+      "pt-PT": "O problema não é",
+      "en": "The problem is"
+    },
+    "a-falta-de-recursos": {
+      "pt-PT": "a falta de recursos.",
+      "en": "a lack of connections,"
+    },
+    "e-a-falta-de-ligacoes": {
+      "pt-PT": "É a falta de ligações.",
+      "en": "and we can fix it."
+    },
+    "um-excedente-numa-fabrica-pode-ser-a": {
+      "pt-PT": "Um excedente numa fábrica pode ser a matéria-prima de outra. Mas os dois lados raramente se encontram.",
+      "en": "Surplus from one factory could supply another with raw materials. But the two rarely find each other."
+    },
+    "informacao-dispersa-processos-manuais-e-pouca-visibilidade": {
+      "pt-PT": "Informação dispersa, processos manuais e pouca visibilidade tornam a reutilização mais difícil do que deveria ser. A Estrato propõe uma camada comum para descobrir oportunidades e acompanhar cada ligação.",
+      "en": "Fragmented information, manual processes and limited visibility make reuse harder than it should be. Estrato provides a common platform to find opportunities and track each match."
+    },
+    "01-descobrir": {
+      "pt-PT": "01 — DESCOBRIR",
+      "en": "01 — DISCOVER"
+    },
+    "tornar-visivel": {
+      "pt-PT": "Tornar visível.",
+      "en": "Make it visible."
+    },
+    "um-inventario-organizado-de-materiais-quantidades-e": {
+      "pt-PT": "Um inventário organizado de materiais, quantidades e disponibilidade. O ponto de partida para decidir melhor.",
+      "en": "An organised inventory of materials, quantities and availability. A starting point for better decisions."
+    },
+    "02-ligar": {
+      "pt-PT": "02 — LIGAR",
+      "en": "02 — CONNECT"
+    },
+    "encontrar-afinidades": {
+      "pt-PT": "Encontrar afinidades.",
+      "en": "Find a match."
+    },
+    "compatibilidades-por-material-localizacao-e-necessidade-menos": {
+      "pt-PT": "Compatibilidades por material, localização e necessidade. Menos procura dispersa, mais contexto.",
+      "en": "Match by material, location and need. Spend less time searching and see more context."
+    },
+    "03-acompanhar": {
+      "pt-PT": "03 — ACOMPANHAR",
+      "en": "03 — TRACK"
+    },
+    "fechar-o-ciclo": {
+      "pt-PT": "Fechar o ciclo.",
+      "en": "Close the loop."
+    },
+    "do-primeiro-interesse-a-transferencia-um-registo": {
+      "pt-PT": "Do primeiro interesse à transferência, um registo partilhado para que nada fique perdido pelo caminho.",
+      "en": "A shared record from initial interest to transfer, so nothing gets lost along the way."
+    },
+    "02-a-oportunidade": {
+      "pt-PT": "02 / A OPORTUNIDADE",
+      "en": "02 / THE OPPORTUNITY"
+    },
+    "comecar-perto-pensar-em-rede": {
+      "pt-PT": "Começar perto. Pensar em rede.",
+      "en": "Start locally. Think in networks."
+    },
+    "um-mercado-amplo": {
+      "pt-PT": "Um mercado amplo.",
+      "en": "A broad market."
+    },
+    "um-primeiro-passo": {
+      "pt-PT": "Um primeiro passo",
+      "en": "A clearly defined"
+    },
+    "bem-definido": {
+      "pt-PT": "bem definido.",
+      "en": "first step."
+    },
+    "hipotese-de-entrada-no-mercado-dimensoes-qualitativas": {
+      "pt-PT": "Hipótese de entrada no mercado. Dimensões qualitativas, sem estimativas financeiras.",
+      "en": "A market-entry hypothesis based on qualitative factors. No financial estimates."
+    },
+    "a-oportunidade": {
+      "pt-PT": "A oportunidade",
+      "en": "The opportunity"
+    },
+    "industria-transformadora-na-peninsula-iberica": {
+      "pt-PT": "Indústria transformadora na Península Ibérica.",
+      "en": "Manufacturing in the Iberian Peninsula."
+    },
+    "o-nosso-foco": {
+      "pt-PT": "O nosso foco",
+      "en": "Our focus"
+    },
+    "pme-com-fluxos-recorrentes-de-madeira-textil": {
+      "pt-PT": "PME com fluxos recorrentes de madeira, têxtil e embalagens.",
+      "en": "SMEs with recurring flows of timber, textiles and packaging."
+    },
+    "o-ponto-de-partida": {
+      "pt-PT": "O ponto de partida",
+      "en": "Where we start"
+    },
+    "redes-industriais-locais-no-norte-de-portugal": {
+      "pt-PT": "Redes industriais locais no Norte de Portugal.",
+      "en": "Local industrial networks in Northern Portugal."
+    },
+    "03-o-produto": {
+      "pt-PT": "03 / O PRODUTO",
+      "en": "03 / THE PRODUCT"
+    },
+    "clareza-para-passar-a-acao": {
+      "pt-PT": "Clareza para passar à ação.",
+      "en": "The clarity to take action."
+    },
+    "do-material-parado": {
+      "pt-PT": "Do material parado",
+      "en": "From idle materials"
+    },
+    "a": {
+      "pt-PT": "à",
+      "en": "to"
+    },
+    "proxima-oportunidade": {
+      "pt-PT": "próxima oportunidade.",
+      "en": "the next opportunity."
+    },
+    "explore-um-cenario-local-da-plataforma": {
+      "pt-PT": "Explore um cenário local da plataforma.",
+      "en": "Explore a local scenario on the platform."
+    },
+    "selecione-um-material-para-ver-as-ligacoes": {
+      "pt-PT": "Selecione um material para ver as ligações.",
+      "en": "Choose a material to see potential matches."
+    },
+    "workspace": {
+      "pt-PT": "/ workspace",
+      "en": "/ workspace"
+    },
+    "materiais-disponiveis": {
+      "pt-PT": "MATERIAIS DISPONÍVEIS",
+      "en": "AVAILABLE MATERIALS"
+    },
+    "escolher-material": {
+      "pt-PT": "Escolher material",
+      "en": "Choose a material"
+    },
+    "madeira": {
+      "pt-PT": "Madeira",
+      "en": "Timber"
+    },
+    "textil": {
+      "pt-PT": "Têxtil",
+      "en": "Textiles"
+    },
+    "embalagens": {
+      "pt-PT": "Embalagens",
+      "en": "Packaging"
+    },
+    "demo-interativa": {
+      "pt-PT": "DEMO INTERATIVA",
+      "en": "INTERACTIVE DEMO"
+    },
+    "dados-locais-e-ficticios": {
+      "pt-PT": "Dados locais e fictícios.",
+      "en": "Local, fictional data."
+    },
+    "visao-de-oportunidades": {
+      "pt-PT": "Visão de oportunidades",
+      "en": "Opportunity overview"
+    },
+    "cenario-demo": {
+      "pt-PT": "CENÁRIO DEMO",
+      "en": "DEMO SCENARIO"
+    },
+    "madeira-grande-porto": {
+      "pt-PT": "MADEIRA / GRANDE PORTO",
+      "en": "TIMBER / GREATER PORTO"
+    },
+    "uma-nova-vida-para-cada-fibra": {
+      "pt-PT": "Uma nova vida para cada fibra.",
+      "en": "A new life for every fibre."
+    },
+    "2-4-t": {
+      "pt-PT": "2,4 t",
+      "en": "2.4 t"
+    },
+    "material-disponivel": {
+      "pt-PT": "material disponível",
+      "en": "material available"
+    },
+    "ligacoes-possiveis": {
+      "pt-PT": "ligações possíveis",
+      "en": "possible matches"
+    },
+    "28-km": {
+      "pt-PT": "28 km",
+      "en": "28 km"
+    },
+    "distancia-ilustrativa": {
+      "pt-PT": "distância ilustrativa",
+      "en": "illustrative distance"
+    },
+    "origem-ficticia": {
+      "pt-PT": "ORIGEM FICTÍCIA",
+      "en": "FICTIONAL SOURCE"
+    },
+    "oficina-do-vale": {
+      "pt-PT": "Oficina do Vale",
+      "en": "Oficina do Vale"
+    },
+    "aparas-de-madeira-nao-tratada": {
+      "pt-PT": "Aparas de madeira não tratada",
+      "en": "Untreated wood shavings"
+    },
+    "destino-potencial": {
+      "pt-PT": "DESTINO POTENCIAL",
+      "en": "POTENTIAL DESTINATION"
+    },
+    "coletivo-raiz": {
+      "pt-PT": "Coletivo Raiz",
+      "en": "Coletivo Raiz"
+    },
+    "paineis-para-mobiliario": {
+      "pt-PT": "Painéis para mobiliário",
+      "en": "Furniture panels"
+    },
+    "compatibilidade-indicativa-a-qualidade-e-a-viabilidade": {
+      "pt-PT": "Compatibilidade indicativa. A qualidade e a viabilidade exigem validação entre as empresas.",
+      "en": "Matches are indicative. Companies must confirm quality and feasibility."
+    },
+    "04-modelo-de-negocio": {
+      "pt-PT": "04 / MODELO DE NEGÓCIO",
+      "en": "04 / BUSINESS MODEL"
+    },
+    "crescer-com": {
+      "pt-PT": "Crescer com",
+      "en": "Grow with"
+    },
+    "quem": {
+      "pt-PT": "quem",
+      "en": "the people"
+    },
+    "faz-circular": {
+      "pt-PT": "faz circular.",
+      "en": "who keep materials in use."
+    },
+    "uma-proposta-de-receita-recorrente-alinhada-com": {
+      "pt-PT": "Uma proposta de receita recorrente, alinhada com a utilização. Sem preços ou projeções nesta demonstração.",
+      "en": "A recurring revenue model tied to usage. This demo includes no pricing or projections."
+    },
+    "subscricao-por-organizacao": {
+      "pt-PT": "Subscrição por organização",
+      "en": "Subscription per organisation"
+    },
+    "acesso-ao-inventario-pesquisa-de-oportunidades-e": {
+      "pt-PT": "Acesso ao inventário, pesquisa de oportunidades e acompanhamento de materiais.",
+      "en": "Access to inventory, opportunity search and material tracking."
+    },
+    "redes-de-parceiros": {
+      "pt-PT": "Redes de parceiros",
+      "en": "Partner networks"
+    },
+    "espacos-partilhados-para-associacoes-e-parques-industriais": {
+      "pt-PT": "Espaços partilhados para associações e parques industriais coordenarem o seu ecossistema.",
+      "en": "Shared spaces for associations and industrial parks to coordinate their networks."
+    },
+    "apoio-a-implementacao": {
+      "pt-PT": "Apoio à implementação",
+      "en": "Implementation support"
+    },
+    "organizacao-de-catalogos-e-capacitacao-das-equipas": {
+      "pt-PT": "Organização de catálogos e capacitação das equipas para começar com confiança.",
+      "en": "Help organising catalogues and training teams to get started with confidence."
+    },
+    "05-sinais-de-progresso": {
+      "pt-PT": "05 / SINAIS DE PROGRESSO",
+      "en": "05 / SIGNS OF PROGRESS"
+    },
+    "tracao-ilustrativa-demo": {
+      "pt-PT": "TRAÇÃO ILUSTRATIVA · DEMO",
+      "en": "ILLUSTRATIVE TRACTION · DEMO"
+    },
+    "pequenos-ciclos": {
+      "pt-PT": "Pequenos ciclos.",
+      "en": "Small cycles."
+    },
+    "um-movimento-maior": {
+      "pt-PT": "Um movimento maior.",
+      "en": "A wider movement."
+    },
+    "um-cenario-para-mostrar-como-medimos-progresso": {
+      "pt-PT": "Um cenário para mostrar como medimos progresso.",
+      "en": "A scenario showing how we measure progress."
+    },
+    "estes-resultados-nao-representam-atividade-real": {
+      "pt-PT": "Estes resultados não representam atividade real.",
+      "en": "These figures represent fictional activity."
+    },
+    "organizacoes-na-rede": {
+      "pt-PT": "organizações na rede",
+      "en": "organisations in the network"
+    },
+    "participacao-ficticia-no-programa-piloto": {
+      "pt-PT": "Participação fictícia no programa piloto.",
+      "en": "Fictional participation in the pilot programme."
+    },
+    "ligacoes-exploradas": {
+      "pt-PT": "ligações exploradas",
+      "en": "matches explored"
+    },
+    "oportunidades-ilustrativas-entre-empresas": {
+      "pt-PT": "Oportunidades ilustrativas entre empresas.",
+      "en": "Illustrative opportunities between companies."
+    },
+    "t": {
+      "pt-PT": "t",
+      "en": "t"
+    },
+    "materiais-encaminhados": {
+      "pt-PT": "materiais encaminhados",
+      "en": "materials matched"
+    },
+    "volume-demonstrativo-sem-impacto-certificado": {
+      "pt-PT": "Volume demonstrativo, sem impacto certificado.",
+      "en": "Illustrative volume with no certified impact."
+    },
+    "uma-rede-que-se-aproxima": {
+      "pt-PT": "Uma rede que se aproxima.",
+      "en": "A network growing closer."
+    },
+    "evolucao-ilustrativa-das-organizacoes-participantes": {
+      "pt-PT": "Evolução ilustrativa das organizações participantes.",
+      "en": "Illustrative growth in participating organisations."
+    },
+    "organizacoes-ficticias-por-trimestre-t1-4-t2": {
+      "pt-PT": "Organizações fictícias por trimestre: T1, 4; T2, 9; T3, 16; T4, 24.",
+      "en": "Fictional organisations by quarter: Q1, 4; Q2, 9; Q3, 16; Q4, 24."
+    },
+    "t1": {
+      "pt-PT": "T1",
+      "en": "Q1"
+    },
+    "t2": {
+      "pt-PT": "T2",
+      "en": "Q2"
+    },
+    "t3": {
+      "pt-PT": "T3",
+      "en": "Q3"
+    },
+    "t4": {
+      "pt-PT": "T4",
+      "en": "Q4"
+    },
+    "06-as-pessoas": {
+      "pt-PT": "06 / AS PESSOAS",
+      "en": "06 / THE PEOPLE"
+    },
+    "equipa-ficticia-para-demonstracao": {
+      "pt-PT": "Equipa fictícia para demonstração.",
+      "en": "Fictional team for this demo."
+    },
+    "visao-de-sistema": {
+      "pt-PT": "Visão de sistema.",
+      "en": "Systems thinking."
+    },
+    "vontade-de-fazer": {
+      "pt-PT": "Vontade de fazer.",
+      "en": "A drive to get things done."
+    },
+    "tres-perspetivas-uma-ambicao-comum": {
+      "pt-PT": "Três perspetivas, uma ambição comum:",
+      "en": "Three perspectives, one shared ambition:"
+    },
+    "tornar-a-circularidade-parte-do-dia-a": {
+      "pt-PT": "tornar a circularidade parte do dia a dia.",
+      "en": "make circularity part of everyday work."
+    },
+    "im": {
+      "pt-PT": "IM",
+      "en": "IM"
+    },
+    "estrategia-operacoes": {
+      "pt-PT": "ESTRATÉGIA & OPERAÇÕES",
+      "en": "STRATEGY & OPERATIONS"
+    },
+    "ines-matos": {
+      "pt-PT": "Inês Matos",
+      "en": "Inês Matos"
+    },
+    "cofundadora-operacoes": {
+      "pt-PT": "Cofundadora · Operações",
+      "en": "Co-founder · Operations"
+    },
+    "desenha-processos-que-aproximam-a-industria-e": {
+      "pt-PT": "Desenha processos que aproximam a indústria e os seus recursos.",
+      "en": "Designs processes that help industry make better use of its resources."
+    },
+    "ta": {
+      "pt-PT": "TA",
+      "en": "TA"
+    },
+    "produto-tecnologia": {
+      "pt-PT": "PRODUTO & TECNOLOGIA",
+      "en": "PRODUCT & TECHNOLOGY"
+    },
+    "tomas-almeida": {
+      "pt-PT": "Tomás Almeida",
+      "en": "Tomás Almeida"
+    },
+    "cofundador-produto": {
+      "pt-PT": "Cofundador · Produto",
+      "en": "Co-founder · Product"
+    },
+    "transforma-problemas-complexos-em-ferramentas-claras-e": {
+      "pt-PT": "Transforma problemas complexos em ferramentas claras e úteis.",
+      "en": "Turns complex problems into clear, practical tools."
+    },
+    "sc": {
+      "pt-PT": "SC",
+      "en": "SC"
+    },
+    "redes-circularidade": {
+      "pt-PT": "REDES & CIRCULARIDADE",
+      "en": "NETWORKS & CIRCULARITY"
+    },
+    "sofia-costa": {
+      "pt-PT": "Sofia Costa",
+      "en": "Sofia Costa"
+    },
+    "cofundadora-parcerias": {
+      "pt-PT": "Cofundadora · Parcerias",
+      "en": "Co-founder · Partnerships"
+    },
+    "cria-pontes-entre-empresas-territorios-e-novas": {
+      "pt-PT": "Cria pontes entre empresas, territórios e novas formas de colaborar.",
+      "en": "Brings companies and regions together to find new ways to collaborate."
+    },
+    "07-o-caminho": {
+      "pt-PT": "07 / O CAMINHO",
+      "en": "07 / THE ROAD AHEAD"
+    },
+    "planeamento-demonstrativo-sujeito-a-validacao": {
+      "pt-PT": "Planeamento demonstrativo, sujeito a validação.",
+      "en": "Illustrative plans, subject to validation."
+    },
+    "o-futuro-constroi-se": {
+      "pt-PT": "O futuro constrói-se",
+      "en": "We build the future"
+    },
+    "por-etapas": {
+      "pt-PT": "por etapas.",
+      "en": "one step at a time."
+    },
+    "01-explorar": {
+      "pt-PT": "01 / EXPLORAR",
+      "en": "01 / EXPLORE"
+    },
+    "ouvir-o-terreno": {
+      "pt-PT": "Ouvir o terreno",
+      "en": "Listen to industry"
+    },
+    "entrevistas-com-equipas-industriais-e-mapeamento-dos": {
+      "pt-PT": "Entrevistas com equipas industriais e mapeamento dos fluxos de materiais.",
+      "en": "Interview industrial teams and map material flows."
+    },
+    "fase-do-cenario-atual": {
+      "pt-PT": "Fase do cenário atual",
+      "en": "Current scenario phase"
+    },
+    "02-validar": {
+      "pt-PT": "02 / VALIDAR",
+      "en": "02 / VALIDATE"
+    },
+    "testar-em-proximidade": {
+      "pt-PT": "Testar em proximidade",
+      "en": "Test locally"
+    },
+    "piloto-acompanhado-numa-rede-local-com-criterios": {
+      "pt-PT": "Piloto acompanhado numa rede local, com critérios de qualidade partilhados.",
+      "en": "Run a supported pilot in a local network with shared quality criteria."
+    },
+    "proxima-etapa-proposta": {
+      "pt-PT": "Próxima etapa proposta",
+      "en": "Proposed next step"
+    },
+    "03-expandir": {
+      "pt-PT": "03 / EXPANDIR",
+      "en": "03 / EXPAND"
+    },
+    "ligar-novas-redes": {
+      "pt-PT": "Ligar novas redes",
+      "en": "Connect new networks"
+    },
+    "alargar-a-outras-regioes-apos-validar-a": {
+      "pt-PT": "Alargar a outras regiões após validar a utilidade e a operação do piloto.",
+      "en": "Expand to other regions once the pilot proves useful and workable."
+    },
+    "ambicao-de-longo-prazo": {
+      "pt-PT": "Ambição de longo prazo",
+      "en": "Long-term ambition"
+    },
+    "08-o-proximo-ciclo": {
+      "pt-PT": "08 / O PRÓXIMO CICLO",
+      "en": "08 / THE NEXT CYCLE"
+    },
+    "ha-espaco-para": {
+      "pt-PT": "Há espaço para",
+      "en": "There's room"
+    },
+    "a-sua": {
+      "pt-PT": "a sua",
+      "en": "for your"
+    },
+    "perspetiva": {
+      "pt-PT": "perspetiva.",
+      "en": "perspective."
+    },
+    "investidores-parceiros-industriais-ou-pessoas-com-uma": {
+      "pt-PT": "Investidores, parceiros industriais ou pessoas com uma boa pergunta. As melhores ligações começam com uma conversa.",
+      "en": "Investors, industrial partners or anyone with a good question. The best connections start with a conversation."
+    },
+    "este-formulario-e-uma-demonstracao": {
+      "pt-PT": "Este formulário é uma demonstração.",
+      "en": "This form is a demo."
+    },
+    "nada-e-enviado-ou-guardado-utilize-dados": {
+      "pt-PT": "Nada é enviado ou guardado. Utilize dados fictícios.",
+      "en": "Nothing is sent or saved. Use fictional details."
+    },
+    "nome": {
+      "pt-PT": "Nome",
+      "en": "Name"
+    },
+    "o-seu-nome-ficticio": {
+      "pt-PT": "O seu nome fictício",
+      "en": "Your fictional name"
+    },
+    "e-mail": {
+      "pt-PT": "E-mail",
+      "en": "Email"
+    },
+    "nome-example-com": {
+      "pt-PT": "nome@example.com",
+      "en": "name@example.com"
+    },
+    "quero-conversar-sobre": {
+      "pt-PT": "Quero conversar sobre",
+      "en": "I'd like to discuss"
+    },
+    "selecione-uma-opcao": {
+      "pt-PT": "Selecione uma opção",
+      "en": "Select an option"
+    },
+    "investimento": {
+      "pt-PT": "Investimento",
+      "en": "Investment"
+    },
+    "parceria-industrial": {
+      "pt-PT": "Parceria industrial",
+      "en": "Industrial partnership"
+    },
+    "participacao-no-piloto": {
+      "pt-PT": "Participação no piloto",
+      "en": "Joining the pilot"
+    },
+    "outro-assunto": {
+      "pt-PT": "Outro assunto",
+      "en": "Something else"
+    },
+    "a-sua-mensagem": {
+      "pt-PT": "A sua mensagem",
+      "en": "Your message"
+    },
+    "que-ligacao-podemos-explorar": {
+      "pt-PT": "Que ligação podemos explorar?",
+      "en": "What could we explore together?"
+    },
+    "compreendo-que-este-pedido-e-apenas-uma": {
+      "pt-PT": "Compreendo que este pedido é apenas uma simulação local.",
+      "en": "I understand that this request is a local simulation."
+    },
+    "simular-pedido-de-contacto": {
+      "pt-PT": "Simular pedido de contacto",
+      "en": "Simulate a contact request"
+    },
+    "ative-o-javascript-para-experimentar-a-simulacao": {
+      "pt-PT": "Ative o JavaScript para experimentar a simulação. O formulário não envia pedidos.",
+      "en": "Enable JavaScript to try the simulation. The form doesn't send requests."
+    },
+    "estrato-2": {
+      "pt-PT": "≋ estrato.",
+      "en": "≋ estrato."
+    },
+    "o-valor-esta-na-proxima-ligacao": {
+      "pt-PT": "O valor está na próxima ligação.",
+      "en": "Value lies in the next connection."
+    },
+    "voltar-ao-catalogo": {
+      "pt-PT": "Voltar ao catálogo ↗",
+      "en": "Back to catalogue ↗"
+    },
+    "2026-estrato-template-demonstrativo-pt": {
+      "pt-PT": "© 2026 Estrato · Template demonstrativo · PT",
+      "en": "© 2026 Estrato · Demo template · EN"
+    }
+  },
+  "scripts": {
+    "assets/main.js": {
+      "sha256": "ec01a035eec798aa590bf2d43d32d48fe866dc1071f7058a1570ca70f02140c7",
+      "messages": {
+        "madeira-grande-porto": {
+          "pt-PT": "'MADEIRA / GRANDE PORTO'",
+          "en": "\"TIMBER / GREATER PORTO\"",
+          "count": 1
+        },
+        "uma-nova-vida-para-cada-fibra": {
+          "pt-PT": "'Uma nova vida para cada fibra.'",
+          "en": "\"A new life for every fibre.\"",
+          "count": 1
+        },
+        "2-4-t": {
+          "pt-PT": "'2,4 t'",
+          "en": "\"2.4 t\"",
+          "count": 1
+        },
+        "aparas-de-madeira-nao-tratada": {
+          "pt-PT": "'Aparas de madeira não tratada'",
+          "en": "\"Untreated wood shavings\"",
+          "count": 1
+        },
+        "paineis-para-mobiliario": {
+          "pt-PT": "'Painéis para mobiliário'",
+          "en": "\"Furniture panels\"",
+          "count": 1
+        },
+        "compatibilidade-indicativa-a-qualidade-e-a-viabilidade": {
+          "pt-PT": "'Compatibilidade indicativa. A qualidade e a viabilidade exigem validação entre as empresas.'",
+          "en": "\"Matches are indicative. Companies must confirm quality and feasibility.\"",
+          "count": 1
+        },
+        "textil-vale-do-ave": {
+          "pt-PT": "'TÊXTIL / VALE DO AVE'",
+          "en": "\"TEXTILES / VALE DO AVE\"",
+          "count": 1
+        },
+        "o-proximo-capitulo-de-um-tecido": {
+          "pt-PT": "'O próximo capítulo de um tecido.'",
+          "en": "\"The next chapter for a fabric.\"",
+          "count": 1
+        },
+        "sobras-de-corte-de-algodao": {
+          "pt-PT": "'Sobras de corte de algodão'",
+          "en": "\"Cotton offcuts\"",
+          "count": 1
+        },
+        "acessorios-texteis": {
+          "pt-PT": "'Acessórios têxteis'",
+          "en": "\"Textile accessories\"",
+          "count": 1
+        },
+        "compatibilidade-indicativa-a-composicao-e-a-qualidade": {
+          "pt-PT": "'Compatibilidade indicativa. A composição e a qualidade exigem validação entre as empresas.'",
+          "en": "\"Matches are indicative. Companies must confirm composition and quality.\"",
+          "count": 1
+        },
+        "embalagens-minho": {
+          "pt-PT": "'EMBALAGENS / MINHO'",
+          "en": "\"PACKAGING / MINHO\"",
+          "count": 1
+        },
+        "a-espera-da-ligacao-certa": {
+          "pt-PT": "'À espera da ligação certa.'",
+          "en": "\"Waiting for the right match.\"",
+          "count": 1
+        },
+        "320-un": {
+          "pt-PT": "'320 un.'",
+          "en": "\"320 units\"",
+          "count": 1
+        },
+        "caixas-de-transporte-reutilizaveis": {
+          "pt-PT": "'Caixas de transporte reutilizáveis'",
+          "en": "\"Reusable shipping boxes\"",
+          "count": 1
+        },
+        "sem-ligacao-neste-cenario": {
+          "pt-PT": "'Sem ligação neste cenário'",
+          "en": "\"No matches in this scenario\"",
+          "count": 1
+        },
+        "experimente-outro-material": {
+          "pt-PT": "'Experimente outro material'",
+          "en": "\"Try another material\"",
+          "count": 1
+        },
+        "ainda-nao-existem-destinos-compativeis-nesta-demonstracao": {
+          "pt-PT": "'Ainda não existem destinos compatíveis nesta demonstração. Selecione Madeira ou Têxtil para explorar oportunidades.'",
+          "en": "\"This demo has no matching destinations yet. Choose Timber or Textiles to explore opportunities.\"",
+          "count": 1
+        },
+        "escreva-algum-texto-alem-de-espacos": {
+          "pt-PT": "'Escreva algum texto além de espaços.'",
+          "en": "\"Enter some text besides spaces.\"",
+          "count": 1
+        },
+        "simulacao-concluida-o-seu-pedido-nao-foi": {
+          "pt-PT": "'Simulação concluída. O seu pedido não foi enviado nem guardado. Pode experimentar novamente.'",
+          "en": "\"Simulation complete. Your request was neither sent nor saved. You can try again.\"",
+          "count": 1
+        }
+      }
+    }
+  },
+  "customizer": {
+    "defaults": {
+      "headline": "The next cycle starts here."
+    },
+    "targets": {
+      "A Estrato propõe": "Estrato provides",
+      "{{value}} propõe": "{{value}} provides"
+    }
+  }
+}

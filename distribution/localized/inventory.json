@@ -1,0 +1,58 @@
+{
+  "cafe-aurora": {
+    "defaultLanguage": "pt-PT",
+    "languages": [
+      "pt-PT",
+      "en"
+    ],
+    "pages": [
+      "index.html"
+    ]
+  },
+  "estrato-startup": {
+    "defaultLanguage": "pt-PT",
+    "languages": [
+      "pt-PT",
+      "en"
+    ],
+    "pages": [
+      "index.html"
+    ]
+  },
+  "farmacia-do-jardim": {
+    "defaultLanguage": "pt-PT",
+    "languages": [
+      "pt-PT",
+      "en"
+    ],
+    "pages": [
+      "index.html"
+    ]
+  },
+  "finance-dashboard": {
+    "defaultLanguage": "pt-PT",
+    "languages": [
+      "pt-PT",
+      "en"
+    ],
+    "pages": [
+      "index.html"
+    ]
+  },
+  "forma-norte": {
+    "defaultLanguage": "pt-PT",
+    "languages": [
+      "pt-PT",
+      "en"
+    ],
+    "pages": [
+      "about.html",
+      "contact.html",
+      "index.html",
+      "project-detail.html",
+      "projects.html",
+      "service-detail.html",
+      "services.html"
+    ]
+  }
+}

@@ -23,3 +23,30 @@ Acrescente `"<slug>": "descrição em inglês"` a `scripts/showcase/descriptions
 ## Copy da homepage e licenças
 
 A homepage promete apenas preview, personalização (nos templates com `distribution/customizer/<slug>.json`) e download do ZIP sem conta, para avaliação local. A reutilização gratuita (`licenseHeroReuse`, `reuseBadge`, `reuseNote`) só é mostrada quando `template.reuseApproved === true`, calculado em `extractTemplateMeta` com as mesmas regras de `licenseProblems` (licença com `requiresConfirmation` e confirmação documental; ver `docs/distribuicao.md`). Hoje nenhum template está aprovado.
+
+## Conteúdo localizado dos templates (PT-PT / EN)
+
+A montra em `/en/` traduz a interface; o conteúdo das demos é um contrato separado, em `distribution/localized/`:
+
+- `inventory.json` — por `slug`: idioma por omissão (`pt-PT`), idiomas publicados e páginas abrangidas. É validado contra `listTemplateDirectories()`; não cria slugs novos.
+- `<slug>.json` — mensagens estáveis (`html`, `scripts[<ficheiro>]`, `customizer`) com `pt-PT` e `en`. O HTML PT em `src/<slug>/` é a base executável; o HTML EN é materializado a partir dele por `scripts/localized-content.mjs`.
+- Uma tradução em falta, duplicada ou com parâmetros de interpolação diferentes falha com `slug / en / ficheiro: chave`. Templates fora do inventário resolvem sempre para PT-PT.
+
+**Publicados em EN:** `cafe-aurora`, `estrato-startup`, `farmacia-do-jardim`, `finance-dashboard`, `forma-norte`.
+
+| Destino | PT-PT | EN |
+|---|---|---|
+| Demo | `/src/<slug>/…` | `/src/_localized/en/<slug>/…` (mantém `noindex`) |
+| ZIP | `/downloads/<slug>.zip` | `/downloads/en/<slug>.zip` |
+| Personalizador | `/personalizar/<slug>/` | `/personalizar/<slug>/?lang=en` |
+
+`templateVariant(slug, idioma)` resolve estes destinos para cartões, ficha, iframe, abertura direta e downloads. Nos templates ainda não migrados, a ficha EN indica que o conteúdo está em PT.
+
+### Migrar o template seguinte
+1. Inventariar as páginas e os estados dinâmicos (JS) e acrescentar o slug a `inventory.json` (ainda só com `pt-PT`).
+2. Preencher `<slug>.json` com PT e EN para HTML, scripts e `customizer`; preservar `id`, `name`, `value`, fragmentos, chaves de armazenamento e valores numéricos.
+3. Gerar `distribution/customizer/<slug>.en.json` (`node scripts/generate-customizer.mjs`) e verificar com `--check`.
+4. Confirmar o ZIP EN (`node scripts/template-package.mjs <slug> --out /tmp/x` escreve também `/tmp/x/en/<slug>.zip`) e percorrer os links (`test/qa/links.mjs`).
+5. Só então acrescentar `en` a `languages`.
+
+Sugestão: começar por páginas únicas com personalizador suportado e agrupar depois estruturas multipágina semelhantes.

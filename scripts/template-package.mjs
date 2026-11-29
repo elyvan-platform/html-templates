@@ -3,6 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { auditTemplate, listFiles, loadManifest, resolveLicense } from "./license-audit.mjs";
 import { listTemplateDirectories, rootDir, srcDir } from "./showcase-lib.mjs";
+import { contentLanguages, defaultContentLanguage, readVariantFile } from "./localized-content.mjs";
+import { templateDescription } from "./showcase/i18n.mjs";
 import { createZip } from "./zip-lib.mjs";
 
 // Links de volta ao catálogo (../../index.html) não existem fora do repositório; no pacote apontam para o index do template.
@@ -75,7 +77,7 @@ async function readIfExists(file) {
   }
 }
 
-export async function buildTemplateZip(template, { manifest, audit } = {}) {
+export async function buildTemplateZip(template, { manifest, audit, language = defaultContentLanguage } = {}) {
   manifest ??= await loadManifest();
   const slug = template.slug;
   audit ??= await auditTemplate(slug, { srcDir, manifest });
@@ -86,25 +88,51 @@ export async function buildTemplateZip(template, { manifest, audit } = {}) {
   for (const file of audit.files) {
     if (generated.has(file) && file !== "README.md") throw new Error(`Conflito com ficheiro gerado: ${slug}/${file}`);
     if (file === "README.md") continue;
-    entries.push({ name: `${slug}/${file}`, data: packageFileContent(file, await fs.readFile(path.join(srcDir, slug, file))) });
+    entries.push({ name: `${slug}/${file}`, data: await readVariantFile(slug, language, file, { packaged: true }) });
   }
   const originalReadme = await readIfExists(path.join(srcDir, slug, "README.md"));
   entries.push(
-    { name: `${slug}/README.md`, data: renderPackageReadme(template, originalReadme, license) },
+    { name: `${slug}/README.md`, data: language === "en" ? renderEnglishReadme(template, license) : renderPackageReadme(template, originalReadme, license) },
     { name: `${slug}/LICENSE.txt`, data: `Template: ${template.name} (${slug})\n\n${license.text}` },
     { name: `${slug}/THIRD-PARTY.md`, data: renderThirdParty(template, audit, license) },
   );
   return createZip(entries);
 }
 
+function renderEnglishReadme(template, license) {
+  const rights = license.permissive
+    ? "The MIT licence covers the template's own code. See THIRD-PARTY.md for asset credits and licences."
+    : "The template is available for local evaluation. See LICENSE.txt for the terms and THIRD-PARTY.md for asset credits and licences.";
+  return `# ${template.name}
+
+${templateDescription(template, "en").text}
+
+## Open the template
+
+Double-click \`index.html\`, or serve this directory with \`python3 -m http.server\` or \`npx serve\` and open the address shown.
+
+Remote images and fonts require an internet connection.
+
+## Licence and credits
+
+${rights}
+`;
+}
+
 export async function buildDownloads({ templates, outDir, manifest, audits }) {
   manifest ??= await loadManifest();
   await fs.mkdir(outDir, { recursive: true });
+  let count = 0;
   for (const template of templates) {
-    const zip = await buildTemplateZip(template, { manifest, audit: audits?.get(template.slug) });
-    await fs.writeFile(path.join(outDir, `${template.slug}.zip`), zip);
+    for (const language of contentLanguages(template.slug)) {
+      const zip = await buildTemplateZip(template, { manifest, audit: audits?.get(template.slug), language });
+      const dir = language === "en" ? path.join(outDir, "en") : outDir;
+      await fs.mkdir(dir, { recursive: true });
+      await fs.writeFile(path.join(dir, `${template.slug}.zip`), zip);
+      count++;
+    }
   }
-  return templates.length;
+  return count;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "slug": "finance-dashboard",
+  "title": "Balanço",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Balanço",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Balanço | Finance Dashboard</title>",
+          "replace": "<title>{{value}} | Finance Dashboard</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "What came in, what went out",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 id=\"page-title\">What came in, what went out <span>and what was left.</span></h1>",
+          "replace": "<h1 id=\"page-title\">{{value}} <span>and what was left.</span></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": [],
+  "language": "en"
+}

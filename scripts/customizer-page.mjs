@@ -1,17 +1,29 @@
+import { contentLanguages, defaultContentLanguage, templateVariant } from "./localized-content.mjs";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { manifestDir, supportedSlugs, validateManifest } from "./customizer-catalog.mjs";
 import { downloadLicenseLabel, escapeHtml, page, previewStage, stage } from "./showcase-lib.mjs";
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
 export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "history.mjs", "paths.mjs", "preview.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "sections.mjs", "zip-core.mjs"];
 
-export async function loadCustomizerManifest(slug) {
-  if (!supportedSlugs.has(slug)) return null;
-  const manifest = JSON.parse(await readFile(new URL(`${slug}.json`, manifestDir), "utf8"));
+export async function loadCustomizerManifest(slug, language = defaultContentLanguage) {
+  if (!supportedSlugs.has(slug) || !contentLanguages(slug).includes(language)) return null;
+  const manifest = JSON.parse(await readFile(new URL(`${slug}${language === "en" ? ".en" : ""}.json`, manifestDir), "utf8"));
   return validateManifest(manifest, slug);
 }
 
 export async function loadCustomizerManifests() {
   return new Map(await Promise.all([...supportedSlugs].map(async slug => [slug, await loadCustomizerManifest(slug)])));
+}
+
+function customizerVariants(manifest) {
+  const slug = manifest.slug;
+  return Object.fromEntries(contentLanguages(slug).map(language => {
+    const variant = templateVariant(slug, language);
+    const localized = language === defaultContentLanguage ? manifest :
+      validateManifest(JSON.parse(readFileSync(new URL(`${slug}.en.json`, manifestDir), "utf8")), slug);
+    return [language, { ...variant, manifest: localized }];
+  }));
 }
 
 function renderField(field) {
@@ -64,6 +76,7 @@ function renderFields(manifest) {
 }
 
 export function renderCustomizerPage(template, manifest, { siteUrl = defaultSiteUrl() } = {}) {
+  const variants = customizerVariants(manifest);
   const lang = "pt-PT";
   const name = escapeHtml(manifest.title);
   return page({
@@ -108,6 +121,8 @@ export function renderCustomizerPage(template, manifest, { siteUrl = defaultSite
 <p id="projects-status" role="status"></p></section>
 <div class="custom-layout">
 <form id="customizer-form" class="custom-form" novalidate aria-label="Campos do template">
+${variants?.en ? `<p><label for="content-language">Idioma do conteúdo</label>
+<select id="content-language"><option value="pt-PT">Português (Portugal)</option><option value="en">English</option></select></p>` : ""}
 <div class="custom-history" role="group" aria-label="Histórico de alterações">
 <button type="button" id="history-undo" disabled>Anular</button> <button type="button" id="history-redo" disabled>Refazer</button>
 <button type="button" id="reset-sections"${manifest.sections?.length ? "" : " hidden"}>Repor secções</button> <button type="button" id="reset-all">Repor tudo</button></div>
@@ -126,5 +141,6 @@ ${manifest.pages?.length > 1 ? `<label for="preview-page">Página da pré-visual
 <select id="preview-page">${manifest.pages.map(file => `<option>${escapeHtml(file)}</option>`).join("")}</select>` : ""}
 ${stage(lang, "about:blank", manifest.title, "allow-scripts")}</section></div>
 <script type="application/json" id="customizer-manifest">${JSON.stringify(manifest).replace(/</g, "\\u003c")}</script>
+<script type="application/json" id="customizer-variants">${JSON.stringify(variants).replace(/</g, "\\u003c")}</script>
 <script type="module" src="/customizer/editor.mjs"></script></main>`);
 }

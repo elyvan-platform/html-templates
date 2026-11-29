@@ -1,3 +1,4 @@
+import { templateVariant } from "../scripts/localized-content.mjs";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -162,10 +163,11 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
     assert.equal((home.match(/data-customizable="true"/g) ?? []).length, supportedSlugs.size);
     for (const template of templates) {
       const viewer = await readFile(path.join(outDir, prefix, "templates", template.slug, "index.html"), "utf8");
-      const route = `href="/personalizar/${template.slug}/"`;
+      const variant = templateVariant(template.slug, prefix || "pt-PT");
+      const route = `href="${variant.customizer}"`;
       assert.equal(home.includes(route), supportedSlugs.has(template.slug), template.slug);
       assert.equal(viewer.includes(route), supportedSlugs.has(template.slug), template.slug);
-      assert.ok(viewer.includes(`href="/downloads/${template.slug}.zip"`), template.slug);
+      assert.ok(viewer.includes(`href="${variant.download}"`), template.slug);
     }
   }
   for (const [slug, manifest] of manifests) {

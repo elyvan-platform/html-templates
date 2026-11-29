@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { listTemplateDirectories, renderShowcasePage, renderTemplateViewerPage } from "../scripts/showcase-lib.mjs";
 
+import { contentLanguages } from "../scripts/localized-content.mjs";
+
 const options = { siteUrl: "https://example.test" };
 const FREE_REUSE = /gr[aá]tis|gratuit|free to (use|reuse)|royalty|uso comercial|livre de direitos/i;
 
@@ -37,13 +39,14 @@ test("cada cartão liga à página individual e os personalizáveis ao editor", 
     assert.equal(pt.split(`data-slug="${template.slug}"`).length, 2);
     const editor = `href="/personalizar/${template.slug}/"`;
     assert.equal(pt.includes(editor), template.customizable);
-    assert.equal(en.includes(editor), template.customizable);
+    const query = contentLanguages(template.slug).includes("en") ? "?lang=en" : "";
+    assert.equal(en.includes(`href="/personalizar/${template.slug}/${query}"`), template.customizable);
   }
   assert.ok(pt.includes('<div class="card-actions"><a href="/src/'));
   assert.ok(pt.includes('data-customizable="true"'));
   const cafe = templates.find(template => template.slug === "cafe-aurora");
   const viewer = renderTemplateViewerPage(templates, cafe, { ...options, lang: "en" });
-  assert.match(viewer, /href="\/personalizar\/cafe-aurora\/" hreflang="pt-PT"/);
+  assert.match(viewer, /href="\/personalizar\/cafe-aurora\/\?lang=en" hreflang="pt-PT"/);
 });
 
 test("a homepage vazia continua a renderizar", () => {

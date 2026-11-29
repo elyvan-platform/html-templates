@@ -1,0 +1,407 @@
+{
+  "html": {
+    "farmacia-do-jardim-aconselhamento-farmaceutico-servicos-de": {
+      "pt-PT": "Farmácia do Jardim: aconselhamento farmacêutico, serviços de saúde e cuidado próximo para toda a família. Consulte os nossos horários e contactos.",
+      "en": "Farmácia do Jardim: advice from pharmacists, health services and personal care for the whole family. See our opening hours and contact details."
+    },
+    "farmacia-do-jardim-perto-de-si-todos": {
+      "pt-PT": "Farmácia do Jardim | Perto de si, todos os dias",
+      "en": "Farmácia do Jardim | Here for you, every day"
+    },
+    "saltar-para-o-conteudo": {
+      "pt-PT": "Saltar para o conteúdo",
+      "en": "Skip to content"
+    },
+    "o-seu-bem-estar-tem-lugar-aqui": {
+      "pt-PT": "O seu bem-estar tem lugar aqui.",
+      "en": "There's a place for your wellbeing here."
+    },
+    "fale-connosco-210-000-000": {
+      "pt-PT": "Fale connosco · 210 000 000",
+      "en": "Talk to us · 210 000 000"
+    },
+    "farmacia-do-jardim-inicio": {
+      "pt-PT": "Farmácia do Jardim, início",
+      "en": "Farmácia do Jardim, home"
+    },
+    "farmacia": {
+      "pt-PT": "farmácia",
+      "en": "farmácia"
+    },
+    "do-jardim": {
+      "pt-PT": "DO JARDIM",
+      "en": "DO JARDIM"
+    },
+    "menu": {
+      "pt-PT": "Menu",
+      "en": "Menu"
+    },
+    "navegacao-principal": {
+      "pt-PT": "Navegação principal",
+      "en": "Main navigation"
+    },
+    "a-farmacia": {
+      "pt-PT": "A farmácia",
+      "en": "The pharmacy"
+    },
+    "servicos": {
+      "pt-PT": "Serviços",
+      "en": "Services"
+    },
+    "cuidados": {
+      "pt-PT": "Cuidados",
+      "en": "Everyday care"
+    },
+    "encontre-nos": {
+      "pt-PT": "Encontre-nos",
+      "en": "Find us"
+    },
+    "saude-com-proximidade": {
+      "pt-PT": "SAÚDE COM PROXIMIDADE",
+      "en": "HEALTHCARE CLOSE TO HOME"
+    },
+    "cuidar-de-si": {
+      "pt-PT": "Cuidar de si.",
+      "en": "Caring for you."
+    },
+    "esta-na-nossa-natureza": {
+      "pt-PT": "Está na nossa natureza.",
+      "en": "It's in our nature."
+    },
+    "uma-duvida-uma-conversa-um-cuidado-estamos": {
+      "pt-PT": "Uma dúvida, uma conversa, um cuidado. Estamos ao seu lado para ajudar a viver cada dia com mais bem-estar.",
+      "en": "A question, a conversation, a helping hand. We're here to help you feel better every day."
+    },
+    "conheca-os-servicos": {
+      "pt-PT": "Conheça os serviços",
+      "en": "Explore our services"
+    },
+    "horarios-e-contactos": {
+      "pt-PT": "Horários e contactos ↓",
+      "en": "Hours and contact details ↓"
+    },
+    "aconselhamento-com-tempo-para-o-ouvir": {
+      "pt-PT": "Aconselhamento com tempo para o ouvir.",
+      "en": "Advice from people who take the time to listen."
+    },
+    "proximidade-que-faz-bem": {
+      "pt-PT": "PROXIMIDADE QUE FAZ BEM",
+      "en": "GOOD CARE, CLOSE BY"
+    },
+    "jardim": {
+      "pt-PT": "jardim",
+      "en": "jardim"
+    },
+    "cuidado-diario": {
+      "pt-PT": "CUIDADO DIÁRIO",
+      "en": "DAILY CARE"
+    },
+    "saude": {
+      "pt-PT": "SAÚDE",
+      "en": "HEALTH"
+    },
+    "bem-estar": {
+      "pt-PT": "BEM-ESTAR",
+      "en": "WELLBEING"
+    },
+    "um-cuidado-de-cada-vez": {
+      "pt-PT": "Um cuidado de cada vez.",
+      "en": "One act of care at a time."
+    },
+    "aconselhamento-farmaceutico": {
+      "pt-PT": "✳ Aconselhamento farmacêutico",
+      "en": "✳ Advice from pharmacists"
+    },
+    "cuidado-para-toda-a-familia": {
+      "pt-PT": "✳ Cuidado para toda a família",
+      "en": "✳ Care for the whole family"
+    },
+    "uma-equipa-proxima-de-si": {
+      "pt-PT": "✳ Uma equipa próxima de si",
+      "en": "✳ A team close to home"
+    },
+    "01-servicos-de-saude": {
+      "pt-PT": "01 / SERVIÇOS DE SAÚDE",
+      "en": "01 / HEALTH SERVICES"
+    },
+    "pequenos-gestos": {
+      "pt-PT": "Pequenos gestos.",
+      "en": "Small gestures."
+    },
+    "mais-cuidado": {
+      "pt-PT": "Mais cuidado.",
+      "en": "More care."
+    },
+    "conte-com-a-nossa-equipa-para-acompanhar": {
+      "pt-PT": "Conte com a nossa equipa para acompanhar a sua saúde e esclarecer as dúvidas do dia a dia.",
+      "en": "Our team can help you look after your health and answer everyday questions."
+    },
+    "medicao-da-pressao-arterial": {
+      "pt-PT": "Medição da pressão arterial",
+      "en": "Blood pressure checks"
+    },
+    "acompanhe-os-seus-valores-com-o-apoio": {
+      "pt-PT": "Acompanhe os seus valores com o apoio de um profissional e receba orientação sobre os próximos passos.",
+      "en": "Track your readings with professional support and get guidance on the next steps."
+    },
+    "consultar-disponibilidade": {
+      "pt-PT": "Consultar disponibilidade",
+      "en": "Check availability"
+    },
+    "glicemia-e-colesterol": {
+      "pt-PT": "Glicemia e colesterol",
+      "en": "Blood glucose and cholesterol"
+    },
+    "determinacao-de-parametros-de-saude-com-explicacao": {
+      "pt-PT": "Determinação de parâmetros de saúde, com explicação dos resultados e aconselhamento individual.",
+      "en": "Get your levels checked, with an explanation of your results and individual advice."
+    },
+    "saber-mais": {
+      "pt-PT": "Saber mais",
+      "en": "Find out more"
+    },
+    "aconselhamento-farmaceutico-2": {
+      "pt-PT": "Aconselhamento farmacêutico",
+      "en": "Advice from pharmacists"
+    },
+    "informacao-sobre-a-utilizacao-correta-dos-medicamentos": {
+      "pt-PT": "Informação sobre a utilização correta dos medicamentos e cuidados adaptados às suas necessidades.",
+      "en": "Guidance on using medicines correctly and care tailored to your needs."
+    },
+    "fale-com-a-equipa": {
+      "pt-PT": "Fale com a equipa",
+      "en": "Talk to the team"
+    },
+    "contacte-nos-para-confirmar-horarios-condicoes-e": {
+      "pt-PT": "Contacte-nos para confirmar horários, condições e preços dos serviços.",
+      "en": "Contact us to confirm service hours, conditions and prices."
+    },
+    "a-sua-farmacia-de-bairro": {
+      "pt-PT": "A SUA FARMÁCIA DE BAIRRO",
+      "en": "YOUR NEIGHBOURHOOD PHARMACY"
+    },
+    "ha-cuidados-que-comecam": {
+      "pt-PT": "Há cuidados que começam",
+      "en": "Sometimes care starts"
+    },
+    "com-um-simples": {
+      "pt-PT": "com um simples",
+      "en": "with a simple"
+    },
+    "bom-dia": {
+      "pt-PT": "“bom dia”.",
+      "en": "“good morning”."
+    },
+    "02-sobre-nos": {
+      "pt-PT": "02 / SOBRE NÓS",
+      "en": "02 / ABOUT US"
+    },
+    "conhecemos-o-bairro": {
+      "pt-PT": "Conhecemos o bairro.",
+      "en": "We know the neighbourhood."
+    },
+    "cuidamos-de-pessoas": {
+      "pt-PT": "Cuidamos de pessoas.",
+      "en": "We care for its people."
+    },
+    "na-farmacia-do-jardim-acreditamos-na-importancia": {
+      "pt-PT": "Na Farmácia do Jardim, acreditamos na importância de estar perto. Ouvimos com atenção, explicamos com clareza e ajudamos a encontrar o cuidado adequado a cada fase da vida.",
+      "en": "At Farmácia do Jardim, we believe in being there for our neighbours. We listen carefully, explain clearly and help you find the right care at every stage of life."
+    },
+    "da-primeira-duvida-ao-acompanhamento-de-todos": {
+      "pt-PT": "Da primeira dúvida ao acompanhamento de todos os dias, pode contar com uma equipa que o recebe pelo nome.",
+      "en": "From a first question to everyday support, you can count on a team that greets you by name."
+    },
+    "venha-conhecer-nos": {
+      "pt-PT": "Venha conhecer-nos ↗",
+      "en": "Come and meet us ↗"
+    },
+    "03-para-cada-fase-da-vida": {
+      "pt-PT": "03 / PARA CADA FASE DA VIDA",
+      "en": "03 / FOR EVERY STAGE OF LIFE"
+    },
+    "o-seu-bem-estar": {
+      "pt-PT": "O seu bem-estar,",
+      "en": "Your wellbeing,"
+    },
+    "em-boas-maos": {
+      "pt-PT": "em boas mãos.",
+      "en": "in good hands."
+    },
+    "ajudamos-a-escolher-os-cuidados-que-fazem": {
+      "pt-PT": "Ajudamos a escolher os cuidados que fazem sentido para si e para a sua família.",
+      "en": "We help you choose the care that makes sense for you and your family."
+    },
+    "pele-e-protecao-solar": {
+      "pt-PT": "Pele e proteção solar",
+      "en": "Skin and sun protection"
+    },
+    "rotinas-de-dermocosmetica-e-protecao-adaptadas-ao": {
+      "pt-PT": "Rotinas de dermocosmética e proteção adaptadas ao seu tipo de pele.",
+      "en": "Skincare and sun protection tailored to your skin type."
+    },
+    "bebe-e-familia": {
+      "pt-PT": "Bebé e família",
+      "en": "Baby and family"
+    },
+    "apoio-nas-pequenas-duvidas-e-nos-grandes": {
+      "pt-PT": "Apoio nas pequenas dúvidas e nos grandes momentos de crescimento.",
+      "en": "Support with little questions and big milestones."
+    },
+    "higiene-e-bem-estar": {
+      "pt-PT": "Higiene e bem-estar",
+      "en": "Hygiene and wellbeing"
+    },
+    "cuidados-de-higiene-oral-e-corporal-para": {
+      "pt-PT": "Cuidados de higiene oral e corporal para o conforto de todos os dias.",
+      "en": "Oral and personal care for everyday comfort."
+    },
+    "envelhecer-com-cuidado": {
+      "pt-PT": "Envelhecer com cuidado",
+      "en": "Care as you age"
+    },
+    "acompanhamento-proximo-para-uma-utilizacao-informada-dos": {
+      "pt-PT": "Acompanhamento próximo para uma utilização informada dos medicamentos.",
+      "en": "Personal support to help you make informed choices about medicines."
+    },
+    "04-estamos-aqui": {
+      "pt-PT": "04 / ESTAMOS AQUI",
+      "en": "04 / WE'RE HERE"
+    },
+    "passe-por-ca": {
+      "pt-PT": "Passe por cá.",
+      "en": "Drop by."
+    },
+    "sera-um-gosto-recebe-lo": {
+      "pt-PT": "Será um gosto recebê-lo.",
+      "en": "We'd love to see you."
+    },
+    "ligar-para-a-farmacia": {
+      "pt-PT": "Ligar para a farmácia ↗",
+      "en": "Call the pharmacy ↗"
+    },
+    "onde-estamos": {
+      "pt-PT": "Onde estamos",
+      "en": "Where to find us"
+    },
+    "rua-do-jardim-24": {
+      "pt-PT": "Rua do Jardim, 24",
+      "en": "Rua do Jardim, 24"
+    },
+    "1000-001-lisboa": {
+      "pt-PT": "1000-001 Lisboa",
+      "en": "1000-001 Lisboa"
+    },
+    "consultar-mapa-de-lisboa": {
+      "pt-PT": "Consultar mapa de Lisboa ↗",
+      "en": "View Lisbon map ↗"
+    },
+    "morada-ilustrativa-confirme-a-localizacao-antes-de": {
+      "pt-PT": "Morada ilustrativa. Confirme a localização antes de se deslocar.",
+      "en": "Example address. Confirm the location before travelling."
+    },
+    "horario": {
+      "pt-PT": "Horário",
+      "en": "Opening hours"
+    },
+    "segunda-a-sexta": {
+      "pt-PT": "Segunda a sexta",
+      "en": "Monday to Friday"
+    },
+    "sabado": {
+      "pt-PT": "Sábado",
+      "en": "Saturday"
+    },
+    "domingos-e-feriados": {
+      "pt-PT": "Domingos e feriados",
+      "en": "Sundays and public holidays"
+    },
+    "encerrado": {
+      "pt-PT": "Encerrado",
+      "en": "Closed"
+    },
+    "vamos-conversar": {
+      "pt-PT": "Vamos conversar",
+      "en": "Let's talk"
+    },
+    "ola-farmaciadojardim-example": {
+      "pt-PT": "ola@farmaciadojardim.example",
+      "en": "ola@farmaciadojardim.example"
+    },
+    "chamada-para-a-rede-fixa-nacional": {
+      "pt-PT": "Chamada para a rede fixa nacional.",
+      "en": "Calls to a Portuguese landline."
+    },
+    "consultar-farmacias-de-servico": {
+      "pt-PT": "Consultar farmácias de serviço ↗",
+      "en": "Find an out-of-hours pharmacy ↗"
+    },
+    "antes-da-sua-visita": {
+      "pt-PT": "ANTES DA SUA VISITA",
+      "en": "BEFORE YOU VISIT"
+    },
+    "podemos": {
+      "pt-PT": "Podemos",
+      "en": "How can"
+    },
+    "ajudar": {
+      "pt-PT": "ajudar?",
+      "en": "we help?"
+    },
+    "preciso-de-marcar-os-servicos": {
+      "pt-PT": "Preciso de marcar os serviços?",
+      "en": "Do I need to book a service?"
+    },
+    "contacte-a-equipa-por-telefone-para-conhecer": {
+      "pt-PT": "Contacte a equipa por telefone para conhecer a disponibilidade, as condições e a eventual necessidade de marcação.",
+      "en": "Call the team to check availability, conditions and whether you need an appointment."
+    },
+    "posso-pedir-aconselhamento-sobre-medicamentos": {
+      "pt-PT": "Posso pedir aconselhamento sobre medicamentos?",
+      "en": "Can I ask for advice about medicines?"
+    },
+    "sim-fale-com-o-farmaceutico-e-leve": {
+      "pt-PT": "Sim. Fale com o farmacêutico e leve consigo a lista dos medicamentos que utiliza. Não altere a medicação prescrita sem orientação de um profissional de saúde.",
+      "en": "Yes. Speak to the pharmacist and bring a list of the medicines you take. Consult a healthcare professional before changing prescribed medication."
+    },
+    "como-encontro-uma-farmacia-de-servico": {
+      "pt-PT": "Como encontro uma farmácia de serviço?",
+      "en": "How can I find an out-of-hours pharmacy?"
+    },
+    "consulte-o": {
+      "pt-PT": "Consulte o",
+      "en": "Check the"
+    },
+    "diretorio-de-farmacias-de-servico": {
+      "pt-PT": "diretório de farmácias de serviço",
+      "en": "directory of out-of-hours pharmacies"
+    },
+    "e-confirme-telefonicamente-o-atendimento-antes-de": {
+      "pt-PT": "e confirme telefonicamente o atendimento antes de se deslocar. Em caso de emergência, ligue 112.",
+      "en": "and call ahead to confirm opening hours. In an emergency, call 112."
+    },
+    "perto-de-si-todos-os-dias": {
+      "pt-PT": "Perto de si. Todos os dias.",
+      "en": "Here for you. Every day."
+    },
+    "voltar-ao-inicio": {
+      "pt-PT": "Voltar ao início ↑",
+      "en": "Back to top ↑"
+    },
+    "farmacia-do-jardim-template-demonstrativo-nome-contactos": {
+      "pt-PT": "© Farmácia do Jardim · Template demonstrativo. Nome, contactos, morada, serviços e horários fictícios.",
+      "en": "© Farmácia do Jardim · Demo template. The name, contacts, address, services and opening hours are fictional."
+    }
+  },
+  "scripts": {
+    "assets/main.js": {
+      "sha256": "3dce88c4b6baff8734f52bb6391b78321b837db76d0d506da4c5f1bc360c68b9",
+      "messages": {}
+    }
+  },
+  "customizer": {
+    "defaults": {
+      "headline": "Caring for you. It's in our nature."
+    }
+  }
+}

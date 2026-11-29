@@ -91,6 +91,9 @@ export function readConfig(manifest, config) {
   if (!record(config) || config.schemaVersion !== manifest.schemaVersion || config.template !== manifest.slug) {
     throw new Error("A versão ou o template deste ficheiro de configuração é incompatível.");
   }
+  if ((config.language === undefined ? "pt-PT" : config.language) !== (manifest.language ?? "pt-PT")) {
+    throw new Error("O idioma da configuração é incompatível.");
+  }
   if (!record(config.values) || !record(config.assets)) throw new Error("O ficheiro de configuração está incompleto.");
   const valueFields = new Set(manifest.fields.filter(field => field.type !== "image").map(field => field.id));
   const imageFields = new Set(manifest.fields.filter(field => field.type === "image").map(field => field.id));
@@ -103,6 +106,6 @@ export function readConfig(manifest, config) {
     unknown: Object.keys(config.values).some(id => !valueFields.has(id))
       || Object.keys(config.assets).some(id => !imageFields.has(id))
       || parsed.unknown
-      || Object.keys(config).some(id => !["schemaVersion", "template", "values", "assets", "layout"].includes(id)),
+      || Object.keys(config).some(id => !["schemaVersion", "template", "language", "values", "assets", "layout"].includes(id)),
   };
 }

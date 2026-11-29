@@ -1,0 +1,1426 @@
+{
+  "html": {
+    "conheca-a-forma-norte-um-atelier-de": {
+      "pt-PT": "Conheça a Forma Norte. Um atelier de arquitetura e empresa de construção integrado, focado em rigor, proximidade e design intemporal no Norte de Portugal.",
+      "en": "Meet Forma Norte, an integrated architecture and construction practice focused on precision, personal service and timeless design in Northern Portugal."
+    },
+    "forma-norte-o-atelier-equipa": {
+      "pt-PT": "Forma Norte — O Atelier & Equipa",
+      "en": "Forma Norte — Studio & Team"
+    },
+    "forma-norte": {
+      "pt-PT": "Forma Norte",
+      "en": "Forma Norte"
+    },
+    "inicio": {
+      "pt-PT": "Início",
+      "en": "Home"
+    },
+    "servicos": {
+      "pt-PT": "Serviços",
+      "en": "Services"
+    },
+    "projetos": {
+      "pt-PT": "Projetos",
+      "en": "Projects"
+    },
+    "atelier": {
+      "pt-PT": "Atelier",
+      "en": "Studio"
+    },
+    "contactos": {
+      "pt-PT": "Contactos",
+      "en": "Contact"
+    },
+    "falar-sobre-o-projeto": {
+      "pt-PT": "Falar sobre o projeto",
+      "en": "Discuss your project"
+    },
+    "abrir-menu": {
+      "pt-PT": "Abrir Menu",
+      "en": "Open menu"
+    },
+    "forma-norte-porto": {
+      "pt-PT": "Forma Norte — Porto",
+      "en": "Forma Norte — Porto"
+    },
+    "geral-formanorte-pt": {
+      "pt-PT": "geral@formanorte.pt",
+      "en": "geral@formanorte.pt"
+    },
+    "o-atelier-proposito": {
+      "pt-PT": "O Atelier / Propósito",
+      "en": "The Studio / Purpose"
+    },
+    "rigor-tecnico-sofisticacao-criativa": {
+      "pt-PT": "Rigor técnico, sofisticação criativa.",
+      "en": "Technical precision, creative sophistication."
+    },
+    "fundado-no-porto-a-forma-norte-nasceu": {
+      "pt-PT": "Fundado no Porto, a Forma Norte nasceu da necessidade de unir a sensibilidade artística da arquitetura de autor à solidez de engenharia na construção de moradias e remodelações premium no Norte de Portugal.",
+      "en": "Founded in Porto, Forma Norte brings the creative sensibility of architectural design together with the engineering expertise needed to build and renovate high-end homes in Northern Portugal."
+    },
+    "uma-equipa-integrada-para-eliminar-friccao": {
+      "pt-PT": "Uma equipa integrada para eliminar fricção.",
+      "en": "One team from design to delivery."
+    },
+    "tradicionalmente-a-concecao-de-uma-moradia-esta": {
+      "pt-PT": "Tradicionalmente, a conceção de uma moradia está desligada da sua execução, o que origina discussões entre arquitetos, engenheiros e subempreiteiros, resultando em desvios orçamentais e falhas nos acabamentos. Na Forma Norte, optámos por um caminho diferente.",
+      "en": "When home design and construction are handled separately, disputes between architects, engineers and subcontractors can lead to cost overruns and problems with finishes. Forma Norte takes a different approach."
+    },
+    "sob-o-mesmo-teto-reunimos-profissionais-de": {
+      "pt-PT": "Sob o mesmo teto, reunimos profissionais de planeamento, arquitetos licenciadores, engenheiros civis de direção de obra e designers de interiores. Esta proximidade diária garante que cada detalhe desenhado no papel seja perfeitamente exequível e financeiramente controlado desde a primeira linha de esquisso.",
+      "en": "We bring planners, architects, site engineers and interior designers together under one roof. Working together every day means each detail is buildable and costed from the first sketch."
+    },
+    "o-nosso-foco-e-a-arquitetura-intemporal": {
+      "pt-PT": "O nosso foco é a arquitetura intemporal que envelhece de forma nobre. Valorizamos materiais brutos e honestos de origem local, como os granitos do Minho, o xisto de Trás-os-Montes e madeiras florestadas sustentáveis portuguesas.",
+      "en": "Our focus is timeless architecture that ages well. We favour honest, locally sourced materials such as granite from Minho, schist from Trás-os-Montes and sustainably grown Portuguese timber."
+    },
+    "interior-do-nosso-atelier-com-luz-natural": {
+      "pt-PT": "Interior do nosso atelier com luz natural e materiais de amostra",
+      "en": "Interior of our studio with natural light and material samples"
+    },
+    "manifesto": {
+      "pt-PT": "Manifesto",
+      "en": "Manifesto"
+    },
+    "valores-nucleares": {
+      "pt-PT": "Valores Nucleares",
+      "en": "Core values"
+    },
+    "como-pensamos-e-executamos": {
+      "pt-PT": "Como pensamos e executamos.",
+      "en": "How we think and work."
+    },
+    "tres-pilares-fundamentais-regem-a-nossa-atividade": {
+      "pt-PT": "Três pilares fundamentais regem a nossa atividade diária, desde a primeira reunião de descoberta até à entrega das chaves da moradia.",
+      "en": "Three principles guide our work, from the first conversation to handing over the keys."
+    },
+    "rigor-tecnico": {
+      "pt-PT": "Rigor Técnico",
+      "en": "Technical precision"
+    },
+    "nao-admitimos-improvisacao-em-obra-desenvolvemos-projetos": {
+      "pt-PT": "Não admitimos improvisação em obra. Desenvolvemos projetos de execução exaustivos com detalhe ao milímetro, prevenindo atrasos ou retificações de última hora no terreno.",
+      "en": "We plan thoroughly to avoid improvisation on site. Our detailed construction drawings help prevent delays and last-minute corrections."
+    },
+    "verdade-material": {
+      "pt-PT": "Verdade Material",
+      "en": "Honest materials"
+    },
+    "privilegiamos-materiais-autenticos-que-adquirem-patina-com": {
+      "pt-PT": "Privilegiamos materiais autênticos que adquirem pátina com o tempo. Evitamos imitações ou plásticos, focando no betão cru, na pedra natural, no ferro e na madeira maciça.",
+      "en": "We choose authentic materials that develop a patina over time. We favour raw concrete, natural stone, iron and solid wood over imitations and plastics."
+    },
+    "proximidade-humana": {
+      "pt-PT": "Proximidade Humana",
+      "en": "Personal service"
+    },
+    "construir-uma-casa-e-uma-viagem-pessoal": {
+      "pt-PT": "Construir uma casa é uma viagem pessoal. Mantemos um canal de comunicação aberto, direto e transparente, fornecendo relatórios semanais detalhados e total clareza financeira.",
+      "en": "Building a home is a personal journey. We stay in direct contact, with detailed weekly reports and clear financial information."
+    },
+    "equipa": {
+      "pt-PT": "Equipa",
+      "en": "Team"
+    },
+    "as-mentes-por-tras-do-projeto": {
+      "pt-PT": "As Mentes por Trás do Projeto",
+      "en": "The people behind the work"
+    },
+    "especialistas-dedicados-a-cada-fase": {
+      "pt-PT": "Especialistas dedicados a cada fase.",
+      "en": "Specialists dedicated to each stage."
+    },
+    "a-forma-norte-e-constituida-por-uma": {
+      "pt-PT": "A Forma Norte é constituída por uma equipa multidisciplinar de arquitetura, engenharia e design de interiores com larga experiência no mercado residencial premium.",
+      "en": "Forma Norte is a multidisciplinary team of architects, engineers and interior designers with extensive experience in high-end residential projects."
+    },
+    "ana-silva-arquiteta-fundadora": {
+      "pt-PT": "Ana Silva — Arquiteta Fundadora",
+      "en": "Ana Silva — Founding architect"
+    },
+    "ana-silva": {
+      "pt-PT": "Ana Silva",
+      "en": "Ana Silva"
+    },
+    "arquiteta-fundadora-diretora-criativa": {
+      "pt-PT": "Arquiteta Fundadora & Diretora Criativa",
+      "en": "Founding architect & creative director"
+    },
+    "tiago-santos-diretor-de-obra": {
+      "pt-PT": "Tiago Santos — Diretor de Obra",
+      "en": "Tiago Santos — Site director"
+    },
+    "tiago-santos": {
+      "pt-PT": "Tiago Santos",
+      "en": "Tiago Santos"
+    },
+    "engenheiro-civil-diretor-de-construcao": {
+      "pt-PT": "Engenheiro Civil & Diretor de Construção",
+      "en": "Civil engineer & construction director"
+    },
+    "claudia-rocha-designer-de-interiores": {
+      "pt-PT": "Cláudia Rocha — Designer de Interiores",
+      "en": "Cláudia Rocha — Interior designer"
+    },
+    "claudia-rocha": {
+      "pt-PT": "Cláudia Rocha",
+      "en": "Cláudia Rocha"
+    },
+    "designer-de-interiores-curadora": {
+      "pt-PT": "Designer de Interiores & Curadora",
+      "en": "Interior designer & curator"
+    },
+    "atendimento": {
+      "pt-PT": "Atendimento",
+      "en": "Appointments"
+    },
+    "quer-agendar-uma-visita-ao-nosso-atelier": {
+      "pt-PT": "Quer agendar uma visita ao nosso atelier?",
+      "en": "Would you like to visit our studio?"
+    },
+    "estamos-localizados-no-porto-e-teremos-todo": {
+      "pt-PT": "Estamos localizados no Porto e teremos todo o gosto em apresentar as nossas amostras de materiais e projetos anteriores.",
+      "en": "We're based in Porto and would be happy to show you our material samples and past projects."
+    },
+    "marcar-reuniao": {
+      "pt-PT": "Marcar Reunião",
+      "en": "Book a meeting"
+    },
+    "criamos-espacos-contemporaneos-funcionais-e-pensados-para": {
+      "pt-PT": "Criamos espaços contemporâneos, funcionais e pensados para durar. Arquitetura e construção de excelência no Norte de Portugal.",
+      "en": "We create contemporary, functional spaces built to last. Architecture and construction in Northern Portugal."
+    },
+    "navegacao": {
+      "pt-PT": "Navegação",
+      "en": "Navigation"
+    },
+    "construcao-de-moradias": {
+      "pt-PT": "Construção de Moradias",
+      "en": "Home construction"
+    },
+    "projetos-de-arquitetura": {
+      "pt-PT": "Projetos de Arquitetura",
+      "en": "Architectural design"
+    },
+    "remodelacao-premium": {
+      "pt-PT": "Remodelação Premium",
+      "en": "High-end renovations"
+    },
+    "design-de-interiores": {
+      "pt-PT": "Design de Interiores",
+      "en": "Interior design"
+    },
+    "acompanhamento-de-obra": {
+      "pt-PT": "Acompanhamento de Obra",
+      "en": "Site supervision"
+    },
+    "rua-de-santa-catarina-1024": {
+      "pt-PT": "Rua de Santa Catarina, 1024",
+      "en": "Rua de Santa Catarina, 1024"
+    },
+    "4000-447-porto-portugal": {
+      "pt-PT": "4000-447 Porto, Portugal",
+      "en": "4000-447 Porto, Portugal"
+    },
+    "copy-2026-forma-norte-todos-os-direitos": {
+      "pt-PT": "&copy; 2026 Forma Norte. Todos os direitos reservados. Projeto Premium.",
+      "en": "&copy; 2026 Forma Norte. All rights reserved. Premium project."
+    },
+    "politica-de-privacidade": {
+      "pt-PT": "Política de Privacidade",
+      "en": "Privacy policy"
+    },
+    "termos-de-utilizacao": {
+      "pt-PT": "Termos de Utilização",
+      "en": "Terms of use"
+    },
+    "entre-em-contacto-com-a-forma-norte": {
+      "pt-PT": "Entre em contacto com a Forma Norte. Agende uma reunião presencial no Porto ou peça uma análise preliminar de viabilidade para o seu projeto.",
+      "en": "Contact Forma Norte. Book an in-person meeting in Porto or request an initial feasibility assessment for your project."
+    },
+    "forma-norte-contactos-reunioes": {
+      "pt-PT": "Forma Norte — Contactos & Reuniões",
+      "en": "Forma Norte — Contact & Appointments"
+    },
+    "consulta-reuniao": {
+      "pt-PT": "Consulta / Reunião",
+      "en": "Consultation / Meeting"
+    },
+    "fale-connosco-sobre-a-sua-ideia": {
+      "pt-PT": "Fale connosco sobre a sua ideia.",
+      "en": "Tell us about your idea."
+    },
+    "nome-completo": {
+      "pt-PT": "Nome Completo *",
+      "en": "Full name *"
+    },
+    "ex-maria-vasconcelos": {
+      "pt-PT": "Ex: Maria Vasconcelos",
+      "en": "E.g. Maria Vasconcelos"
+    },
+    "por-favor-insira-o-seu-nome-completo": {
+      "pt-PT": "Por favor, insira o seu nome completo (mínimo 3 letras).",
+      "en": "Enter your full name (at least 3 letters)."
+    },
+    "endereco-de-email": {
+      "pt-PT": "Endereço de Email *",
+      "en": "Email address *"
+    },
+    "ex-maria-exemplo-pt": {
+      "pt-PT": "Ex: maria@exemplo.pt",
+      "en": "E.g. maria@exemplo.pt"
+    },
+    "por-favor-insira-um-email-valido": {
+      "pt-PT": "Por favor, insira um email válido.",
+      "en": "Enter a valid email address."
+    },
+    "telemovel-opcional": {
+      "pt-PT": "Telemóvel (Opcional)",
+      "en": "Mobile number (optional)"
+    },
+    "ex-912345678": {
+      "pt-PT": "Ex: 912345678",
+      "en": "E.g. 912345678"
+    },
+    "insira-um-numero-de-telemovel-portugues-valido": {
+      "pt-PT": "Insira um número de telemóvel português válido (9 dígitos).",
+      "en": "Enter a valid Portuguese mobile number (9 digits)."
+    },
+    "tipo-de-projeto": {
+      "pt-PT": "Tipo de Projeto *",
+      "en": "Project type *"
+    },
+    "selecione-uma-opcao": {
+      "pt-PT": "Selecione uma opção",
+      "en": "Select an option"
+    },
+    "arquitetura-de-raiz": {
+      "pt-PT": "Arquitetura de Raiz",
+      "en": "New-build architecture"
+    },
+    "construcao-de-moradia": {
+      "pt-PT": "Construção de Moradia",
+      "en": "Home construction"
+    },
+    "gestao-acompanhamento-de-obra": {
+      "pt-PT": "Gestão / Acompanhamento de Obra",
+      "en": "Construction management / site supervision"
+    },
+    "por-favor-selecione-uma-area-de-projeto": {
+      "pt-PT": "Por favor, selecione uma área de projeto.",
+      "en": "Select a project type."
+    },
+    "localizacao-da-obra": {
+      "pt-PT": "Localização da Obra *",
+      "en": "Site location *"
+    },
+    "ex-amarante-porto-braga": {
+      "pt-PT": "Ex: Amarante, Porto, Braga",
+      "en": "E.g. Amarante, Porto, Braga"
+    },
+    "por-favor-indique-a-localizacao-pretendida-para": {
+      "pt-PT": "Por favor, indique a localização pretendida para a obra.",
+      "en": "Enter the proposed site location."
+    },
+    "orcamento-estimado": {
+      "pt-PT": "Orçamento Estimado *",
+      "en": "Estimated budget *"
+    },
+    "selecione-um-intervalo": {
+      "pt-PT": "Selecione um intervalo",
+      "en": "Select a range"
+    },
+    "50-000-a-150-000": {
+      "pt-PT": "50.000 € a 150.000 €",
+      "en": "€50,000 to €150,000"
+    },
+    "150-000-a-300-000": {
+      "pt-PT": "150.000 € a 300.000 €",
+      "en": "€150,000 to €300,000"
+    },
+    "300-000-a-600-000": {
+      "pt-PT": "300.000 € a 600.000 €",
+      "en": "€300,000 to €600,000"
+    },
+    "mais-de-600-000": {
+      "pt-PT": "Mais de 600.000 €",
+      "en": "Over €600,000"
+    },
+    "por-favor-selecione-um-orcamento-estimado": {
+      "pt-PT": "Por favor, selecione um orçamento estimado.",
+      "en": "Select an estimated budget."
+    },
+    "descricao-do-projeto": {
+      "pt-PT": "Descrição do Projeto *",
+      "en": "Project description *"
+    },
+    "descreva-sucintamente-as-suas-ideias-numero-de": {
+      "pt-PT": "Descreva sucintamente as suas ideias, número de quartos pretendidos, características do terreno ou estado atual do imóvel...",
+      "en": "Briefly describe your ideas, the number of bedrooms, the site or the current state of the property…"
+    },
+    "a-sua-descricao-deve-ter-pelo-menos": {
+      "pt-PT": "A sua descrição deve ter pelo menos 10 caracteres.",
+      "en": "Your description must be at least 10 characters long."
+    },
+    "enviar-mensagem": {
+      "pt-PT": "Enviar Mensagem",
+      "en": "Send message"
+    },
+    "mensagem-submetida-na-demonstracao": {
+      "pt-PT": "Mensagem submetida na demonstração.",
+      "en": "Message submitted in the demo."
+    },
+    "obrigado-por-experimentar-o-formulario-num-site": {
+      "pt-PT": "Obrigado por experimentar o formulário. Num site em funcionamento, a equipa técnica analisaria o seu pedido e responderia no prazo de 48 horas úteis para agendar uma primeira reunião.",
+      "en": "Thank you for trying the contact form. In a live site, our technical team would review your enquiry and reply within 48 working hours to arrange an initial meeting."
+    },
+    "atelier-porto": {
+      "pt-PT": "Atelier Porto",
+      "en": "Porto studio"
+    },
+    "canais-diretos": {
+      "pt-PT": "Canais Diretos",
+      "en": "Direct contacts"
+    },
+    "telefone": {
+      "pt-PT": "Telefone:",
+      "en": "Phone:"
+    },
+    "geral": {
+      "pt-PT": "Geral:",
+      "en": "General enquiries:"
+    },
+    "carreiras": {
+      "pt-PT": "Carreiras:",
+      "en": "Careers:"
+    },
+    "carreiras-formanorte-pt": {
+      "pt-PT": "carreiras@formanorte.pt",
+      "en": "carreiras@formanorte.pt"
+    },
+    "horario-de-funcionamento": {
+      "pt-PT": "Horário de Funcionamento",
+      "en": "Opening hours"
+    },
+    "segunda-a-sexta-feira": {
+      "pt-PT": "Segunda a Sexta-feira",
+      "en": "Monday to Friday"
+    },
+    "09-00h-as-13-00h-14-30h": {
+      "pt-PT": "09:00h às 13:00h | 14:30h às 18:30h",
+      "en": "09:00–13:00 | 14:30–18:30"
+    },
+    "localizacao-do-atelier-forma-norte-no-porto": {
+      "pt-PT": "Localização do Atelier Forma Norte no Porto",
+      "en": "Location of the Forma Norte studio in Porto"
+    },
+    "forma-norte-atelier-de-arquitetura-construcao-premium": {
+      "pt-PT": "Forma Norte — Atelier de arquitetura, construção premium e remodelação contemporânea no Norte de Portugal. Projetamos espaços pensados para durar.",
+      "en": "Forma Norte — Architecture, high-end construction and contemporary renovation in Northern Portugal. We design spaces built to last."
+    },
+    "forma-norte-arquitetura-construcao-e-remodelacao-premium": {
+      "pt-PT": "Forma Norte — Arquitetura, Construção e Remodelação Premium",
+      "en": "Forma Norte — Architecture, Construction and High-End Renovation"
+    },
+    "porto-norte": {
+      "pt-PT": "— Porto & Norte",
+      "en": "— Porto & Northern Portugal"
+    },
+    "espacos-contemporaneos-pensados-para-durar": {
+      "pt-PT": "Espaços contemporâneos. Pensados para durar.",
+      "en": "Contemporary spaces. Built to last."
+    },
+    "somos-um-atelier-integrado-de-arquitetura-e": {
+      "pt-PT": "Somos um atelier integrado de arquitetura e construção. Criamos moradias e remodelações premium com rigor técnico, design sofisticado e acompanhamento completo.",
+      "en": "We are an integrated architecture and construction practice. We create and renovate high-end homes with technical precision, thoughtful design and support throughout."
+    },
+    "iniciar-projeto": {
+      "pt-PT": "Iniciar Projeto",
+      "en": "Start a project"
+    },
+    "ver-portfolio": {
+      "pt-PT": "Ver Portfólio",
+      "en": "View portfolio"
+    },
+    "fachada-exterior-de-moradia-contemporanea-em-betao": {
+      "pt-PT": "Fachada exterior de moradia contemporânea em betão e madeira",
+      "en": "Exterior of a contemporary concrete and timber home"
+    },
+    "forma-norte-copy-2026-41-1579-n": {
+      "pt-PT": "FORMA NORTE &copy; 2026 — 41.1579° N, 8.6291° W",
+      "en": "FORMA NORTE &copy; 2026 — 41.1579° N, 8.6291° W"
+    },
+    "abordagem": {
+      "pt-PT": "Abordagem",
+      "en": "Our approach"
+    },
+    "arquitetura-centrada-nas-pessoas-executada-com-precisao": {
+      "pt-PT": "Arquitetura centrada nas pessoas, executada com precisão.",
+      "en": "Architecture designed around people and built with precision."
+    },
+    "acreditamos-que-a-arquitetura-premium-resulta-da": {
+      "pt-PT": "Acreditamos que a arquitetura premium resulta da ligação indissociável entre a visão criativa e a mestria construtiva. Na Forma Norte, fundimos design sofisticado com conhecimento técnico no terreno.",
+      "en": "We bring creative vision and construction expertise together. At Forma Norte, design decisions draw on hands-on experience on site."
+    },
+    "um-bom-projeto-de-arquitetura-e-aquele": {
+      "pt-PT": "“Um bom projeto de arquitetura é aquele que responde silenciosamente às necessidades diárias de quem o habita, elevando a experiência do espaço através da luz e dos materiais.”",
+      "en": "“A good building quietly meets the daily needs of those who live in it, enriching their experience of space through light and materials.”"
+    },
+    "do-primeiro-traco-ao-fecho-da-porta": {
+      "pt-PT": "Do primeiro traço ao fecho da porta na entrega das chaves, assumimos a responsabilidade total. Evitamos desvios orçamentais e atrasos através de um planeamento rigoroso e de uma equipa interna multidisciplinar que comunica sem ruído.",
+      "en": "From the first drawing to handing over the keys, we take full responsibility. Careful planning and direct communication within our multidisciplinary team help prevent delays and cost overruns."
+    },
+    "focamo-nos-na-sustentabilidade-material-o-betao": {
+      "pt-PT": "Focamo-nos na sustentabilidade material: o betão estrutural, o xisto local, o carvalho natural e o vidro de alto desempenho são os elementos que utilizamos para criar espaços que envelhecem com nobreza e dignidade.",
+      "en": "We choose materials that age gracefully: structural concrete, local schist, natural oak and high-performance glazing."
+    },
+    "areas-de-atuacao": {
+      "pt-PT": "Áreas de Atuação",
+      "en": "What we do"
+    },
+    "servicos-integrados-do-conceito-a-obra": {
+      "pt-PT": "Serviços integrados do conceito à obra.",
+      "en": "Integrated services from concept to construction."
+    },
+    "proporcionamos-uma-solucao-chave-na-mao-para": {
+      "pt-PT": "Proporcionamos uma solução chave na mão para quem procura qualidade sem compromissos. Cada fase é coordenada pelo mesmo gestor de projeto.",
+      "en": "We provide a turnkey service for clients who value quality at every stage. The same project manager coordinates the entire process."
+    },
+    "arquitetura": {
+      "pt-PT": "Arquitetura",
+      "en": "Architecture"
+    },
+    "desenvolvimento-de-projetos-residenciais-contemporaneos-estudos-previos": {
+      "pt-PT": "Desenvolvimento de projetos residenciais contemporâneos. Estudos prévios, licenciamento camarário, projetos de execução e pormenorização minuciosa.",
+      "en": "Contemporary residential design, including preliminary studies, planning permission, construction drawings and detailed specifications."
+    },
+    "construcao-de-raiz-de-moradias-unifamiliares-premium": {
+      "pt-PT": "Construção de raiz de moradias unifamiliares premium. Garantimos rigor técnico na execução de estruturas complexas e nos acabamentos de alta qualidade.",
+      "en": "We build high-end detached homes from the ground up, with precise execution of complex structures and high-quality finishes."
+    },
+    "transformacao-completa-de-moradias-e-apartamentos-de": {
+      "pt-PT": "Transformação completa de moradias e apartamentos de grande escala. Reabilitação estrutural e adaptação de espaços antigos a padrões modernos de conforto.",
+      "en": "We transform large homes and apartments, updating the structure and adapting older spaces to modern standards of comfort."
+    },
+    "desenho-de-mobiliario-a-medida-selecao-de": {
+      "pt-PT": "Desenho de mobiliário à medida, seleção de materiais, curadoria de iluminação e peças que complementam e enriquecem a volumetria da arquitetura.",
+      "en": "Bespoke furniture, material selection, lighting and pieces that complement the architectural forms."
+    },
+    "gestao-e-acompanhamento": {
+      "pt-PT": "Gestão e Acompanhamento",
+      "en": "Management and supervision"
+    },
+    "fiscalizacao-constante-coordenacao-de-subempreiteiros-controlo-de": {
+      "pt-PT": "Fiscalização constante, coordenação de subempreiteiros, controlo de qualidade de materiais e gestão administrativa para total tranquilidade do cliente.",
+      "en": "Ongoing site inspections, subcontractor coordination, material quality checks and administrative support."
+    },
+    "projetos-recentes": {
+      "pt-PT": "Projetos Recentes",
+      "en": "Recent projects"
+    },
+    "obras-com-identidade-propria": {
+      "pt-PT": "Obras com identidade própria.",
+      "en": "Buildings with a character of their own."
+    },
+    "apresentamos-uma-selecao-de-projetos-que-ilustram": {
+      "pt-PT": "Apresentamos uma seleção de projetos que ilustram a nossa atenção ao detalhe e a capacidade de diálogo com a paisagem envolvente no Norte de Portugal.",
+      "en": "These projects show our attention to detail and how we work with the landscapes of Northern Portugal."
+    },
+    "casa-do-vale-em-amarante": {
+      "pt-PT": "Casa do Vale em Amarante",
+      "en": "Casa do Vale em Amarante"
+    },
+    "casa-do-vale": {
+      "pt-PT": "Casa do Vale",
+      "en": "Casa do Vale"
+    },
+    "amarante": {
+      "pt-PT": "Amarante",
+      "en": "Amarante"
+    },
+    "arquitetura-construcao": {
+      "pt-PT": "Arquitetura & Construção",
+      "en": "Architecture & Construction"
+    },
+    "apartamento-foz-no-porto": {
+      "pt-PT": "Apartamento Foz no Porto",
+      "en": "Apartamento Foz in Porto"
+    },
+    "apartamento-foz": {
+      "pt-PT": "Apartamento Foz",
+      "en": "Apartamento Foz"
+    },
+    "porto": {
+      "pt-PT": "Porto",
+      "en": "Porto"
+    },
+    "interiores-remodelacao": {
+      "pt-PT": "Interiores & Remodelação",
+      "en": "Interiors & Renovation"
+    },
+    "moradia-da-costa-em-esposende": {
+      "pt-PT": "Moradia da Costa em Esposende",
+      "en": "Moradia da Costa in Esposende"
+    },
+    "moradia-da-costa": {
+      "pt-PT": "Moradia da Costa",
+      "en": "Moradia da Costa"
+    },
+    "esposende": {
+      "pt-PT": "Esposende",
+      "en": "Esposende"
+    },
+    "construcao-de-raiz": {
+      "pt-PT": "Construção de Raiz",
+      "en": "New build"
+    },
+    "pavilhao-do-lago-em-braga": {
+      "pt-PT": "Pavilhão do Lago em Braga",
+      "en": "Pavilhão do Lago in Braga"
+    },
+    "pavilhao-do-lago": {
+      "pt-PT": "Pavilhão do Lago",
+      "en": "Pavilhão do Lago"
+    },
+    "braga": {
+      "pt-PT": "Braga",
+      "en": "Braga"
+    },
+    "arquitetura-efemera": {
+      "pt-PT": "Arquitetura Efémera",
+      "en": "Temporary architecture"
+    },
+    "caminho": {
+      "pt-PT": "Caminho",
+      "en": "Our process"
+    },
+    "um-metodo-estruturado-e-transparente": {
+      "pt-PT": "Um método estruturado e transparente.",
+      "en": "A structured, transparent method."
+    },
+    "o-sucesso-de-uma-obra-de-arte": {
+      "pt-PT": "O sucesso de uma obra de arte arquitetónica reside no rigor do processo. Dividimos o desenvolvimento em cinco fases transparentes para controlo de qualidade permanente.",
+      "en": "Good architecture depends on a rigorous process. We work in five clear stages to track quality from start to finish."
+    },
+    "descoberta": {
+      "pt-PT": "Descoberta",
+      "en": "Discovery"
+    },
+    "analise-do-terreno-ou-imovel-estudo-de": {
+      "pt-PT": "Análise do terreno ou imóvel, estudo de condicionantes legais, alinhamento de expectativas e elaboração do orçamento base estimado.",
+      "en": "We assess the site or property, review legal constraints, align expectations and prepare a preliminary budget."
+    },
+    "conceito": {
+      "pt-PT": "Conceito",
+      "en": "Concept"
+    },
+    "criacao-da-linguagem-arquitetonica-volumetria-tridimensional-e": {
+      "pt-PT": "Criação da linguagem arquitetónica, volumetria tridimensional e primeiras maquetes digitais para visualização da luz e distribuição espacial.",
+      "en": "We develop the architectural language, three-dimensional forms and early digital models to explore light and layout."
+    },
+    "projeto": {
+      "pt-PT": "Projeto",
+      "en": "Design"
+    },
+    "licenciamento-camarario-coordenacao-das-engenharias-escolha-detalhada": {
+      "pt-PT": "Licenciamento camarário, coordenação das engenharias, escolha detalhada de acabamentos e elaboração do caderno de encargos da construção.",
+      "en": "We manage planning permission, coordinate engineering, select finishes and prepare the construction specifications."
+    },
+    "obra": {
+      "pt-PT": "Obra",
+      "en": "Construction"
+    },
+    "inicio-dos-trabalhos-com-equipa-tecnica-interna": {
+      "pt-PT": "Início dos trabalhos com equipa técnica interna dedicada. Reuniões de obra semanais e envio de relatórios de progresso fotográficos.",
+      "en": "Our dedicated in-house team starts work. We hold weekly site meetings and send photographic progress reports."
+    },
+    "entrega": {
+      "pt-PT": "Entrega",
+      "en": "Handover"
+    },
+    "limpeza-profunda-pos-obra-testes-funcionais-de": {
+      "pt-PT": "Limpeza profunda pós-obra, testes funcionais de todas as infraestruturas, certificações e entrega formal das chaves com manual do utilizador.",
+      "en": "We clean the site, test the systems, obtain certifications and formally hand over the keys and user manual."
+    },
+    "06-confianca": {
+      "pt-PT": "06 / Confiança",
+      "en": "06 / Trust"
+    },
+    "escolher-a-forma-norte-permitiu-nos-viver": {
+      "pt-PT": "“Escolher a Forma Norte permitiu-nos viver todo o processo de construção da nossa casa sem a ansiedade habitual. O facto de coordenarem o projeto e a obra garantiu que a pormenorização planeada no papel fosse exatamente o que foi executado na moradia.”",
+      "en": "“Choosing Forma Norte took the usual anxiety out of building our home. Having them coordinate design and construction meant that the details on paper were exactly what we saw in the finished house.”"
+    },
+    "maria-e-joao-vasconcelos": {
+      "pt-PT": "Maria e João Vasconcelos",
+      "en": "Maria e João Vasconcelos"
+    },
+    "proprietarios-da-casa-do-vale-amarante": {
+      "pt-PT": "Proprietários da Casa do Vale, Amarante",
+      "en": "Owners of Casa do Vale, Amarante"
+    },
+    "anos-de-percurso": {
+      "pt-PT": "Anos de Percurso",
+      "en": "Years of experience"
+    },
+    "obras-concluidas": {
+      "pt-PT": "Obras Concluídas",
+      "en": "Completed projects"
+    },
+    "distritos-no-norte": {
+      "pt-PT": "Distritos no Norte",
+      "en": "Districts in Northern Portugal"
+    },
+    "rigor-de-prazo": {
+      "pt-PT": "Rigor de Prazo",
+      "en": "On-time delivery"
+    },
+    "07-proximo-passo": {
+      "pt-PT": "07 / Próximo Passo",
+      "en": "07 / Next step"
+    },
+    "pronto-para-dar-forma-a-sua-visao": {
+      "pt-PT": "Pronto para dar forma à sua visão?",
+      "en": "Ready to give shape to your vision?"
+    },
+    "agende-uma-reuniao-inicial-de-diagnostico-sem": {
+      "pt-PT": "Agende uma reunião inicial de diagnóstico sem compromisso no nosso atelier no Porto ou em videoconferência.",
+      "en": "Book a no-obligation introductory meeting at our Porto studio or by video call."
+    },
+    "desenhar-o-seu-espaco": {
+      "pt-PT": "Desenhar o seu espaço",
+      "en": "Design your space"
+    },
+    "estudo-de-caso-da-casa-do-vale": {
+      "pt-PT": "Estudo de caso da Casa do Vale em Amarante. Uma moradia premium em betão e carvalho que dialoga com o declive da paisagem. Projetado pela Forma Norte.",
+      "en": "A case study of Casa do Vale in Amarante, a high-end concrete and oak home shaped by the sloping landscape. Designed by Forma Norte."
+    },
+    "forma-norte-casa-do-vale-amarante": {
+      "pt-PT": "Forma Norte — Casa do Vale, Amarante",
+      "en": "Forma Norte — Casa do Vale, Amarante"
+    },
+    "caso-de-estudo-residencial": {
+      "pt-PT": "Caso de Estudo / Residencial",
+      "en": "Case study / Residential"
+    },
+    "ancorada-na-encosta-verde-de-amarante-a": {
+      "pt-PT": "Ancorada na encosta verde de Amarante, a Casa do Vale é um manifesto sobre a fusão entre betão arquitetónico à vista, madeira de carvalho e a paisagem natural do Norte.",
+      "en": "Set into a green hillside in Amarante, Casa do Vale combines exposed architectural concrete, oak and the natural landscape of Northern Portugal."
+    },
+    "localizacao": {
+      "pt-PT": "Localização",
+      "en": "Location"
+    },
+    "amarante-portugal": {
+      "pt-PT": "Amarante, Portugal",
+      "en": "Amarante, Portugal"
+    },
+    "ano": {
+      "pt-PT": "Ano",
+      "en": "Year"
+    },
+    "area": {
+      "pt-PT": "Área",
+      "en": "Area"
+    },
+    "340-m2": {
+      "pt-PT": "340 m²",
+      "en": "340 m²"
+    },
+    "tipologia": {
+      "pt-PT": "Tipologia",
+      "en": "Property type"
+    },
+    "moradia-t3": {
+      "pt-PT": "Moradia T3",
+      "en": "Three-bedroom house"
+    },
+    "arquitetura-obra": {
+      "pt-PT": "Arquitetura & Obra",
+      "en": "Architecture & Construction"
+    },
+    "o-desafio": {
+      "pt-PT": "O Desafio",
+      "en": "The challenge"
+    },
+    "integrar-volumes-numa-encosta-acentuada-com-28": {
+      "pt-PT": "Integrar volumes numa encosta acentuada com 28% de declive.",
+      "en": "Fit the building into a steep, 28% slope."
+    },
+    "o-lote-apresentava-uma-topografia-complexa-com": {
+      "pt-PT": "O lote apresentava uma topografia complexa, com uma inclinação acentuada virada a norte e vistas deslumbrantes sobre o vale do rio Tâmega. O principal desafio residia em implantar uma moradia de grande volumetria sem provocar um impacto visual agressivo na paisagem natural, garantindo simultaneamente uma exposição solar ideal (sul) nas áreas de convívio principais da moradia.",
+      "en": "The plot sloped steeply northwards, with views over the Tâmega river valley. The main challenge was to fit a large home into the landscape without overwhelming it, while giving the principal living spaces southern exposure."
+    },
+    "adicionalmente-o-cliente-exigia-privacidade-total-em": {
+      "pt-PT": "Adicionalmente, o cliente exigia privacidade total em relação à via pública superior, e uma barreira acústica eficaz contra ventos fortes característicos da encosta serrana no inverno.",
+      "en": "The owners also wanted complete privacy from the road above and effective acoustic protection from the strong winter winds on the hillside."
+    },
+    "a-solucao": {
+      "pt-PT": "A Solução",
+      "en": "The solution"
+    },
+    "dois-volumes-horizontais-desencontrados-e-um-patio": {
+      "pt-PT": "Dois volumes horizontais desencontrados e um pátio de luz.",
+      "en": "Two offset horizontal volumes and a light court."
+    },
+    "propusemos-uma-composicao-de-dois-volumes-sobrepostos": {
+      "pt-PT": "Propusemos uma composição de dois volumes sobrepostos e ligeiramente desencontrados, parcialmente semienterrados na encosta. O volume superior, revestido com ripado vertical de carvalho tratado, flutua sobre uma base sólida de betão texturado que alberga a zona social da moradia.",
+      "en": "We designed two stacked, slightly offset volumes, partly embedded in the slope. The upper volume, clad in vertical treated oak slats, sits over a solid textured concrete base containing the living areas."
+    },
+    "desenhamos-um-patio-interior-a-sul-recortando": {
+      "pt-PT": "Desenhámos um pátio interior a sul, recortando a encosta. Este pátio atua como um recetáculo de luz solar direta que ilumina a moradia a partir das traseiras. Grandes vãos de vidro minimalistas abrem-se na fachada norte para emoldurar o vale como uma pintura viva em constante mutação ao longo das estações do ano.",
+      "en": "We carved a south-facing courtyard into the hillside to bring direct sunlight into the rear of the house. Large, minimal windows on the north façade frame the valley as it changes with the seasons."
+    },
+    "vista-geral-exterior-da-casa-do-vale": {
+      "pt-PT": "Vista geral exterior da Casa do Vale ao anoitecer",
+      "en": "Exterior view of Casa do Vale at dusk"
+    },
+    "pormenor-da-transicao-de-materiais-na-sala": {
+      "pt-PT": "Pormenor da transição de materiais na sala de estar",
+      "en": "Detail of the transition between materials in the living room"
+    },
+    "cozinha-premium-aberta-para-o-patio-de": {
+      "pt-PT": "Cozinha premium aberta para o pátio de luz a sul",
+      "en": "High-end kitchen opening onto the south-facing light court"
+    },
+    "detalhe-do-betao-com-veios-de-madeira": {
+      "pt-PT": "Detalhe do betão com veios de madeira sob luz natural",
+      "en": "Wood-grain concrete detail in natural light"
+    },
+    "espelho-de-agua-exterior-no-patio-da": {
+      "pt-PT": "Espelho de água exterior no pátio da Casa do Vale",
+      "en": "Reflecting pool in the Casa do Vale courtyard"
+    },
+    "materialidade": {
+      "pt-PT": "Materialidade",
+      "en": "Materials"
+    },
+    "tectonica-texturas": {
+      "pt-PT": "Tectónica & Texturas",
+      "en": "Structure & Textures"
+    },
+    "materiais-nobres-em-estado-puro": {
+      "pt-PT": "Materiais nobres em estado puro.",
+      "en": "Natural materials in their purest form."
+    },
+    "o-rigor-da-construcao-reflete-se-na": {
+      "pt-PT": "O rigor da construção reflete-se na escolha de uma paleta de materiais honestos e resistentes, que envelhecem com dignidade sob as condições climáticas do Norte.",
+      "en": "The quality of construction is reflected in a palette of honest, durable materials that age well in the northern climate."
+    },
+    "betao-arquitetonico": {
+      "pt-PT": "Betão Arquitetónico",
+      "en": "Architectural concrete"
+    },
+    "betao-estrutural-moldado-no-local-com-cofragem": {
+      "pt-PT": "Betão estrutural moldado no local com cofragem de tábuas de pinho escovado. O resultado é uma superfície texturada que absorve e reflete as sombras da vegetação circundante.",
+      "en": "Structural concrete cast in place against brushed pine boards. The textured surface catches and reflects shadows from the surrounding vegetation."
+    },
+    "carvalho-natural": {
+      "pt-PT": "Carvalho Natural",
+      "en": "Natural oak"
+    },
+    "madeira-de-carvalho-europeu-com-tratamento-de": {
+      "pt-PT": "Madeira de carvalho europeu com tratamento de óleos ecológicos de base aquosa. Aplicado nos pavimentos interiores e em painéis verticais de revestimento de paredes.",
+      "en": "European oak treated with ecological water-based oils. Used for interior floors and vertical wall panelling."
+    },
+    "vidro-minimalista": {
+      "pt-PT": "Vidro Minimalista",
+      "en": "Minimal glazing"
+    },
+    "caixilharia-com-perfil-de-aluminio-anodizado-escuro": {
+      "pt-PT": "Caixilharia com perfil de alumínio anodizado escuro oculto nas paredes e tetos. Vidros duplos com câmara de árgon e tratamento de baixa emissividade térmica.",
+      "en": "Dark anodised aluminium frames concealed in the walls and ceilings. The double glazing has an argon-filled cavity and low-emissivity coating."
+    },
+    "resultados": {
+      "pt-PT": "Resultados",
+      "en": "Results"
+    },
+    "desempenho-e-conforto-termico-excecionais": {
+      "pt-PT": "Desempenho e Conforto Térmico Excecionais",
+      "en": "Exceptional energy performance and thermal comfort"
+    },
+    "a-casa-do-vale-obteve-a-classificacao": {
+      "pt-PT": "A Casa do Vale obteve a classificação de desempenho energético **A+**, consumindo cerca de 80% menos energia para climatização do que a média das moradias portuguesas tradicionais da mesma dimensão. O isolamento acústico interior reduziu o ruído exterior de ventos e estrada para menos de **25 dB**, criando uma atmosfera interior de profundo silêncio e repouso.",
+      "en": "Casa do Vale achieved an A+ energy rating and uses around 80% less energy for heating and cooling than the average traditional Portuguese home of the same size. Acoustic insulation reduced wind and road noise indoors to under 25 dB, making the house exceptionally quiet."
+    },
+    "a": {
+      "pt-PT": "A+",
+      "en": "A+"
+    },
+    "eficiencia": {
+      "pt-PT": "Eficiência",
+      "en": "Efficiency"
+    },
+    "lt-25db": {
+      "pt-PT": "&lt; 25dB",
+      "en": "&lt; 25dB"
+    },
+    "silencio": {
+      "pt-PT": "Silêncio",
+      "en": "Quiet"
+    },
+    "proximo-caso-de-estudo": {
+      "pt-PT": "Próximo Caso de Estudo",
+      "en": "Next case study"
+    },
+    "apartamento-foz-porto": {
+      "pt-PT": "Apartamento Foz — Porto",
+      "en": "Apartamento Foz — Porto"
+    },
+    "explore-o-portfolio-da-forma-norte-projetos": {
+      "pt-PT": "Explore o portfólio da Forma Norte. Projetos de moradias contemporâneas, reabilitações premium e design de interiores no Norte de Portugal.",
+      "en": "Explore Forma Norte's portfolio of contemporary homes, high-end renovations and interior design in Northern Portugal."
+    },
+    "forma-norte-portfolio-de-projetos": {
+      "pt-PT": "Forma Norte — Portfólio de Projetos",
+      "en": "Forma Norte — Project Portfolio"
+    },
+    "portfolio-identidade": {
+      "pt-PT": "Portfólio / Identidade",
+      "en": "Portfolio / Identity"
+    },
+    "obras-de-autor-e-rigor-de-execucao": {
+      "pt-PT": "Obras de autor e rigor de execução.",
+      "en": "Distinctive designs, precisely built."
+    },
+    "consulte-a-nossa-selecao-de-projetos-residenciais": {
+      "pt-PT": "Consulte a nossa seleção de projetos residenciais, corporativos e remodelações de grande escala. Cada obra espelha a nossa dedicação à integridade dos materiais e à integração delicada na topografia e na paisagem local.",
+      "en": "Browse our residential, commercial and large-scale renovation projects. Each reflects our commitment to authentic materials and careful integration with the local terrain and landscape."
+    },
+    "todos-os-projetos": {
+      "pt-PT": "Todos os Projetos",
+      "en": "All projects"
+    },
+    "construcao": {
+      "pt-PT": "Construção",
+      "en": "Construction"
+    },
+    "remodelacao": {
+      "pt-PT": "Remodelação",
+      "en": "Renovation"
+    },
+    "interiores": {
+      "pt-PT": "Interiores",
+      "en": "Interiors"
+    },
+    "remodelacao-interiores": {
+      "pt-PT": "Remodelação & Interiores",
+      "en": "Renovation & Interiors"
+    },
+    "escritorio-monolitico-em-guimaraes": {
+      "pt-PT": "Escritório Monolítico em Guimarães",
+      "en": "Escritório Monolítico in Guimarães"
+    },
+    "escritorio-monolitico": {
+      "pt-PT": "Escritório Monolítico",
+      "en": "Escritório Monolítico"
+    },
+    "guimaraes": {
+      "pt-PT": "Guimarães",
+      "en": "Guimarães"
+    },
+    "celeiro-ponte-de-lima": {
+      "pt-PT": "Celeiro Ponte de Lima",
+      "en": "Celeiro Ponte de Lima"
+    },
+    "ponte-de-lima": {
+      "pt-PT": "Ponte de Lima",
+      "en": "Ponte de Lima"
+    },
+    "casa-de-xisto-em-arouca": {
+      "pt-PT": "Casa de Xisto em Arouca",
+      "en": "Casa de Xisto in Arouca"
+    },
+    "casa-de-xisto": {
+      "pt-PT": "Casa de Xisto",
+      "en": "Casa de Xisto"
+    },
+    "arouca": {
+      "pt-PT": "Arouca",
+      "en": "Arouca"
+    },
+    "moradia-sobre-a-rocha-em-viana-do": {
+      "pt-PT": "Moradia sobre a Rocha em Viana do Castelo",
+      "en": "Moradia da Rocha in Viana do Castelo"
+    },
+    "moradia-da-rocha": {
+      "pt-PT": "Moradia da Rocha",
+      "en": "Moradia da Rocha"
+    },
+    "viana-do-castelo": {
+      "pt-PT": "Viana do Castelo",
+      "en": "Viana do Castelo"
+    },
+    "projetar": {
+      "pt-PT": "Projetar",
+      "en": "Planning"
+    },
+    "quer-iniciar-o-planeamento-da-sua-moradia": {
+      "pt-PT": "Quer iniciar o planeamento da sua moradia?",
+      "en": "Ready to start planning your home?"
+    },
+    "agende-uma-analise-previa-e-estudo-de": {
+      "pt-PT": "Agende uma análise prévia e estudo de viabilidade técnica connosco.",
+      "en": "Book an initial review and technical feasibility study with us."
+    },
+    "falar-com-a-equipa": {
+      "pt-PT": "Falar com a Equipa",
+      "en": "Talk to the team"
+    },
+    "saiba-como-construimos-moradias-unifamiliares-premium-de": {
+      "pt-PT": "Saiba como construímos moradias unifamiliares premium de raiz no Norte de Portugal. Rigor técnico em betão armado e acabamentos contemporâneos de excelência.",
+      "en": "See how we build high-end detached homes from the ground up in Northern Portugal, with precision in reinforced concrete and contemporary finishes."
+    },
+    "forma-norte-construcao-de-moradias-premium": {
+      "pt-PT": "Forma Norte — Construção de Moradias Premium",
+      "en": "Forma Norte — High-End Home Construction"
+    },
+    "servico-moradias": {
+      "pt-PT": "Serviço / Moradias",
+      "en": "Service / Homes"
+    },
+    "construcao-de-moradias-premium": {
+      "pt-PT": "Construção de Moradias Premium",
+      "en": "High-end home construction"
+    },
+    "materializamos-projetos-de-arquitetura-de-alta-complexidade": {
+      "pt-PT": "Materializamos projetos de arquitetura de alta complexidade em estruturas residenciais intemporais. Construímos com equipas técnicas próprias, assegurando controlo cirúrgico da qualidade em cada junta de betão e no alinhamento de cada perfil de madeira.",
+      "en": "We turn complex architectural designs into timeless homes. Our own team controls the quality of every concrete joint and the alignment of every timber profile."
+    },
+    "uma-obra-limpa-rigorosa-e-planeada-ao": {
+      "pt-PT": "Uma obra limpa, rigorosa e planeada ao milímetro.",
+      "en": "A tidy, precise build planned down to the millimetre."
+    },
+    "para-nos-construir-uma-moradia-premium-de": {
+      "pt-PT": "Para nós, construir uma moradia premium de raiz é um exercício de rigor e fidelidade técnica. Executamos obras de arquitetura de autor contemporânea, assegurando que soluções sofisticadas como cantos de vidro sem pilar, portas ocultas e betão texturado à vista sejam executadas de acordo com as melhores práticas de engenharia europeia.",
+      "en": "Building a high-end home from scratch requires precision and fidelity to the design. We build contemporary homes with features such as unsupported glazed corners, concealed doors and exposed textured concrete, following European engineering best practice."
+    },
+    "trabalhamos-de-perto-com-laboratorios-de-ensaio": {
+      "pt-PT": "Trabalhamos de perto com laboratórios de ensaio de betão e peritos acústicos para garantir que a moradia cumpre os mais exigentes critérios térmicos e de atenuação de ruído, transformando a moradia num oásis de tranquilidade.",
+      "en": "We work with concrete testing laboratories and acoustic specialists to meet demanding thermal and noise reduction standards and create a quiet home."
+    },
+    "garantias-do-servico": {
+      "pt-PT": "Garantias do Serviço",
+      "en": "Service commitments"
+    },
+    "responsabilidade-unica": {
+      "pt-PT": "Responsabilidade Única:",
+      "en": "Single point of responsibility:"
+    },
+    "coordenamos-projetos-e-obra": {
+      "pt-PT": "Coordenamos projetos e obra.",
+      "en": "We coordinate design and construction."
+    },
+    "materiais-nobres": {
+      "pt-PT": "Materiais Nobres:",
+      "en": "Quality materials:"
+    },
+    "pedra-betao-lavado-e-carvalho-natural": {
+      "pt-PT": "Pedra, betão lavado e carvalho natural.",
+      "en": "Stone, washed concrete and natural oak."
+    },
+    "eficiencia-certificada": {
+      "pt-PT": "Eficiência Certificada:",
+      "en": "Certified efficiency:"
+    },
+    "certificacao-energetica-classe-a-ou-a": {
+      "pt-PT": "Certificação energética Classe A ou A+.",
+      "en": "Class A or A+ energy certification."
+    },
+    "controlo-orcamental": {
+      "pt-PT": "Controlo Orçamental:",
+      "en": "Budget control:"
+    },
+    "desvio-contratual-garantido-em-0": {
+      "pt-PT": "Desvio contratual garantido em 0%.",
+      "en": "Guaranteed 0% variance from the contract."
+    },
+    "etapas": {
+      "pt-PT": "Etapas",
+      "en": "Stages"
+    },
+    "o-fluxo-da-obra": {
+      "pt-PT": "O Fluxo da Obra",
+      "en": "The construction process"
+    },
+    "como-transformamos-o-terreno-na-sua-futura": {
+      "pt-PT": "Como transformamos o terreno na sua futura moradia.",
+      "en": "How we turn your site into your future home."
+    },
+    "o-processo-de-construcao-de-raiz-de": {
+      "pt-PT": "O processo de construção de raiz de uma moradia Forma Norte é dividido em quatro fases técnicas fundamentais.",
+      "en": "A new Forma Norte home is built in four technical stages."
+    },
+    "fase-01": {
+      "pt-PT": "Fase 01",
+      "en": "Stage 01"
+    },
+    "preparacao-e-fundacao": {
+      "pt-PT": "Preparação e Fundação",
+      "en": "Preparation and foundations"
+    },
+    "iniciamos-com-a-vedacao-e-limpeza-cirurgica": {
+      "pt-PT": "Iniciamos com a vedação e limpeza cirúrgica do terreno, seguida das terraplanagens necessárias de acordo com as cotas do projeto. Prosseguimos para a escavação e execução das fundações (sapatas ou ensoleiramento geral) com isolamento asfáltico completo e drenagem periférica para erradicar qualquer possibilidade de humidade ascendente.",
+      "en": "We fence and clear the site, then complete earthworks to the design levels. We excavate and build the foundations, using footings or a raft slab, with full bituminous waterproofing and perimeter drainage to prevent rising damp."
+    },
+    "fase-02": {
+      "pt-PT": "Fase 02",
+      "en": "Stage 02"
+    },
+    "estrutura-e-envolvente": {
+      "pt-PT": "Estrutura e Envolvente",
+      "en": "Structure and envelope"
+    },
+    "erguemos-o-esqueleto-da-casa-somos-especialistas": {
+      "pt-PT": "Erguemos o esqueleto da casa. Somos especialistas em betão armado à vista com cofragem texturada (tábuas de madeira tradicional) ou betão liso arquitetónico. Finalizada a estrutura de pilares e lajes, procedemos à execução da alvenaria exterior em tijolo térmico e aplicação de isolamento exterior contínuo pelo método ETICS (capoto) de alta densidade.",
+      "en": "We build the structural frame using exposed reinforced concrete with textured board formwork or smooth architectural concrete. Once columns and slabs are in place, we build the external walls in thermal brick and apply high-density continuous external insulation (ETICS)."
+    },
+    "fase-03": {
+      "pt-PT": "Fase 03",
+      "en": "Stage 03"
+    },
+    "instalacoes-e-fecho": {
+      "pt-PT": "Instalações e Fecho",
+      "en": "Services and enclosure"
+    },
+    "procedemos-ao-fecho-da-moradia-com-caixilharia": {
+      "pt-PT": "Procedemos ao fecho da moradia com caixilharia de alumínio minimalista de rutura térmica e vidros duplos ou triplos laminados de controlo solar. Em paralelo, instalamos a infraestrutura embutida: pavimento radiante hidráulico, redes de água em multicamada isolada, eletricidade, domótica KNX de última geração e bomba de calor aerotérmica.",
+      "en": "We enclose the house with slim, thermally broken aluminium frames and double or triple laminated solar-control glazing. In parallel, we install hydronic underfloor heating, insulated multilayer water pipes, wiring, KNX home automation and an air-source heat pump."
+    },
+    "fase-04": {
+      "pt-PT": "Fase 04",
+      "en": "Stage 04"
+    },
+    "acabamentos-e-detalhe": {
+      "pt-PT": "Acabamentos e Detalhe",
+      "en": "Finishes and details"
+    },
+    "a-fase-mais-minuciosa-aplicacao-de-soalho": {
+      "pt-PT": "A fase mais minuciosa. Aplicação de soalho maciço de carvalho, assentamento de pedra natural recortada à medida nos banhos (mármores ou granitos escovados), carpintarias ocultas e pintura lavável mate de alta qualidade. Concluímos com arranjos exteriores, impermeabilização de terraços e testes de estanquidade e funcionamento.",
+      "en": "This is the most detailed stage: laying solid oak floors, fitting cut-to-size natural stone in the bathrooms, installing concealed joinery and applying high-quality washable matt paint. We finish with landscaping, terrace waterproofing and tests for leaks and correct operation."
+    },
+    "materiais": {
+      "pt-PT": "Materiais",
+      "en": "Materiais"
+    },
+    "inclusoes-de-base": {
+      "pt-PT": "Inclusões de Base",
+      "en": "Standard inclusions"
+    },
+    "padroes-premium-sem-custos-adicionais": {
+      "pt-PT": "Padrões premium sem custos adicionais.",
+      "en": "High standards included in the price."
+    },
+    "diferenciamo-nos-por-incluir-solucoes-tecnicas-de": {
+      "pt-PT": "Diferenciamo-nos por incluir soluções técnicas de elevada performance no nosso orçamento padrão. Não consideramos conforto térmico ou design minimalista como extras.",
+      "en": "Our standard quote includes high-performance systems for thermal comfort and minimal detailing."
+    },
+    "conforto-termico-avancado": {
+      "pt-PT": "Conforto Térmico Avançado",
+      "en": "Advanced thermal comfort"
+    },
+    "bomba-de-calor-de-alta-eficiencia-aliada": {
+      "pt-PT": "Bomba de calor de alta eficiência aliada a pavimento radiante hidráulico em toda a área habitável da casa para climatização radiante uniforme.",
+      "en": "A high-efficiency heat pump and hydronic underfloor heating provide even radiant warmth throughout the living spaces."
+    },
+    "caixilharia-minimalista": {
+      "pt-PT": "Caixilharia Minimalista",
+      "en": "Minimal window systems"
+    },
+    "sistemas-de-correr-minimalistas-com-perfil-oculto": {
+      "pt-PT": "Sistemas de correr minimalistas com perfil oculto no solo e na parede, permitindo transição contínua fluída entre o interior e os terraços exteriores.",
+      "en": "Sliding systems with tracks concealed in the floor and walls allow a seamless transition between the interior and terraces."
+    },
+    "domotica-de-seguranca": {
+      "pt-PT": "Domótica de Segurança",
+      "en": "Home automation and security"
+    },
+    "pre-instalacao-de-sistema-domotico-para-controlo": {
+      "pt-PT": "Pré-instalação de sistema domótico para controlo centralizado de iluminação, estores térmicos exteriores e videovigilância IP.",
+      "en": "Provision for centralised control of lighting, external thermal blinds and IP video surveillance."
+    },
+    "esclarecimento": {
+      "pt-PT": "Esclarecimento",
+      "en": "Questions"
+    },
+    "perguntas-frequentes": {
+      "pt-PT": "Perguntas Frequentes",
+      "en": "Frequently asked questions"
+    },
+    "se-tiver-duvidas-adicionais-sobre-prazos-legais": {
+      "pt-PT": "Se tiver dúvidas adicionais sobre prazos legais ou licenciamentos no Norte, não hesite em contactar-nos diretamente.",
+      "en": "Contact us if you have questions about statutory timelines or planning permission in Northern Portugal."
+    },
+    "quanto-tempo-demora-a-construcao-de-uma": {
+      "pt-PT": "Quanto tempo demora a construção de uma moradia de raiz?",
+      "en": "How long does it take to build a new home?"
+    },
+    "em-media-o-periodo-de-construcao-fisica": {
+      "pt-PT": "Em média, o período de construção física em obra situa-se entre os 14 e os 18 meses, dependendo da dimensão da habitação e da complexidade estrutural (ex: terrenos muito inclinados ou caves profundas). A este prazo deve somar-se o período de desenvolvimento de projetos e licenciamento camarário que pode demorar entre 6 a 12 meses dependendo do município (Porto, Amarante, Braga, etc.).",
+      "en": "Construction takes 14 to 18 months on average, depending on the size and structural complexity, such as steep sites or deep basements. Design and planning approval add 6 to 12 months, depending on the municipality."
+    },
+    "o-orcamento-apresentado-no-contrato-de-empreitada": {
+      "pt-PT": "O orçamento apresentado no contrato de empreitada pode sofrer desvios?",
+      "en": "Can the construction contract go over budget?"
+    },
+    "o-nosso-compromisso-e-de-desvio-financeiro": {
+      "pt-PT": "O nosso compromisso é de desvio financeiro zero. Desenvolvemos Projetos de Execução extremamente minuciosos e cadernos de encargos fechados antes de iniciar a obra. Qualquer alteração ao valor apenas ocorrerá se o cliente solicitar formalmente alterações de acabamentos ou trabalhos extra que não estavam previstos no projeto inicial.",
+      "en": "Our commitment is zero cost overrun. We prepare detailed construction drawings and agree the scope before work begins. The price changes only if the client formally requests different finishes or additional work outside the original scope."
+    },
+    "quem-trata-do-licenciamento-camarario-e-autorizacoes": {
+      "pt-PT": "Quem trata do licenciamento camarário e autorizações?",
+      "en": "Who handles planning and permits?"
+    },
+    "a-forma-norte-assume-toda-a-responsabilidade": {
+      "pt-PT": "A Forma Norte assume toda a responsabilidade administrativa e legal. Elaboramos todos os projetos de arquitetura e especialidades de engenharia, submetemos os processos nas plataformas camarárias respetivas (como o NoPaper no Porto), respondemos a eventuais audiências de esclarecimento e gerimos o processo até à obtenção do Alvará de Construção e, no final, da Licença de Utilização.",
+      "en": "Forma Norte takes responsibility for the legal and administrative process. We prepare the architecture and engineering submissions, file them on municipal platforms such as NoPaper in Porto, respond to requests for clarification and manage approvals through the building permit and final occupancy licence."
+    },
+    "posso-visitar-obras-que-estao-a-decorrer": {
+      "pt-PT": "Posso visitar obras que estão a decorrer antes de fechar contrato?",
+      "en": "Can I visit a site before signing a contract?"
+    },
+    "sim-consideramos-a-transparencia-um-fator-essencial": {
+      "pt-PT": "Sim. Consideramos a transparência um fator essencial de confiança. Mediante autorização prévia dos atuais proprietários, organizamos visitas guiadas com os nossos engenheiros de obra a construções que temos atualmente em curso no Norte para que possa analisar a qualidade da estrutura, das impermeabilizações e a organização do estaleiro.",
+      "en": "Yes. With the owners' permission, our site engineers can show you work in progress in Northern Portugal so you can assess the structure, waterproofing and site organisation."
+    },
+    "portfolio-contexto": {
+      "pt-PT": "Portfólio / Contexto",
+      "en": "Portfolio / Context"
+    },
+    "projeto-executado-com-este-servico": {
+      "pt-PT": "Projeto executado com este serviço",
+      "en": "A project delivered with this service"
+    },
+    "amarante-estrutura-em-betao-e-carvalho-natural": {
+      "pt-PT": "Amarante — Estrutura em betão e carvalho natural",
+      "en": "Amarante — Concrete structure and natural oak"
+    },
+    "ver-estudo-de-caso": {
+      "pt-PT": "Ver Estudo de Caso",
+      "en": "View case study"
+    },
+    "quer-construir-em-terreno-proprio-no-norte": {
+      "pt-PT": "Quer construir em terreno próprio no Norte?",
+      "en": "Want to build on your own land in Northern Portugal?"
+    },
+    "agende-uma-analise-de-viabilidade-construtiva-preliminar": {
+      "pt-PT": "Agende uma análise de viabilidade construtiva preliminar do seu lote com a nossa equipa de engenharia.",
+      "en": "Book an initial construction feasibility assessment for your plot with our engineering team."
+    },
+    "falar-com-arquiteto": {
+      "pt-PT": "Falar com Arquiteto",
+      "en": "Talk to an architect"
+    },
+    "servicos-integrados-de-arquitetura-construcao-premium-e": {
+      "pt-PT": "Serviços integrados de arquitetura, construção premium e design de interiores no Norte de Portugal. Do primeiro esquisso à entrega formal de chaves.",
+      "en": "Integrated architecture, high-end construction and interior design in Northern Portugal, from the first sketch to the handover of keys."
+    },
+    "forma-norte-areas-de-atuacao-servicos-premium": {
+      "pt-PT": "Forma Norte — Áreas de Atuação & Serviços Premium",
+      "en": "Forma Norte — Areas of Practice & High-End Services"
+    },
+    "servicos-rigor": {
+      "pt-PT": "Serviços / Rigor",
+      "en": "Services / Precision"
+    },
+    "o-que-fazemos-por-cada-projeto": {
+      "pt-PT": "O que fazemos por cada projeto.",
+      "en": "What we do for each project."
+    },
+    "oferecemos-uma-resposta-holistica-aos-desafios-construtivos": {
+      "pt-PT": "Oferecemos uma resposta holística aos desafios construtivos e espaciais. A nossa estrutura integrada elimina a barreira comum entre o projeto no papel e a execução na obra, assegurando fidelidade estética absoluta e controlo financeiro.",
+      "en": "Our integrated team takes care of design and construction under one roof. This keeps the work faithful to the design and gives us close control of costs."
+    },
+    "01-conceito": {
+      "pt-PT": "01 / Conceito",
+      "en": "01 / Concept"
+    },
+    "desenvolvemos-conceitos-arquitetonicos-com-foco-no-habitar": {
+      "pt-PT": "Desenvolvemos conceitos arquitetónicos com foco no habitar contemporâneo, no aproveitamento da luz natural e na integração harmónica com a topografia do terreno. Os nossos projetos residenciais combinam apelo estético intemporal com soluções passivas de eficiência energética.",
+      "en": "We design for contemporary living, natural light and a strong relationship with the terrain. Our residential work combines timeless design with passive strategies for energy efficiency."
+    },
+    "estudo-previo-e-modelos-3d": {
+      "pt-PT": "Estudo Prévio e Modelos 3D",
+      "en": "Preliminary studies and 3D models"
+    },
+    "projetos-de-licenciamento-camarario": {
+      "pt-PT": "Projetos de Licenciamento Camarário",
+      "en": "Planning applications"
+    },
+    "projeto-de-execucao-e-pormenorizacao": {
+      "pt-PT": "Projeto de Execução e Pormenorização",
+      "en": "Construction drawings and detailing"
+    },
+    "coordenacao-de-projetos-de-engenharia": {
+      "pt-PT": "Coordenação de Projetos de Engenharia",
+      "en": "Coordination of engineering designs"
+    },
+    "solicitar-consulta-arquitetura": {
+      "pt-PT": "Solicitar Consulta Arquitetura",
+      "en": "Request an architecture consultation"
+    },
+    "processo-de-desenho-e-mockups-em-atelier": {
+      "pt-PT": "Processo de desenho e mockups em atelier de arquitetura contemporânea",
+      "en": "Drawings and mock-ups in a contemporary architecture studio"
+    },
+    "02-estrutura": {
+      "pt-PT": "02 / Estrutura",
+      "en": "02 / Structure"
+    },
+    "construcao-de-moradias-de-raiz": {
+      "pt-PT": "Construção de Moradias de Raiz",
+      "en": "New-build homes"
+    },
+    "executamos-projetos-de-construcao-de-raiz-com": {
+      "pt-PT": "Executamos projetos de construção de raiz com foco no rigor estrutural e acabamentos premium. A nossa equipa domina sistemas de betão à vista, estruturas de madeira lamelada e caixilharias minimalistas de grande amplitude, assegurando um isolamento termo-acústico excecional.",
+      "en": "We build from the ground up with structural precision and high-quality finishes. Our team works with exposed concrete, laminated timber structures and wide-span minimal glazing for excellent thermal and acoustic insulation."
+    },
+    "preparacao-e-terraplanagens": {
+      "pt-PT": "Preparação e Terraplanagens",
+      "en": "Site preparation and earthworks"
+    },
+    "estruturas-complexas-de-betao-armado": {
+      "pt-PT": "Estruturas Complexas de Betão Armado",
+      "en": "Complex reinforced concrete structures"
+    },
+    "impermeabilizacoes-e-isolamentos-certificados": {
+      "pt-PT": "Impermeabilizações e Isolamentos Certificados",
+      "en": "Certified waterproofing and insulation"
+    },
+    "acabamentos-interiores-e-exteriores-de-luxo": {
+      "pt-PT": "Acabamentos Interiores e Exteriores de Luxo",
+      "en": "High-end interior and exterior finishes"
+    },
+    "saber-mais-sobre-construcao": {
+      "pt-PT": "Saber mais sobre Construção",
+      "en": "Learn more about construction"
+    },
+    "obra-de-construcao-contemporanea-com-betao-a": {
+      "pt-PT": "Obra de construção contemporânea com betão à vista",
+      "en": "Contemporary construction site with exposed concrete"
+    },
+    "03-renovacao": {
+      "pt-PT": "03 / Renovação",
+      "en": "03 / Renovation"
+    },
+    "reabilitamos-apartamentos-e-moradias-de-grande-escala": {
+      "pt-PT": "Reabilitamos apartamentos e moradias de grande escala, integrando infraestruturas modernas de climatização e domótica em edifícios preexistentes. Preservamos elementos históricos de valor (pedra original, tetos de gesso) em paralelo com o desenho de espaços fluídos.",
+      "en": "We renovate large apartments and houses, integrating modern climate control and home automation into existing buildings. We keep features such as original stone and plaster ceilings while redesigning spaces for easier movement."
+    },
+    "reorganizacao-de-layout-interior": {
+      "pt-PT": "Reorganização de Layout Interior",
+      "en": "Interior layout reconfiguration"
+    },
+    "reforco-e-alteracao-estrutural": {
+      "pt-PT": "Reforço e Alteração Estrutural",
+      "en": "Structural reinforcement and alterations"
+    },
+    "redes-de-agua-luz-e-climatizacao-embutidas": {
+      "pt-PT": "Redes de Água, Luz e Climatização Embutidas",
+      "en": "Concealed plumbing, electrical and climate systems"
+    },
+    "aplicacao-de-pedra-natural-e-madeiras-nobres": {
+      "pt-PT": "Aplicação de Pedra Natural e Madeiras Nobres",
+      "en": "Natural stone and fine timber finishes"
+    },
+    "agendar-visita-ao-imovel": {
+      "pt-PT": "Agendar Visita ao Imóvel",
+      "en": "Book a property visit"
+    },
+    "apartamento-moderno-em-processo-de-remodelacao-com": {
+      "pt-PT": "Apartamento moderno em processo de remodelação com vigas de metal e betão à vista",
+      "en": "Modern apartment under renovation with steel beams and exposed concrete"
+    },
+    "04-detalhe": {
+      "pt-PT": "04 / Detalhe",
+      "en": "04 / Detail"
+    },
+    "design-de-interiores-curadoria": {
+      "pt-PT": "Design de Interiores & Curadoria",
+      "en": "Interior design & curation"
+    },
+    "desenvolvemos-projetos-de-interiores-que-atuam-em": {
+      "pt-PT": "Desenvolvemos projetos de interiores que atuam em sinergia com os volumes arquitetónicos. Desenhamos carpintarias à medida (cozinhas, roupeiros, estantes) e selecionamos paletas cromáticas, texturas têxteis, revestimentos e iluminação técnica que acentuam a harmonia do espaço.",
+      "en": "We design interiors to complement the architecture. We create bespoke kitchens, wardrobes and shelving, then select colours, textiles, finishes and technical lighting that work together."
+    },
+    "projeto-luminotecnico-detalhado": {
+      "pt-PT": "Projeto Luminotécnico Detalhado",
+      "en": "Detailed lighting design"
+    },
+    "desenho-tecnico-de-carpintarias-personalizadas": {
+      "pt-PT": "Desenho Técnico de Carpintarias Personalizadas",
+      "en": "Technical drawings for bespoke joinery"
+    },
+    "curadoria-e-fornecimento-de-mobiliario": {
+      "pt-PT": "Curadoria e Fornecimento de Mobiliário",
+      "en": "Furniture selection and supply"
+    },
+    "modelacao-e-renderizacao-fotorrealista": {
+      "pt-PT": "Modelação e Renderização Fotorrealista",
+      "en": "Photorealistic modelling and rendering"
+    },
+    "solicitar-reuniao-de-design": {
+      "pt-PT": "Solicitar Reunião de Design",
+      "en": "Request a design meeting"
+    },
+    "cozinha-de-design-premium-com-linhas-direitas": {
+      "pt-PT": "Cozinha de design premium com linhas direitas e materiais naturais",
+      "en": "High-end kitchen with clean lines and natural materials"
+    },
+    "05-controlo": {
+      "pt-PT": "05 / Controlo",
+      "en": "05 / Oversight"
+    },
+    "acompanhamento-e-gestao-de-obra": {
+      "pt-PT": "Acompanhamento e Gestão de Obra",
+      "en": "Site supervision and construction management"
+    },
+    "garantimos-a-fiscalizacao-continua-dos-trabalhos-assegurando": {
+      "pt-PT": "Garantimos a fiscalização contínua dos trabalhos, assegurando a conformidade técnica com o projeto de execução e a gestão rigorosa de subempreiteiros. Controlamos semanalmente desvios financeiros e de cronograma, fornecendo paz de espírito total ao proprietário.",
+      "en": "We inspect ongoing work for compliance with construction drawings and manage subcontractors closely. Each week we track cost and schedule variances so owners know where things stand."
+    },
+    "emissao-de-relatorios-fotograficos-semanais": {
+      "pt-PT": "Emissão de Relatórios Fotográficos Semanais",
+      "en": "Weekly photographic reports"
+    },
+    "controlo-de-prazos-e-medicoes-fisicas": {
+      "pt-PT": "Controlo de Prazos e Medições Físicas",
+      "en": "Schedule tracking and on-site measurements"
+    },
+    "revisao-de-faturas-e-autos-de-medicao": {
+      "pt-PT": "Revisão de Faturas e Autos de Medição",
+      "en": "Review of invoices and measurement records"
+    },
+    "ensaio-e-rececao-provisoria-de-trabalhos": {
+      "pt-PT": "Ensaio e Receção Provisória de Trabalhos",
+      "en": "Testing and provisional acceptance of works"
+    },
+    "agendar-auditoria-tecnica": {
+      "pt-PT": "Agendar Auditoria Técnica",
+      "en": "Book a technical audit"
+    },
+    "arquiteto-ou-engenheiro-a-verificar-documentacao-em": {
+      "pt-PT": "Arquiteto ou Engenheiro a verificar documentação em cima de mesa na obra",
+      "en": "Architect or engineer reviewing documents at a table on site"
+    },
+    "proximo-passo": {
+      "pt-PT": "Próximo Passo",
+      "en": "Next step"
+    },
+    "vamos-construir-juntos-o-seu-refugio-contemporaneo": {
+      "pt-PT": "Vamos construir juntos o seu refúgio contemporâneo?",
+      "en": "Shall we build your contemporary retreat?"
+    },
+    "explique-nos-o-que-idealizou-e-nos": {
+      "pt-PT": "Explique-nos o que idealizou e nós guiamos todo o processo regulatório e operacional.",
+      "en": "Tell us what you have in mind and we'll guide you through approvals and construction."
+    }
+  },
+  "scripts": {
+    "assets/js/main.js": {
+      "sha256": "12f7ab4453b43f8e867643350d4302ecaa0c64b1ddea19e6cb1bae1c20a8db38",
+      "messages": {}
+    }
+  }
+}

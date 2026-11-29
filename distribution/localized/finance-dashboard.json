@@ -1,0 +1,624 @@
+{
+  "html": {
+    "balanco-finance-dashboard": {
+      "pt-PT": "Balanço | Finance Dashboard",
+      "en": "Balanço | Finance Dashboard"
+    },
+    "dashboard-de-financas-pessoais-ficticio-em-pt": {
+      "pt-PT": "Dashboard de finanças pessoais fictício em PT-PT: movimentos, evolução mensal, orçamento por categoria, pesquisa e exportação CSV local.",
+      "en": "A fictional personal finance dashboard: transactions, monthly trends, budgets by category, search and local CSV export."
+    },
+    "saltar-para-o-conteudo": {
+      "pt-PT": "Saltar para o conteúdo",
+      "en": "Skip to content"
+    },
+    "balanco-inicio": {
+      "pt-PT": "Balanço, início",
+      "en": "Balanço, home"
+    },
+    "b": {
+      "pt-PT": "B",
+      "en": "B"
+    },
+    "balanco": {
+      "pt-PT": "Balanço",
+      "en": "Balanço"
+    },
+    "dados-ficticios-para-demonstracao": {
+      "pt-PT": "Dados fictícios para demonstração",
+      "en": "Fictional demo data"
+    },
+    "adicionar-movimento": {
+      "pt-PT": "Adicionar movimento",
+      "en": "Add transaction"
+    },
+    "esta-demonstracao-precisa-de-javascript-ativo-para": {
+      "pt-PT": "Esta demonstração precisa de JavaScript ativo para calcular os valores.",
+      "en": "This demo needs JavaScript to calculate the figures."
+    },
+    "financas-pessoais-analise-mensal": {
+      "pt-PT": "Finanças pessoais · Análise mensal",
+      "en": "Personal finance · Monthly overview"
+    },
+    "quanto-entrou-quanto-saiu": {
+      "pt-PT": "Quanto entrou, quanto saiu",
+      "en": "What came in, what went out"
+    },
+    "e-o-que-sobrou": {
+      "pt-PT": "e o que sobrou.",
+      "en": "and what was left."
+    },
+    "escolher-mes": {
+      "pt-PT": "Escolher mês",
+      "en": "Choose a month"
+    },
+    "resumo-do-mes": {
+      "pt-PT": "Resumo do mês",
+      "en": "Monthly summary"
+    },
+    "saldo-do-mes": {
+      "pt-PT": "Saldo do mês",
+      "en": "Monthly balance"
+    },
+    "receitas": {
+      "pt-PT": "Receitas",
+      "en": "Income"
+    },
+    "despesas": {
+      "pt-PT": "Despesas",
+      "en": "Expenses"
+    },
+    "taxa-de-poupanca": {
+      "pt-PT": "Taxa de poupança",
+      "en": "Savings rate"
+    },
+    "evolucao": {
+      "pt-PT": "Evolução",
+      "en": "Trends"
+    },
+    "receitas-e-despesas-dos-ultimos-seis-meses": {
+      "pt-PT": "Receitas e despesas dos últimos seis meses",
+      "en": "Income and expenses for the last six months"
+    },
+    "legenda": {
+      "pt-PT": "Legenda",
+      "en": "Legend"
+    },
+    "por-baixo-de-cada-mes-esta-o": {
+      "pt-PT": "Por baixo de cada mês está o saldo. Passe o cursor sobre uma coluna para ver o valor.",
+      "en": "The balance appears below each month. Hover over a bar to see its value."
+    },
+    "ver-valores-em-tabela": {
+      "pt-PT": "Ver valores em tabela",
+      "en": "View figures in a table"
+    },
+    "receitas-despesas-e-saldo-por-mes": {
+      "pt-PT": "Receitas, despesas e saldo por mês",
+      "en": "Monthly income, expenses and balance"
+    },
+    "mes": {
+      "pt-PT": "Mês",
+      "en": "Month"
+    },
+    "saldo": {
+      "pt-PT": "Saldo",
+      "en": "Balance"
+    },
+    "orcamento-por-categoria": {
+      "pt-PT": "Orçamento por categoria",
+      "en": "Budget by category"
+    },
+    "movimentos": {
+      "pt-PT": "Movimentos",
+      "en": "Transactions"
+    },
+    "exportar-csv": {
+      "pt-PT": "Exportar CSV",
+      "en": "Export CSV"
+    },
+    "pesquisar": {
+      "pt-PT": "Pesquisar",
+      "en": "Search"
+    },
+    "descricao-ou-categoria": {
+      "pt-PT": "Descrição ou categoria",
+      "en": "Description or category"
+    },
+    "tipo": {
+      "pt-PT": "Tipo",
+      "en": "Type"
+    },
+    "todos": {
+      "pt-PT": "Todos",
+      "en": "All"
+    },
+    "categoria": {
+      "pt-PT": "Categoria",
+      "en": "Category"
+    },
+    "ordenar": {
+      "pt-PT": "Ordenar",
+      "en": "Sort by"
+    },
+    "mais-recentes": {
+      "pt-PT": "Mais recentes",
+      "en": "Newest first"
+    },
+    "mais-antigos": {
+      "pt-PT": "Mais antigos",
+      "en": "Oldest first"
+    },
+    "maior-valor": {
+      "pt-PT": "Maior valor",
+      "en": "Highest amount"
+    },
+    "data": {
+      "pt-PT": "Data",
+      "en": "Date"
+    },
+    "descricao": {
+      "pt-PT": "Descrição",
+      "en": "Description"
+    },
+    "valor": {
+      "pt-PT": "Valor",
+      "en": "Amount"
+    },
+    "os-movimentos-adicionados-ficam-apenas-nesta-visita": {
+      "pt-PT": "Os movimentos adicionados ficam apenas nesta visita.",
+      "en": "Added transactions are kept for this visit only."
+    },
+    "repor-dados-de-demonstracao": {
+      "pt-PT": "Repor dados de demonstração",
+      "en": "Reset demo data"
+    },
+    "novo-movimento": {
+      "pt-PT": "Novo movimento",
+      "en": "New transaction"
+    },
+    "fechar": {
+      "pt-PT": "Fechar",
+      "en": "Close"
+    },
+    "copy": {
+      "pt-PT": "×",
+      "en": "×"
+    },
+    "movimento-de-demonstracao-nao-e-enviado-nem": {
+      "pt-PT": "Movimento de demonstração: não é enviado nem guardado após recarregar.",
+      "en": "Demo transaction: nothing is sent or saved after reloading."
+    },
+    "despesa": {
+      "pt-PT": "Despesa",
+      "en": "Expense"
+    },
+    "receita": {
+      "pt-PT": "Receita",
+      "en": "Income"
+    },
+    "ex-supermercado": {
+      "pt-PT": "Ex.: Supermercado",
+      "en": "E.g. groceries"
+    },
+    "cancelar": {
+      "pt-PT": "Cancelar",
+      "en": "Cancel"
+    },
+    "0-00": {
+      "pt-PT": "0,00",
+      "en": "0.00"
+    }
+  },
+  "scripts": {
+    "assets/main.js": {
+      "sha256": "08f252243003d58d33f7c179a1b11f15ac67c18f783d6dcbba59710c3e46a57a",
+      "messages": {
+        "salario": {
+          "pt-PT": "'Salário'",
+          "en": "\"Salary\"",
+          "count": 2
+        },
+        "outras-receitas": {
+          "pt-PT": "'Outras receitas'",
+          "en": "\"Other income\"",
+          "count": 1
+        },
+        "habitacao": {
+          "pt-PT": "'Habitação'",
+          "en": "\"Housing\"",
+          "count": 1
+        },
+        "alimentacao": {
+          "pt-PT": "'Alimentação'",
+          "en": "\"Food\"",
+          "count": 1
+        },
+        "contas-da-casa": {
+          "pt-PT": "'Contas da casa'",
+          "en": "\"Household bills\"",
+          "count": 1
+        },
+        "transportes": {
+          "pt-PT": "'Transportes'",
+          "en": "\"Transport\"",
+          "count": 1
+        },
+        "saude": {
+          "pt-PT": "'Saúde'",
+          "en": "\"Health\"",
+          "count": 1
+        },
+        "lazer": {
+          "pt-PT": "'Lazer'",
+          "en": "\"Leisure\"",
+          "count": 1
+        },
+        "compras": {
+          "pt-PT": "'Compras'",
+          "en": "\"Shopping\"",
+          "count": 1
+        },
+        "subscricoes": {
+          "pt-PT": "'Subscrições'",
+          "en": "\"Subscriptions\"",
+          "count": 1
+        },
+        "renda-do-apartamento": {
+          "pt-PT": "'Renda do apartamento'",
+          "en": "\"Flat rent\"",
+          "count": 1
+        },
+        "passe-mensal": {
+          "pt-PT": "'Passe mensal'",
+          "en": "\"Monthly travel pass\"",
+          "count": 1
+        },
+        "subscricao-de-streaming": {
+          "pt-PT": "'Subscrição de streaming'",
+          "en": "\"Streaming subscription\"",
+          "count": 1
+        },
+        "internet-e-telemovel": {
+          "pt-PT": "'Internet e telemóvel'",
+          "en": "\"Internet and mobile\"",
+          "count": 1
+        },
+        "eletricidade-e-agua": {
+          "pt-PT": "'Eletricidade e água'",
+          "en": "\"Electricity and water\"",
+          "count": 1
+        },
+        "supermercado": {
+          "pt-PT": "'Supermercado'",
+          "en": "\"Groceries\"",
+          "count": 14
+        },
+        "restaurante": {
+          "pt-PT": "'Restaurante'",
+          "en": "\"Restaurant\"",
+          "count": 2
+        },
+        "consultoria-de-design": {
+          "pt-PT": "'Consultoria de design'",
+          "en": "\"Design consulting\"",
+          "count": 6
+        },
+        "farmacia": {
+          "pt-PT": "'Farmácia'",
+          "en": "\"Pharmacy\"",
+          "count": 3
+        },
+        "roupa-de-verao": {
+          "pt-PT": "'Roupa de verão'",
+          "en": "\"Summer clothing\"",
+          "count": 1
+        },
+        "combustivel": {
+          "pt-PT": "'Combustível'",
+          "en": "\"Fuel\"",
+          "count": 4
+        },
+        "cinema-e-jantar": {
+          "pt-PT": "'Cinema e jantar'",
+          "en": "\"Cinema and dinner\"",
+          "count": 1
+        },
+        "reembolso-do-seguro": {
+          "pt-PT": "'Reembolso do seguro'",
+          "en": "\"Insurance reimbursement\"",
+          "count": 1
+        },
+        "consulta-de-dentista": {
+          "pt-PT": "'Consulta de dentista'",
+          "en": "\"Dental appointment\"",
+          "count": 1
+        },
+        "manutencao-do-carro": {
+          "pt-PT": "'Manutenção do carro'",
+          "en": "\"Car maintenance\"",
+          "count": 1
+        },
+        "presente-de-aniversario": {
+          "pt-PT": "'Presente de aniversário'",
+          "en": "\"Birthday present\"",
+          "count": 1
+        },
+        "ferias-alojamento": {
+          "pt-PT": "'Férias: alojamento'",
+          "en": "\"Holiday accommodation\"",
+          "count": 1
+        },
+        "material-escolar": {
+          "pt-PT": "'Material escolar'",
+          "en": "\"School supplies\"",
+          "count": 1
+        },
+        "revisao-do-carro": {
+          "pt-PT": "'Revisão do carro'",
+          "en": "\"Car service\"",
+          "count": 1
+        },
+        "roupa-de-outono": {
+          "pt-PT": "'Roupa de outono'",
+          "en": "\"Autumn clothing\"",
+          "count": 1
+        },
+        "jantar-de-aniversario": {
+          "pt-PT": "'Jantar de aniversário'",
+          "en": "\"Birthday dinner\"",
+          "count": 1
+        },
+        "reembolso-de-despesas": {
+          "pt-PT": "'Reembolso de despesas'",
+          "en": "\"Expense reimbursement\"",
+          "count": 1
+        },
+        "ginasio": {
+          "pt-PT": "'Ginásio'",
+          "en": "\"Gym\"",
+          "count": 1
+        },
+        "jantar-com-amigos": {
+          "pt-PT": "'Jantar com amigos'",
+          "en": "\"Dinner with friends\"",
+          "count": 1
+        },
+        "livros": {
+          "pt-PT": "'Livros'",
+          "en": "\"Books\"",
+          "count": 1
+        },
+        "data": {
+          "pt-PT": "'Data'",
+          "en": "\"Date\"",
+          "count": 1
+        },
+        "descricao": {
+          "pt-PT": "'Descrição'",
+          "en": "\"Description\"",
+          "count": 1
+        },
+        "categoria": {
+          "pt-PT": "'Categoria'",
+          "en": "\"Category\"",
+          "count": 1
+        },
+        "tipo": {
+          "pt-PT": "'Tipo'",
+          "en": "\"Type\"",
+          "count": 1
+        },
+        "valor": {
+          "pt-PT": "'Valor (€)'",
+          "en": "\"Amount (€)\"",
+          "count": 1
+        },
+        "receita": {
+          "pt-PT": "'Receita'",
+          "en": "\"Income\"",
+          "count": 2
+        },
+        "despesa": {
+          "pt-PT": "'Despesa'",
+          "en": "\"Expense\"",
+          "count": 2
+        },
+        "indique-uma-descricao-com-2-a-60": {
+          "pt-PT": "'Indique uma descrição com 2 a 60 caracteres.'",
+          "en": "\"Enter a description between 2 and 60 characters.\"",
+          "count": 1
+        },
+        "indique-um-valor-positivo-por-exemplo-12": {
+          "pt-PT": "'Indique um valor positivo, por exemplo 12,50.'",
+          "en": "\"Enter a positive amount, for example 12.50.\"",
+          "count": 1
+        },
+        "escolha-uma-categoria-do-mesmo-tipo": {
+          "pt-PT": "'Escolha uma categoria do mesmo tipo.'",
+          "en": "\"Choose a category of the same type.\"",
+          "count": 1
+        },
+        "escolha-uma-data-de-monthlabel-month": {
+          "pt-PT": "Escolha uma data de ${monthLabel(month)}.",
+          "en": "Choose a date in ${monthLabel(month)}.",
+          "count": 1
+        },
+        "todas-as-categorias": {
+          "pt-PT": "Todas as categorias",
+          "en": "All categories",
+          "count": 1
+        },
+        "primeiro-mes-da-serie": {
+          "pt-PT": "'Primeiro mês da série'",
+          "en": "\"First month in the series\"",
+          "count": 2
+        },
+        "face-ao-mes-anterior": {
+          "pt-PT": " face ao mês anterior",
+          "en": " compared with the previous month",
+          "count": 3
+        },
+        "sobram-money-totals-balance-de-money-totals": {
+          "pt-PT": "Sobram ${money(totals.balance)} de ${money(totals.income)} recebidos.",
+          "en": "${money(totals.balance)} left from ${money(totals.income)} in income.",
+          "count": 1
+        },
+        "as-despesas-superam-as-receitas-em-money": {
+          "pt-PT": "As despesas superam as receitas em ${money(-totals.balance)}.",
+          "en": "Expenses exceed income by ${money(-totals.balance)}.",
+          "count": 1
+        },
+        "despesas-equivalem-a-percent-totals-expenses-totals": {
+          "pt-PT": "Despesas equivalem a ${percent(totals.expenses / totals.income)} das receitas do mês.",
+          "en": "Expenses account for ${percent(totals.expenses / totals.income)} of monthly income.",
+          "count": 1
+        },
+        "sem-receitas-registadas-neste-mes": {
+          "pt-PT": "'Sem receitas registadas neste mês.'",
+          "en": "\"No income recorded this month.\"",
+          "count": 1
+        },
+        "sem-receitas-neste-mes": {
+          "pt-PT": "'Sem receitas neste mês'",
+          "en": "\"No income this month\"",
+          "count": 1
+        },
+        "saldo-sobre-as-receitas": {
+          "pt-PT": "'Saldo sobre as receitas'",
+          "en": "\"Balance as a share of income\"",
+          "count": 1
+        },
+        "receitas-de-capitalize-month-names-number-month": {
+          "pt-PT": "Receitas de ${capitalize(MONTH_NAMES[Number(month) - 1])}:",
+          "en": "Income for ${capitalize(MONTH_NAMES[Number(month) - 1])}:",
+          "count": 1
+        },
+        "despesas-de-capitalize-month-names-number-month": {
+          "pt-PT": "Despesas de ${capitalize(MONTH_NAMES[Number(month) - 1])}:",
+          "en": "Expenses for ${capitalize(MONTH_NAMES[Number(month) - 1])}:",
+          "count": 1
+        },
+        "receitas-e-despesas-dos-ultimos-seis-meses": {
+          "pt-PT": "Receitas e despesas dos últimos seis meses",
+          "en": "Income and expenses for the last six months",
+          "count": 1
+        },
+        "mes-selecionado-esc-monthlabel-state-month-com": {
+          "pt-PT": "Mês selecionado: ${esc(monthLabel(state.month))}, com receitas de ${esc(money(current.income))} e despesas de ${esc(money(current.expenses))}. Os valores de todos os meses estão na tabela abaixo.",
+          "en": "Selected month: ${esc(monthLabel(state.month))}, with income of ${esc(money(current.income))} and expenses of ${esc(money(current.expenses))}. The table below shows figures for every month.",
+          "count": 1
+        },
+        "money-spenttotal-gastos-de-money-budgettotal-previstos": {
+          "pt-PT": "${money(spentTotal)} gastos de ${money(budgetTotal)} previstos",
+          "en": "${money(spentTotal)} spent of ${money(budgetTotal)} budgeted",
+          "count": 1
+        },
+        "acima-do-orcamento-em-money-item-remaining": {
+          "pt-PT": "Acima do orçamento em ${money(-item.remaining)}",
+          "en": "Over budget by ${money(-item.remaining)}",
+          "count": 1
+        },
+        "restam-money-item-remaining": {
+          "pt-PT": "Restam ${money(item.remaining)}",
+          "en": "${money(item.remaining)} left",
+          "count": 1
+        },
+        "small-de-money-item-budget": {
+          "pt-PT": "<small>de ${money(item.budget)}",
+          "en": "<small>of ${money(item.budget)}",
+          "count": 1
+        },
+        "movimento": {
+          "pt-PT": "'movimento'",
+          "en": "\"transaction\"",
+          "count": 2
+        },
+        "movimentos": {
+          "pt-PT": "'movimentos'",
+          "en": "\"transactions\"",
+          "count": 2
+        },
+        "ainda-nao-ha-movimentos-em-monthlabel-state": {
+          "pt-PT": "Ainda não há movimentos em ${monthLabel(state.month)}.",
+          "en": "There are no transactions in ${monthLabel(state.month)} yet.",
+          "count": 1
+        },
+        "nenhum-movimento-corresponde-aos-filtros": {
+          "pt-PT": "'Nenhum movimento corresponde aos filtros.'",
+          "en": "\"No transactions match your filters.\"",
+          "count": 1
+        },
+        "adicione-um-movimento-de-demonstracao-para-ver": {
+          "pt-PT": "'Adicione um movimento de demonstração para ver o resumo e o orçamento deste mês.'",
+          "en": "\"Add a demo transaction to see the summary and budget for this month.\"",
+          "count": 1
+        },
+        "experimente-outra-pesquisa-ou-limpe-os-filtros": {
+          "pt-PT": "'Experimente outra pesquisa ou limpe os filtros.'",
+          "en": "\"Try another search or clear the filters.\"",
+          "count": 1
+        },
+        "adicionar-movimento": {
+          "pt-PT": "'Adicionar movimento'",
+          "en": "\"Add transaction\"",
+          "count": 1
+        },
+        "limpar-filtros": {
+          "pt-PT": "'Limpar filtros'",
+          "en": "\"Clear filters\"",
+          "count": 1
+        },
+        "nao-ha-movimentos-com-estes-filtros-para": {
+          "pt-PT": "'Não há movimentos com estes filtros para exportar.'",
+          "en": "\"There are no transactions to export with these filters.\"",
+          "count": 1
+        },
+        "movimentos-state-month-csv": {
+          "pt-PT": "movimentos-${state.month}.csv",
+          "en": "transactions-${state.month}.csv",
+          "count": 1
+        },
+        "csv-preparado-com-rows-length": {
+          "pt-PT": "CSV preparado com ${rows.length}",
+          "en": "CSV ready with ${rows.length}",
+          "count": 1
+        },
+        "dados-de-demonstracao-repostos": {
+          "pt-PT": "'Dados de demonstração repostos.'",
+          "en": "\"Demo data reset.\"",
+          "count": 1
+        },
+        "movimento-adicionado-result-movement-description-money-result": {
+          "pt-PT": "Movimento adicionado: ${result.movement.description}, ${money(result.movement.amount)}.",
+          "en": "Transaction added: ${result.movement.description}, ${money(result.movement.amount)}.",
+          "count": 1
+        },
+        "pt-pt": {
+          "pt-PT": "'pt-PT'",
+          "en": "'en-GB'",
+          "count": 2
+        },
+        "janeiro-fevereiro-marco-abril-maio-junho-julho": {
+          "pt-PT": "'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'",
+          "en": "'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'",
+          "count": 1
+        },
+        "jan-fev-mar-abr-mai-jun-jul": {
+          "pt-PT": "'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'",
+          "en": "'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'",
+          "count": 1
+        },
+        "month-names-number-month-1-de-year": {
+          "pt-PT": "${MONTH_NAMES[Number(month) - 1]} de ${year}",
+          "en": "${MONTH_NAMES[Number(month) - 1]} ${year}",
+          "count": 1
+        },
+        "tofixed-2-replace": {
+          "pt-PT": ".toFixed(2).replace('.', ',')",
+          "en": ".toFixed(2)",
+          "count": 1
+        }
+      }
+    }
+  }
+}
