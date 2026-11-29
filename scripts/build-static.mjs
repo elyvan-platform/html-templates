@@ -18,6 +18,8 @@ import { hasEnglishDescription } from "./showcase/i18n.mjs";
 import { auditAll } from "./license-audit.mjs";
 import { collectTemplateFiles, buildDownloads } from "./template-package.mjs";
 import { renderDeployGuidePage, guidePtPath } from "./deploy-guide.mjs";
+import { portalPtPath, portalPublish } from "./portal/content.mjs";
+import { portalStatus, renderPortalPage } from "./portal/render.mjs";
 import { customizerModules, loadCustomizerManifests, renderCustomizerPage } from "./customizer-page.mjs";
 
 // Limites do plano Free do Cloudflare Workers Static Assets.
@@ -64,7 +66,7 @@ export async function checkAssetLimits(dir, { maxFiles = CF_MAX_FILES, maxBytes 
   return { fileCount, totalBytes };
 }
 
-export async function buildStatic({ outDir = "dist", publicBuild = false, origin } = {}) {
+export async function buildStatic({ outDir = "dist", publicBuild = false, origin, includePortal = portalPublish } = {}) {
   const seo = resolveSiteConfig({ publicBuild, origin });
   const out = path.resolve(rootDir, outDir);
   const isSameOrParent = (target) => {
@@ -110,12 +112,20 @@ export async function buildStatic({ outDir = "dist", publicBuild = false, origin
     await fs.writeFile(path.join(guideDir, "index.html"), renderDeployGuidePage(templates, { ...seo, lang }));
   }
 
+  if (includePortal) {
+    for (const lang of ["pt-PT", "en"]) {
+      const portalDir = path.join(out, ...(lang === "en" ? ["en"] : []), ...portalPtPath.split("/").filter(Boolean));
+      await fs.mkdir(portalDir, { recursive: true });
+      await fs.writeFile(path.join(portalDir, "index.html"), renderPortalPage({ ...seo, lang, status: portalStatus(templates) }));
+    }
+  }
+
   const modulesDir = path.join(out, "customizer");
   await fs.mkdir(modulesDir, { recursive: true });
   await Promise.all(customizerModules.map(file =>
     fs.copyFile(new URL(`./customizer/${file}`, import.meta.url), path.join(modulesDir, file))));
 
-  await fs.writeFile(path.join(out, "sitemap.xml"), renderSitemap(templates, seo));
+  await fs.writeFile(path.join(out, "sitemap.xml"), renderSitemap(templates, { ...seo, includePortal }));
   await fs.writeFile(path.join(out, "robots.txt"), renderRobots(seo));
 
   await fs.writeFile(path.join(out, "404.html"), renderNotFoundPage("Página não encontrada."));

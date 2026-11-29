@@ -16,6 +16,7 @@ import {
 import { resolveSiteConfig } from "./site-config.mjs";
 import { buildTemplateZip } from "./template-package.mjs";
 import { renderDeployGuidePage } from "./deploy-guide.mjs";
+import { portalStatus, renderPortalPage } from "./portal/render.mjs";
 import { customizerModules, loadCustomizerManifest, renderCustomizerPage } from "./customizer-page.mjs";
 
 const port = Number(process.env.PORT || 4321);
@@ -60,6 +61,12 @@ const server = http.createServer(async (request, response) => {
     if (guide) {
       const templates = await listTemplateDirectories();
       return sendHtml(response, 200, renderDeployGuidePage(templates, { ...seo, lang: guide[1] ? "en" : "pt-PT" }));
+    }
+
+    const portal = pathname.match(/^(\/en)?\/projetos\/?$/);
+    if (portal) {
+      const templates = await listTemplateDirectories();
+      return sendHtml(response, 200, renderPortalPage({ ...seo, lang: portal[1] ? "en" : "pt-PT", status: portalStatus(templates) }));
     }
 
     if (pathname.startsWith("/en/templates/")) {

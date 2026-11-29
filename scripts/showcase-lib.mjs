@@ -350,13 +350,13 @@ export function renderTemplateViewerPage(templates, currentTemplate, { lang = DE
 
 const xmlEscape = value => escapeHtml(value);
 
-export function renderSitemap(templates, { siteUrl = defaultSiteUrl() } = {}) {
+export function renderSitemap(templates, { siteUrl = defaultSiteUrl(), includePortal = false } = {}) {
   const entry = ptPath => {
     const links = [['pt-PT', 'pt-PT'], ['en', 'en'], ['x-default', 'pt-PT']]
       .map(([hreflang, lang]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${xmlEscape(siteUrl + canonicalPath(lang, ptPath))}"/>`).join('');
     return ['pt-PT', 'en'].map(lang => `<url><loc>${xmlEscape(siteUrl + canonicalPath(lang, ptPath))}</loc>${links}</url>`).join('\n');
   };
-  const paths = ['/', '/guia/publicar/', ...templates.map(template => `/templates/${template.slug}/`)];
+  const paths = ['/', '/guia/publicar/', ...(includePortal ? ['/projetos/'] : []), ...templates.map(template => `/templates/${template.slug}/`)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${paths.map(entry).join('\n')}
