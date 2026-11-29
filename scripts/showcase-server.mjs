@@ -15,6 +15,7 @@ import {
 } from "./showcase-lib.mjs";
 import { resolveSiteConfig } from "./site-config.mjs";
 import { buildTemplateZip } from "./template-package.mjs";
+import { renderDeployGuidePage } from "./deploy-guide.mjs";
 import { customizerModules, loadCustomizerManifest, renderCustomizerPage } from "./customizer-page.mjs";
 
 const port = Number(process.env.PORT || 4321);
@@ -53,6 +54,12 @@ const server = http.createServer(async (request, response) => {
     if (pathname === "/en" || pathname === "/en/") {
       const templates = await listTemplateDirectories();
       return sendHtml(response, 200, renderShowcasePage(templates, { ...seo, lang: "en" }));
+    }
+
+    const guide = pathname.match(/^(\/en)?\/guia\/publicar\/?$/);
+    if (guide) {
+      const templates = await listTemplateDirectories();
+      return sendHtml(response, 200, renderDeployGuidePage(templates, { ...seo, lang: guide[1] ? "en" : "pt-PT" }));
     }
 
     if (pathname.startsWith("/en/templates/")) {

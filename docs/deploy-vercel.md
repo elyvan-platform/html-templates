@@ -34,3 +34,5 @@ Alternativa: ver [deploy-cloudflare.md](deploy-cloudflare.md) (Cloudflare Worker
 
 ## SITE_URL e indexação
 O build do Vercel gera meta `noindex` e `robots.txt` com `Disallow: /`. Defina `SITE_URL` com a origem canónica aprovada para gerar os metadados corretos, incluindo nos previews. Ver [montra-i18n-seo.md](montra-i18n-seo.md).
+
+Guia para quem descarrega um ZIP e o quer publicar: ver `docs/guia-publicacao.md` (página `/guia/publicar/`).

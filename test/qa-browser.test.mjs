@@ -48,6 +48,18 @@ test('QA: accessibility, keyboard and local link integrity', { timeout: 180000 }
       await page.goto(`${base}/templates/cafe-aurora`);
       await axe('viewer', true);
     });
+    await t.test('deploy guide axe: light, dark and mobile, PT and EN', async () => {
+      for (const route of ['/guia/publicar/', '/en/guia/publicar/?template=cafe-aurora']) {
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await page.goto(base + route);
+        for (const theme of ['light', 'dark']) {
+          await page.locator('#theme').selectOption(theme);
+          await axe(`${route} ${theme}`);
+        }
+        await page.setViewportSize({ width: 390, height: 844 });
+        await axe(`${route} mobile`);
+      }
+    });
     await t.test('keyboard search, filters, preview, devices and focus restoration', async () => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(base);
@@ -130,7 +142,7 @@ test('QA: accessibility, keyboard and local link integrity', { timeout: 180000 }
     });
     await t.test('local href, anchors, src, srcset and CSS assets', async () => {
       const { checkLinks } = await import('./qa/links.mjs');
-      await checkLinks(page, context.request, base, ['/', '/en/', '/en/templates/cafe-aurora', ...templateRoutes, ...templateRoutes.map(r => `/templates/${r.split('/')[2]}`)]);
+      await checkLinks(page, context.request, base, ['/', '/en/', '/guia/publicar/', '/en/guia/publicar/', '/en/templates/cafe-aurora', ...templateRoutes, ...templateRoutes.map(r => `/templates/${r.split('/')[2]}`)]);
     });
   } finally {
     await browser?.close();

@@ -17,6 +17,7 @@ import { resolveSiteConfig } from "./site-config.mjs";
 import { hasEnglishDescription } from "./showcase/i18n.mjs";
 import { auditAll } from "./license-audit.mjs";
 import { collectTemplateFiles, buildDownloads } from "./template-package.mjs";
+import { renderDeployGuidePage, guidePtPath } from "./deploy-guide.mjs";
 import { customizerModules, loadCustomizerManifests, renderCustomizerPage } from "./customizer-page.mjs";
 
 // Limites do plano Free do Cloudflare Workers Static Assets.
@@ -101,6 +102,12 @@ export async function buildStatic({ outDir = "dist", publicBuild = false, origin
     const enDir = path.join(out, "en", "templates", template.slug);
     await fs.mkdir(enDir, { recursive: true });
     await fs.writeFile(path.join(enDir, "index.html"), renderTemplateViewerPage(templates, template, { ...seo, lang: "en" }));
+  }
+
+  for (const lang of ["pt-PT", "en"]) {
+    const guideDir = path.join(out, ...(lang === "en" ? ["en"] : []), ...guidePtPath.split("/").filter(Boolean));
+    await fs.mkdir(guideDir, { recursive: true });
+    await fs.writeFile(path.join(guideDir, "index.html"), renderDeployGuidePage(templates, { ...seo, lang }));
   }
 
   const modulesDir = path.join(out, "customizer");

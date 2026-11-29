@@ -38,3 +38,5 @@ npm run smoke -- "$PREVIEW_ORIGIN" --cloudflare --mode=preview --canonical="$PUB
 Acrescentar `--alias=<origem>` ao smoke público para cada URL alternativo conhecido que deva estar desativado ou protegido. Confirmar a configuração de Version URLs no Dashboard e registar as origens, os IDs das versões e os resultados dos dois smokes.
 
 A origem aprovada e os URLs de versões publicadas ainda estão por confirmar.
+
+Guia para quem descarrega um ZIP e o quer publicar: ver `docs/guia-publicacao.md` (página `/guia/publicar/`).
