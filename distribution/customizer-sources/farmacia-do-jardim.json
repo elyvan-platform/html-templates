@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "slug": "farmacia-do-jardim",
+  "title": "Farmácia do Jardim",
+  "fields": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Nome",
+      "required": true,
+      "default": "Farmácia do Jardim",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Farmácia do Jardim",
+          "count": 5
+        },
+        {
+          "file": "index.html",
+          "find": "<span>farmácia<small>DO JARDIM</small></span>",
+          "replace": "<span>{{value}}</span>",
+          "count": 2
+        }
+      ],
+      "maxLength": 60
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "label": "Título principal",
+      "required": true,
+      "default": "Cuidar de si. Está na nossa natureza.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Cuidar de si.<br><em>Está na nossa natureza.</em>"
+        }
+      ],
+      "maxLength": 140,
+      "section": "inicio"
+    },
+    {
+      "id": "lead",
+      "type": "text",
+      "label": "Texto introdutório",
+      "required": true,
+      "default": "Uma dúvida, uma conversa, um cuidado. Estamos ao seu lado para ajudar a viver cada dia com mais bem-estar.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "Uma dúvida, uma conversa, um cuidado. Estamos ao seu lado para ajudar a viver cada dia com mais bem-estar."
+        }
+      ],
+      "maxLength": 240,
+      "section": "inicio"
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "E-mail",
+      "required": true,
+      "default": "ola@farmaciadojardim.example",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "href=\"mailto:ola@farmaciadojardim.example\"",
+          "replace": "href=\"mailto:{{email}}\""
+        },
+        {
+          "file": "index.html",
+          "find": ">ola@farmaciadojardim.example<",
+          "replace": ">{{value}}<"
+        }
+      ],
+      "maxLength": 254,
+      "section": "contactos"
+    },
+    {
+      "id": "phone",
+      "type": "tel",
+      "label": "Telefone",
+      "required": true,
+      "default": "+351 210 000 000",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "href=\"tel:+351210000000\"",
+          "replace": "href=\"tel:{{tel}}\"",
+          "count": 3
+        },
+        {
+          "file": "index.html",
+          "find": "210 000 000",
+          "count": 2
+        }
+      ],
+      "maxLength": 21,
+      "section": "contactos"
+    },
+    {
+      "id": "green",
+      "type": "color",
+      "label": "Cor das áreas de contacto e dos botões",
+      "required": true,
+      "default": "#174e3c",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "cssVar": "--green"
+        }
+      ],
+      "group": "theme"
+    },
+    {
+      "id": "dark",
+      "type": "color",
+      "label": "Cor do texto",
+      "required": true,
+      "default": "#183d32",
+      "targets": [
+        {
+          "file": "assets/style.css",
+          "cssVar": "--dark"
+        }
+      ],
+      "group": "theme"
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "label": "Logótipo",
+      "required": false,
+      "default": "",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<span class=\"cross\" aria-hidden=\"true\">+</span>",
+          "replace": "<img src=\"{{src}}\" alt=\"\" width=\"44\" height=\"44\" style=\"width:44px;height:44px;object-fit:contain\">",
+          "count": 2
+        }
+      ],
+      "maxBytes": 300000
+    }
+  ],
+  "sections": [
+    {
+      "id": "inicio",
+      "label": "Capa",
+      "start": "<section class=\"hero\" id=\"inicio\">",
+      "locked": true
+    },
+    {
+      "id": "servicos",
+      "label": "Serviços",
+      "start": "<section class=\"section\" id=\"servicos\">",
+      "optional": true,
+      "nav": "<a href=\"#servicos\">Serviços</a>",
+      "links": [
+        "<a class=\"button\" href=\"#servicos\">Conheça os serviços <span aria-hidden=\"true\">↗</span></a>"
+      ],
+      "variants": [
+        {
+          "id": "tight",
+          "label": "Compacta",
+          "class": "service-tight",
+          "css": ".service-tight .service-grid{gap:10px}"
+        }
+      ]
+    },
+    {
+      "id": "sobre",
+      "label": "A farmácia",
+      "start": "<section class=\"about section\" id=\"sobre\">",
+      "optional": true,
+      "nav": "<a href=\"#sobre\">A farmácia</a>",
+      "variants": [
+        {
+          "id": "flip",
+          "label": "Painel à direita",
+          "class": "about-flip",
+          "css": "@media(min-width:901px){.about-flip .about-panel{order:2}}"
+        }
+      ]
+    },
+    {
+      "id": "cuidados",
+      "label": "Cuidados",
+      "start": "<section class=\"section\" id=\"cuidados\">",
+      "optional": true,
+      "nav": "<a href=\"#cuidados\">Cuidados</a>",
+      "variants": [
+        {
+          "id": "two",
+          "label": "Duas colunas",
+          "class": "care-two",
+          "css": "@media(min-width:1001px){.care-two .care-grid{grid-template-columns:repeat(2,1fr)}}"
+        }
+      ]
+    },
+    {
+      "id": "contactos",
+      "label": "Contactos",
+      "start": "<section class=\"contact section\" id=\"contactos\">"
+    },
+    {
+      "id": "faq",
+      "label": "Perguntas frequentes",
+      "start": "<section class=\"faq section\">",
+      "optional": true
+    }
+  ],
+  "contrast": [
+    {
+      "fg": "#ffffff",
+      "bg": "green",
+      "min": 4.5
+    },
+    {
+      "fg": "#dcedb7",
+      "bg": "green",
+      "min": 4.5
+    },
+    {
+      "fg": "green",
+      "bg": "#f6f4e8",
+      "min": 4.5
+    },
+    {
+      "fg": "green",
+      "bg": "#eaf0df",
+      "min": 4.5
+    },
+    {
+      "fg": "dark",
+      "bg": "#fafbf5",
+      "min": 4.5
+    },
+    {
+      "fg": "dark",
+      "bg": "#dcedb7",
+      "min": 4.5
+    },
+    {
+      "fg": "dark",
+      "bg": "#ffffff",
+      "min": 4.5
+    },
+    {
+      "fg": "dark",
+      "bg": "#eaf0df",
+      "min": 4.5
+    },
+    {
+      "fg": "green",
+      "bg": "#dce6ce",
+      "min": 3
+    },
+    {
+      "fg": "dark",
+      "bg": "#eef2e7",
+      "min": 4.5
+    },
+    {
+      "fg": "dark",
+      "bg": "#dce6ce",
+      "min": 4.5
+    },
+    {
+      "fg": "dark",
+      "bg": "#f2f8df",
+      "min": 4.5
+    }
+  ]
+}

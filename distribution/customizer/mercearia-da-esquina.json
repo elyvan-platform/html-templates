@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "mercearia-da-esquina",
+  "title": "Mercearia da Esquina",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Mercearia da Esquina",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Mercearia da Esquina | Frescura perto de si</title>",
+          "replace": "<title>{{value}} | Frescura perto de si</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "O sabor de",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>O sabor de <em>estar perto.</em></h1>",
+          "replace": "<h1>{{value}} <em>estar perto.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

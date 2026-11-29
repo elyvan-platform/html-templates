@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "aurea-stay",
+  "title": "Auréa Stay",
+  "layout": "fixed",
+  "pages": [
+    "index.html",
+    "about.html",
+    "contact.html",
+    "experiences.html",
+    "gallery.html",
+    "gastronomy.html",
+    "room-detail.html",
+    "rooms.html"
+  ],
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Auréa Stay",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Auréa Stay | Boutique Hotel no Douro | Slow Living</title>",
+          "replace": "<title>{{value}} | Boutique Hotel no Douro | Slow Living</title>"
+        },
+        {
+          "file": "gastronomy.html",
+          "find": "<title>Gastronomia | Restaurante Origem | Auréa Stay</title>",
+          "replace": "<title>Gastronomia | Restaurante Origem | {{value}}</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Onde o silêncio ganha forma e o",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 class=\"immersive-hero-title\">Onde o silêncio ganha forma e o <span class=\"italic\">tempo corre devagar</span></h1>",
+          "replace": "<h1 class=\"immersive-hero-title\">{{value}} <span class=\"italic\">tempo corre devagar</span></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "automotive-showcase",
+  "title": "Velocitá Garage",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Velocitá Garage",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Velocitá Garage | Automotive Showcase</title>",
+          "replace": "<title>{{value}} | Automotive Showcase</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Sente a estrada",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 id=\"hero-titulo\">Sente a estrada<br><em>antes de ligar o motor.</em></h1>",
+          "replace": "<h1 id=\"hero-titulo\">{{value}}<br><em>antes de ligar o motor.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "centro-saude-ribeira-clara",
+  "title": "Centro de Saúde da Ribeira Clara",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Centro de Saúde da Ribeira Clara",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Centro de Saúde da Ribeira Clara | Cuidados de saúde primários</title>",
+          "replace": "<title>{{value}} | Cuidados de saúde primários</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "A sua saúde,",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>A sua saúde,<br><em>perto de si.</em></h1>",
+          "replace": "<h1>{{value}}<br><em>perto de si.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

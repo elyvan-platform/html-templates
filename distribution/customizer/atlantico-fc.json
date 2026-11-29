@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "slug": "atlantico-fc",
+  "title": "Atlântico FC",
+  "layout": "fixed",
+  "pages": [
+    "index.html",
+    "academy.html",
+    "club.html",
+    "contact.html",
+    "match-detail.html",
+    "matches.html",
+    "membership.html",
+    "news-detail.html",
+    "news.html",
+    "player-detail.html",
+    "squad.html",
+    "tickets.html"
+  ],
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Atlântico FC",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Atlântico FC — Do Mar Nasce a Nossa Força</title>",
+          "replace": "<title>{{value}} — Do Mar Nasce a Nossa Força</title>"
+        },
+        {
+          "file": "academy.html",
+          "find": "<title>Academia — Atlântico FC</title>",
+          "replace": "<title>Academia — {{value}}</title>"
+        },
+        {
+          "file": "club.html",
+          "find": "<title>Clube — Atlântico FC</title>",
+          "replace": "<title>Clube — {{value}}</title>"
+        },
+        {
+          "file": "contact.html",
+          "find": "<title>Contactos — Atlântico FC</title>",
+          "replace": "<title>Contactos — {{value}}</title>"
+        },
+        {
+          "file": "match-detail.html",
+          "find": "<title>Atlântico FC vs União Serrana — Liga Atlântica J25 — Atlântico FC</title>",
+          "replace": "<title>Atlântico FC vs União Serrana — Liga Atlântica J25 — {{value}}</title>"
+        },
+        {
+          "file": "matches.html",
+          "find": "<title>Jogos e Resultados — Atlântico FC</title>",
+          "replace": "<title>Jogos e Resultados — {{value}}</title>"
+        },
+        {
+          "file": "membership.html",
+          "find": "<title>Ser Sócio — Atlântico FC</title>",
+          "replace": "<title>Ser Sócio — {{value}}</title>"
+        },
+        {
+          "file": "news.html",
+          "find": "<title>Notícias — Atlântico FC</title>",
+          "replace": "<title>Notícias — {{value}}</title>"
+        },
+        {
+          "file": "player-detail.html",
+          "find": "<title>Miguel Neves — Número 10 — Atlântico FC</title>",
+          "replace": "<title>Miguel Neves — Número 10 — {{value}}</title>"
+        },
+        {
+          "file": "squad.html",
+          "find": "<title>Plantel 2024/25 — Atlântico FC</title>",
+          "replace": "<title>Plantel 2024/25 — {{value}}</title>"
+        },
+        {
+          "file": "tickets.html",
+          "find": "<title>Bilhetes — Atlântico FC</title>",
+          "replace": "<title>Bilhetes — {{value}}</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Próximos Jogos",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h2 class=\"section-title\" id=\"upcoming-heading\">Próximos Jogos</h2>",
+          "replace": "<h2 class=\"section-title\" id=\"upcoming-heading\">{{value}}</h2>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

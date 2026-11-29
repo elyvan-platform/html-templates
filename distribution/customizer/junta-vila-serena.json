@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "junta-vila-serena",
+  "title": "Junta de Freguesia de Vila Serena",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Junta de Freguesia de Vila Serena",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Junta de Freguesia de Vila Serena | A nossa comunidade</title>",
+          "replace": "<title>{{value}} | A nossa comunidade</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Uma freguesia",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>Uma freguesia<br>feita de <em>pessoas.</em></h1>",
+          "replace": "<h1>{{value}}<br>feita de <em>pessoas.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

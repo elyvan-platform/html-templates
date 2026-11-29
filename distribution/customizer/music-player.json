@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "music-player",
+  "title": "Onda",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Onda",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Onda — Music Player</title>",
+          "replace": "<title>{{value}} — Music Player</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "O mundo abranda.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>O mundo abranda.<br>O som fica.</h1>",
+          "replace": "<h1>{{value}}<br>O som fica.</h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

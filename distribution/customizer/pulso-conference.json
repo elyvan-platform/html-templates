@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "pulso-conference",
+  "title": "PULSO 2027",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "PULSO 2027",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>PULSO 2027 — Conferência de tecnologia</title>",
+          "replace": "<title>{{value}} — Conferência de tecnologia</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "O futuro",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 id=\"hero-title\">O futuro<br>não espera.<br><span>Cria-o.</span></h1>",
+          "replace": "<h1 id=\"hero-title\">{{value}}<br>não espera.<br><span>Cria-o.</span></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

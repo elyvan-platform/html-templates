@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "sentinela-cyber",
+  "title": "Sentinela Cyber",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Sentinela Cyber",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Sentinela Cyber | Cibersegurança gerida para empresas</title>",
+          "replace": "<title>{{value}} | Cibersegurança gerida para empresas</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Segurança que vigia",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>Segurança que vigia<br>enquanto <em>trabalha.</em></h1>",
+          "replace": "<h1>{{value}}<br>enquanto <em>trabalha.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

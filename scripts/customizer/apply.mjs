@@ -1,3 +1,4 @@
+import { entryPage, relativeFile, variantFile } from "./paths.mjs";
 import { defaultLayout, isDefaultLayout, layoutEdits, locateSections, sectionsOf, variantCss, variantOf } from "./sections.mjs";
 
 const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
@@ -60,6 +61,8 @@ function assemble(text, edits, located, layout) {
 
 export function applyCustomization({ manifest, files, values, assets = new Map(), previewSources = new Map(), layout }) {
   layout ??= defaultLayout(manifest);
+  const entry = entryPage(manifest);
+  const stylesheet = variantFile(manifest);
   const changes = new Map();
   const altFields = new Map(manifest.fields.filter(field => field.altField).map(field => [field.altField, field.id]));
   for (const field of manifest.fields) {
@@ -85,7 +88,7 @@ export function applyCustomization({ manifest, files, values, assets = new Map()
         value: escapeHtml(value),
         tel: value.replace(/[^+0-9]/g, ""),
         email: escapeHtml(encodeURIComponent(value).replace(/%40/g, "@")),
-        src: asset ? previewSources.get(field.id) ?? (css ? asset.file.slice("assets/".length) : asset.file) : "",
+        src: asset ? previewSources.get(field.id) ?? relativeFile(target.file, asset.file) : "",
       };
       for (const [start, end] of ranges) {
         edits.push({
@@ -97,12 +100,12 @@ export function applyCustomization({ manifest, files, values, assets = new Map()
   }
   let located = [];
   if (sectionsOf(manifest).length) {
-    if (!changes.has("index.html")) {
-      const original = files.get("index.html");
-      if (!original) throw new Error("Ficheiro em falta: index.html.");
-      changes.set("index.html", { text: decoder.decode(original), edits: [] });
+    if (!changes.has(entry)) {
+      const original = files.get(entry);
+      if (!original) throw new Error(`Ficheiro em falta: ${entry}.`);
+      changes.set(entry, { text: decoder.decode(original), edits: [] });
     }
-    const page = changes.get("index.html");
+    const page = changes.get(entry);
     located = locateSections(page.text, manifest);
     for (const edit of page.edits) {
       for (const { section, start, end } of located) {
@@ -121,23 +124,23 @@ export function applyCustomization({ manifest, files, values, assets = new Map()
       if (edit.start < end) throw new Error(`Âncoras sobrepostas: ${file}.`);
       end = edit.end;
     }
-    const reorder = file === "index.html" && located.length && !isDefaultLayout(manifest, layout);
-    const extra = file === "assets/style.css" ? variantCss(manifest, layout) : "";
+    const reorder = file === entry && located.length && !isDefaultLayout(manifest, layout);
+    const extra = file === stylesheet ? variantCss(manifest, layout) : "";
     if (!edits.some(edit => edit.replacement !== null) && !reorder && !extra) continue;
     const output = (reorder ? assemble(text, edits, located, layout) : applyEdits(text, edits)) + extra;
     result.set(file, encoder.encode(output));
   }
   if (located.length) {
-    const html = decoder.decode(result.get("index.html"));
+    const html = decoder.decode(result.get(entry));
     for (const id of layout.hidden) {
       if (html.includes(`href="#${id}"`)) throw new Error(`Ainda existem ligações para a secção oculta «${id}».`);
     }
   }
   const cssAdded = variantCss(manifest, layout);
-  if (cssAdded && !changes.has("assets/style.css")) {
-    const css = files.get("assets/style.css");
-    if (!css) throw new Error("Ficheiro em falta: assets/style.css.");
-    result.set("assets/style.css", encoder.encode(decoder.decode(css) + cssAdded));
+  if (cssAdded && !changes.has(stylesheet)) {
+    const css = files.get(stylesheet);
+    if (!css) throw new Error(`Ficheiro em falta: ${stylesheet}.`);
+    result.set(stylesheet, encoder.encode(decoder.decode(css) + cssAdded));
   }
   return result;
 }

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "clinica-movimento",
+  "title": "Clínica Movimento",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Clínica Movimento",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Clínica Movimento | Fisioterapia e bem-estar</title>",
+          "replace": "<title>{{value}} | Fisioterapia e bem-estar</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Volte a sentir-se",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>Volte a sentir-se <em>bem em movimento.</em></h1>",
+          "replace": "<h1>{{value}} <em>bem em movimento.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

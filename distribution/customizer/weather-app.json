@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "weather-app",
+  "title": "Brisa Meteo",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Brisa Meteo",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Brisa Meteo | Weather App</title>",
+          "replace": "<title>{{value}} | Weather App</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Próximas 24 horas",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h2 id=\"h-title\">Próximas 24 horas</h2>",
+          "replace": "<h2 id=\"h-title\">{{value}}</h2>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

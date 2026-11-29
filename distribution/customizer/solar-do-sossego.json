@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "solar-do-sossego",
+  "title": "Solar do Sossego",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Solar do Sossego",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Solar do Sossego | Hotel boutique no Douro</title>",
+          "replace": "<title>{{value}} | Hotel boutique no Douro</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Um solar à beira do silêncio.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 id=\"hero-title\">Um solar à beira do silêncio.</h1>",
+          "replace": "<h1 id=\"hero-title\">{{value}}</h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

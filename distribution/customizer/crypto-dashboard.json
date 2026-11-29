@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "crypto-dashboard",
+  "title": "Vértice Crypto",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Vértice Crypto",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Vértice Crypto | Crypto Dashboard</title>",
+          "replace": "<title>{{value}} | Crypto Dashboard</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "O próximo movimento",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>O próximo movimento<br>começa com uma visão clara<span>.</span></h1>",
+          "replace": "<h1>{{value}}<br>começa com uma visão clara<span>.</span></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "fitness-dashboard",
+  "title": "Ritmo",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Ritmo",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Ritmo — Fitness Dashboard</title>",
+          "replace": "<title>{{value}} — Fitness Dashboard</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Bom ritmo, Miguel",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 id=\"welcome\">Bom ritmo, Miguel<span>!</span></h1>",
+          "replace": "<h1 id=\"welcome\">{{value}}<span>!</span></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

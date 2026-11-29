@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "slug": "forma-norte",
+  "title": "Forma Norte",
+  "layout": "fixed",
+  "pages": [
+    "index.html",
+    "about.html",
+    "contact.html",
+    "project-detail.html",
+    "projects.html",
+    "service-detail.html",
+    "services.html"
+  ],
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Forma Norte",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Forma Norte — Arquitetura, Construção e Remodelação Premium</title>",
+          "replace": "<title>{{value}} — Arquitetura, Construção e Remodelação Premium</title>"
+        },
+        {
+          "file": "about.html",
+          "find": "<title>Forma Norte — O Atelier & Equipa</title>",
+          "replace": "<title>{{value}} — O Atelier & Equipa</title>"
+        },
+        {
+          "file": "contact.html",
+          "find": "<title>Forma Norte — Contactos & Reuniões</title>",
+          "replace": "<title>{{value}} — Contactos & Reuniões</title>"
+        },
+        {
+          "file": "project-detail.html",
+          "find": "<title>Forma Norte — Casa do Vale, Amarante</title>",
+          "replace": "<title>{{value}} — Casa do Vale, Amarante</title>"
+        },
+        {
+          "file": "projects.html",
+          "find": "<title>Forma Norte — Portfólio de Projetos</title>",
+          "replace": "<title>{{value}} — Portfólio de Projetos</title>"
+        },
+        {
+          "file": "service-detail.html",
+          "find": "<title>Forma Norte — Construção de Moradias Premium</title>",
+          "replace": "<title>{{value}} — Construção de Moradias Premium</title>"
+        },
+        {
+          "file": "services.html",
+          "find": "<title>Forma Norte — Áreas de Atuação & Serviços Premium</title>",
+          "replace": "<title>{{value}} — Áreas de Atuação & Serviços Premium</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Espaços contemporâneos. Pensados para durar.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 class=\"hero-title\">Espaços contemporâneos. Pensados para durar.</h1>",
+          "replace": "<h1 class=\"hero-title\">{{value}}</h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

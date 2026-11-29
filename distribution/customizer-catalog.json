@@ -1,0 +1,462 @@
+[
+  {
+    "slug": "admin-dashboard",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Painel Meridiano",
+      "highlight": "<h1>Visão geral</h1>",
+      "highlightText": "Visão geral"
+    }
+  },
+  {
+    "slug": "agencia-criativa",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Agência Criativa",
+      "highlight": "<h1 id=\"hero-titulo\"><span class=\"line\">Marcas</span><span class=\"line outline\">com ruído</span><span class=\"line\">q.b.</span></h1>",
+      "highlightText": "Marcas"
+    }
+  },
+  {
+    "slug": "agrupamento-horizonte",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Agrupamento Horizonte",
+      "highlight": "<h1>O futuro começa <em>juntos.</em></h1>",
+      "highlightText": "O futuro começa"
+    }
+  },
+  {
+    "slug": "ai-chat-interface",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Lume Chat",
+      "highlight": "<a class=\"brand\" href=\"#\" aria-label=\"Lume Chat\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"16\" cy=\"16\" r=\"4\" fill=\"currentColor\"/></svg><span>Lume</span></a>",
+      "highlightText": "Lume",
+      "highlightOccurrences": 2,
+      "highlightLabel": "Marca"
+    }
+  },
+  {
+    "slug": "architecture-studio",
+    "batch": 3,
+    "status": "supported",
+    "editor": {
+      "name": "Architecture Studio",
+      "pages": [
+        "index.html",
+        "casa.html",
+        "interior.html",
+        "volume.html"
+      ],
+      "highlight": "<h1>O espaço.<br>A matéria.<br><span>A vida.</span></h1>",
+      "highlightText": "O espaço."
+    }
+  },
+  {
+    "slug": "atelie-digital",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Ateliê Digital",
+      "highlight": "<h1>Boas ideias merecem <em>ótimas ferramentas.</em></h1>",
+      "highlightText": "Boas ideias merecem"
+    }
+  },
+  {
+    "slug": "atelier-tesoura",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Atelier Tesoura",
+      "highlight": "<h1>O teu cabelo, <em>à medida.</em></h1>",
+      "highlightText": "O teu cabelo,"
+    }
+  },
+  {
+    "slug": "atlantico-fc",
+    "batch": 3,
+    "status": "supported",
+    "editor": {
+      "name": "Atlântico FC",
+      "pages": [
+        "index.html",
+        "academy.html",
+        "club.html",
+        "contact.html",
+        "match-detail.html",
+        "matches.html",
+        "membership.html",
+        "news-detail.html",
+        "news.html",
+        "player-detail.html",
+        "squad.html",
+        "tickets.html"
+      ],
+      "highlight": "<h2 class=\"section-title\" id=\"upcoming-heading\">Próximos Jogos</h2>",
+      "highlightText": "Próximos Jogos"
+    }
+  },
+  {
+    "slug": "aurea-stay",
+    "batch": 3,
+    "status": "supported",
+    "editor": {
+      "name": "Auréa Stay",
+      "pages": [
+        "index.html",
+        "about.html",
+        "contact.html",
+        "experiences.html",
+        "gallery.html",
+        "gastronomy.html",
+        "room-detail.html",
+        "rooms.html"
+      ],
+      "highlight": "<h1 class=\"immersive-hero-title\">Onde o silêncio ganha forma e o <span class=\"italic\">tempo corre devagar</span></h1>",
+      "highlightText": "Onde o silêncio ganha forma e o"
+    }
+  },
+  {
+    "slug": "automotive-showcase",
+    "batch": 2,
+    "status": "supported",
+    "editor": {
+      "name": "Velocitá Garage",
+      "highlight": "<h1 id=\"hero-titulo\">Sente a estrada<br><em>antes de ligar o motor.</em></h1>",
+      "highlightText": "Sente a estrada"
+    }
+  },
+  {
+    "slug": "cafe-aurora",
+    "batch": 0,
+    "status": "supported"
+  },
+  {
+    "slug": "casa-da-mesa",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Casa da Mesa",
+      "highlight": "<h1 id=\"hero-title\">O prazer de<br>estar <em>à mesa.</em></h1>",
+      "highlightText": "O prazer de"
+    }
+  },
+  {
+    "slug": "centro-saude-ribeira-clara",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Centro de Saúde da Ribeira Clara",
+      "highlight": "<h1>A sua saúde,<br><em>perto de si.</em></h1>",
+      "highlightText": "A sua saúde,"
+    }
+  },
+  {
+    "slug": "clinica-alvorada-dashboard",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Clínica Alvorada",
+      "highlight": "<h1 id=\"page-title\">Painel de consultas</h1>",
+      "highlightText": "Painel de consultas"
+    }
+  },
+  {
+    "slug": "clinica-movimento",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Clínica Movimento",
+      "highlight": "<h1>Volte a sentir-se <em>bem em movimento.</em></h1>",
+      "highlightText": "Volte a sentir-se"
+    }
+  },
+  {
+    "slug": "crypto-dashboard",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Vértice Crypto",
+      "highlight": "<h1>O próximo movimento<br>começa com uma visão clara<span>.</span></h1>",
+      "highlightText": "O próximo movimento"
+    }
+  },
+  {
+    "slug": "entrelinhas",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Entrelinhas",
+      "highlight": "<h2>Para descobrir</h2>",
+      "highlightText": "Para descobrir"
+    }
+  },
+  {
+    "slug": "estrato-startup",
+    "batch": 0,
+    "status": "supported"
+  },
+  {
+    "slug": "farmacia-do-jardim",
+    "batch": 0,
+    "status": "supported"
+  },
+  {
+    "slug": "finance-dashboard",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Balanço",
+      "highlight": "<h1 id=\"page-title\">Quanto entrou, quanto saiu <span>e o que sobrou.</span></h1>",
+      "highlightText": "Quanto entrou, quanto saiu"
+    }
+  },
+  {
+    "slug": "fitness-dashboard",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Ritmo",
+      "highlight": "<h1 id=\"welcome\">Bom ritmo, Miguel<span>!</span></h1>",
+      "highlightText": "Bom ritmo, Miguel"
+    }
+  },
+  {
+    "slug": "forma-norte",
+    "batch": 3,
+    "status": "supported",
+    "editor": {
+      "name": "Forma Norte",
+      "pages": [
+        "index.html",
+        "about.html",
+        "contact.html",
+        "project-detail.html",
+        "projects.html",
+        "service-detail.html",
+        "services.html"
+      ],
+      "highlight": "<h1 class=\"hero-title\">Espaços contemporâneos. Pensados para durar.</h1>",
+      "highlightText": "Espaços contemporâneos. Pensados para durar."
+    }
+  },
+  {
+    "slug": "gaming-community",
+    "batch": 2,
+    "status": "supported",
+    "editor": {
+      "name": "Pixel Porto",
+      "highlight": "<h1 id=\"destaques-titulo\">Joga, compara e descobre a próxima <span>sessão</span>.</h1>",
+      "highlightText": "Joga, compara e descobre a próxima"
+    }
+  },
+  {
+    "slug": "junta-vila-serena",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Junta de Freguesia de Vila Serena",
+      "highlight": "<h1>Uma freguesia<br>feita de <em>pessoas.</em></h1>",
+      "highlightText": "Uma freguesia"
+    }
+  },
+  {
+    "slug": "learning-platform",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Trilho",
+      "highlight": "<a class=\"brand\" href=\"#/\" aria-label=\"Trilho, página inicial\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><circle cx=\"14\" cy=\"14\" r=\"14\" fill=\"#e8622c\"/><path d=\"M7 19c4-1 3-6 7-6s3 5 7 4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg><span>Trilho</span></a>",
+      "highlightText": "Trilho",
+      "highlightOccurrences": 2,
+      "highlightLabel": "Marca"
+    }
+  },
+  {
+    "slug": "limiar-imobiliaria",
+    "batch": 2,
+    "status": "pending",
+    "reason": "O diálogo de imóvel altera os parâmetros do URL; falta validar esse fluxo no iframe."
+  },
+  {
+    "slug": "lume-configurator",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Lume Studio",
+      "highlight": "<h1>Uma forma.<br>Infinitas atmosferas.</h1>",
+      "highlightText": "Uma forma."
+    }
+  },
+  {
+    "slug": "lume-hair-studio",
+    "batch": 3,
+    "status": "pending",
+    "reason": "O fluxo de reserva usa armazenamento de sessão; falta validar a passagem de estado entre páginas."
+  },
+  {
+    "slug": "maison-albor",
+    "batch": 3,
+    "status": "pending",
+    "reason": "Os detalhes de produto dependem dos parâmetros do URL e do estado do carrinho; falta validar esse fluxo no iframe."
+  },
+  {
+    "slug": "margem-revista",
+    "batch": 3,
+    "status": "pending",
+    "reason": "A seleção de artigos depende dos parâmetros do URL; falta validar o carregamento do artigo correto no iframe."
+  },
+  {
+    "slug": "mercado-da-vila",
+    "batch": 3,
+    "status": "pending",
+    "reason": "A pesquisa entre páginas depende dos parâmetros do URL; falta validar a passagem da pesquisa no iframe."
+  },
+  {
+    "slug": "mercearia-da-esquina",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Mercearia da Esquina",
+      "highlight": "<h1>O sabor de <em>estar perto.</em></h1>",
+      "highlightText": "O sabor de"
+    }
+  },
+  {
+    "slug": "music-player",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Onda",
+      "highlight": "<h1>O mundo abranda.<br>O som fica.</h1>",
+      "highlightText": "O mundo abranda."
+    }
+  },
+  {
+    "slug": "nexo-ai",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "NEXO AI",
+      "highlight": "<h1>Bom dia, Maria <span>✳</span></h1>",
+      "highlightText": "Bom dia, Maria"
+    }
+  },
+  {
+    "slug": "oportuna-vagas",
+    "batch": 2,
+    "status": "pending",
+    "reason": "A seleção de vagas depende do histórico e dos parâmetros do URL; falta validar esse fluxo no iframe."
+  },
+  {
+    "slug": "orbit-saas",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Orbit",
+      "highlight": "<h1>Grandes ideias.<br>Uma nova <em>órbita.</em></h1>",
+      "highlightText": "Grandes ideias."
+    }
+  },
+  {
+    "slug": "pastelaria-doce",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Pastelaria Doce",
+      "highlight": "<h1>Os dias sabem <em>melhor</em> assim.</h1>",
+      "highlightText": "Os dias sabem"
+    }
+  },
+  {
+    "slug": "portfolio-developer",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Miguel Costa",
+      "highlight": "<h1>Boas ideias.<br>Código <em>com intenção.</em></h1>",
+      "highlightText": "Boas ideias."
+    }
+  },
+  {
+    "slug": "project-management",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Compasso",
+      "highlight": "<h1>Boas ideias, em movimento<span>.</span></h1>",
+      "highlightText": "Boas ideias, em movimento"
+    }
+  },
+  {
+    "slug": "pulso-conference",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "PULSO 2027",
+      "highlight": "<h1 id=\"hero-title\">O futuro<br>não espera.<br><span>Cria-o.</span></h1>",
+      "highlightText": "O futuro"
+    }
+  },
+  {
+    "slug": "rota-norte",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Rota Norte",
+      "highlight": "<h1>Há mais caminho<br>pela <em>frente.</em></h1>",
+      "highlightText": "Há mais caminho"
+    }
+  },
+  {
+    "slug": "sentinela-cyber",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Sentinela Cyber",
+      "highlight": "<h1>Segurança que vigia<br>enquanto <em>trabalha.</em></h1>",
+      "highlightText": "Segurança que vigia"
+    }
+  },
+  {
+    "slug": "solar-do-sossego",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Solar do Sossego",
+      "highlight": "<h1 id=\"hero-title\">Um solar à beira do silêncio.</h1>",
+      "highlightText": "Um solar à beira do silêncio."
+    }
+  },
+  {
+    "slug": "travel-explorer",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Atlas Aberto",
+      "highlight": "<h1 id=\"hero-title\">Há lugares que<br><em>ficam connosco.</em></h1>",
+      "highlightText": "Há lugares que"
+    }
+  },
+  {
+    "slug": "vertice-training-club",
+    "batch": 3,
+    "status": "pending",
+    "reason": "O formulário experimental requer armazenamento de sessão entre páginas; falta validar esse fluxo no iframe."
+  },
+  {
+    "slug": "weather-app",
+    "batch": 1,
+    "status": "supported",
+    "editor": {
+      "name": "Brisa Meteo",
+      "highlight": "<h2 id=\"h-title\">Próximas 24 horas</h2>",
+      "highlightText": "Próximas 24 horas"
+    }
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "slug": "architecture-studio",
+  "title": "Architecture Studio",
+  "layout": "fixed",
+  "pages": [
+    "index.html",
+    "casa.html",
+    "interior.html",
+    "volume.html"
+  ],
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Architecture Studio",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Architecture Studio — Arquitetura e interiores</title>",
+          "replace": "<title>{{value}} — Arquitetura e interiores</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "O espaço.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>O espaço.<br>A matéria.<br><span>A vida.</span></h1>",
+          "replace": "<h1>{{value}}<br>A matéria.<br><span>A vida.</span></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

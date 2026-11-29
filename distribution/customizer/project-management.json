@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "project-management",
+  "title": "Compasso",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Compasso",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Compasso — Gestão de projetos</title>",
+          "replace": "<title>{{value}} — Gestão de projetos</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Boas ideias, em movimento",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>Boas ideias, em movimento<span>.</span></h1>",
+          "replace": "<h1>{{value}}<span>.</span></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

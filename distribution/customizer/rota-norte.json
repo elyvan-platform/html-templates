@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "rota-norte",
+  "title": "Rota Norte",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Rota Norte",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Rota Norte | Posto de abastecimento</title>",
+          "replace": "<title>{{value}} | Posto de abastecimento</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Há mais caminho",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>Há mais caminho<br>pela <em>frente.</em></h1>",
+          "replace": "<h1>{{value}}<br>pela <em>frente.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

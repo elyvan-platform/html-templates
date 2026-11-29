@@ -37,6 +37,11 @@ test("secções: manifestos cumprem o contrato em cada template", async () => {
     const files = await filesOf(slug);
     const html = text(files.get("index.html"));
     const located = locateSections(html, manifest);
+    if (manifest.layout === "fixed") {
+      assert.deepEqual(located, [], slug);
+      assert.deepEqual(validateLayout(manifest, { hidden: ["inicio"] }), { layout: defaultLayout(manifest), errors: [], unknown: true }, slug);
+      continue;
+    }
     assert.ok(located.length >= 4, slug);
     assert.equal(new Set(manifest.sections.map(section => section.id)).size, manifest.sections.length);
     assert.ok(manifest.sections.some(section => section.locked && html.includes("<h1")), "o hero é fixo");
@@ -226,7 +231,7 @@ test("editor de secções: fluxo no browser e exportação fiel", { timeout: 150
   await page.keyboard.press("Space");
   await page.getByLabel("Variante de «Ementa»").selectOption("two");
   const sectionIds = () => preview.locator("main section").evaluateAll(nodes => nodes.map(node => node.id));
-  await page.waitForFunction(() => !document.querySelector("#device-frame").srcdoc.includes('id="sobre"'));
+  await preview.locator("#ementa.menu-two ~ #visita").waitFor({ state: "attached" });
   assert.deepEqual(await sectionIds(), ["inicio", "ementa", "visita"]);
   assert.equal(await preview.locator("#ementa").getAttribute("class"), "menu-section section menu-two");
   for (const width of [390, 768, 1440]) {
@@ -239,11 +244,12 @@ test("editor de secções: fluxo no browser e exportação fiel", { timeout: 150
   const redo = page.getByRole("button", { name: "Refazer" });
   await undo.click();
   await undo.click();
+  await preview.locator("#sobre ~ #visita").waitFor({ state: "attached" });
   assert.deepEqual(await sectionIds(), ["inicio", "ementa", "sobre", "visita"]);
   assert.equal(await page.getByLabel("Variante de «Ementa»").inputValue(), "default");
   await redo.click();
   await redo.click();
-  await page.waitForFunction(() => !document.querySelector("#device-frame").srcdoc.includes('id="sobre"'));
+  await preview.locator("#ementa.menu-two").waitFor({ state: "attached" });
   await page.getByLabel("Nome", { exact: true }).fill("Aurora Nova");
   await preview.getByRole("link", { name: "Aurora Nova, início" }).waitFor();
   await page.getByRole("button", { name: "Repor tudo" }).click();
@@ -294,6 +300,7 @@ test("secções: layout extremo carrega sem erros nos três templates", { timeou
   page.on("pageerror", error => errors.push(error.message));
   await page.route("**/*", request => new URL(request.request().url()).protocol === "file:" ? request.continue() : request.abort());
   for (const [slug, manifest] of manifests) {
+    if (manifest.layout === "fixed") continue;
     for (const [name, layout] of [["extremo", extreme(manifest)], ["invertido", allVariants(manifest)]]) {
       const files = await filesOf(slug);
       const { values } = validateConfig(manifest, {});

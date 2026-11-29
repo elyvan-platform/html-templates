@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "nexo-ai",
+  "title": "NEXO AI",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "NEXO AI",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>NEXO AI | Centro de operações</title>",
+          "replace": "<title>{{value}} | Centro de operações</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Bom dia, Maria",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>Bom dia, Maria <span>✳</span></h1>",
+          "replace": "<h1>{{value}} <span>✳</span></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "agencia-criativa",
+  "title": "Agência Criativa",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Agência Criativa",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Agência Criativa | Estúdio de branding e design</title>",
+          "replace": "<title>{{value}} | Estúdio de branding e design</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Marcas",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 id=\"hero-titulo\"><span class=\"line\">Marcas</span><span class=\"line outline\">com ruído</span><span class=\"line\">q.b.</span></h1>",
+          "replace": "<h1 id=\"hero-titulo\"><span class=\"line\">{{value}}</span><span class=\"line outline\">com ruído</span><span class=\"line\">q.b.</span></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

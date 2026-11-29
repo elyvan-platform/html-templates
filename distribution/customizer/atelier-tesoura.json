@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "atelier-tesoura",
+  "title": "Atelier Tesoura",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Atelier Tesoura",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Atelier Tesoura | Salão de cabeleireiro</title>",
+          "replace": "<title>{{value}} | Salão de cabeleireiro</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "O teu cabelo,",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>O teu cabelo, <em>à medida.</em></h1>",
+          "replace": "<h1>{{value}} <em>à medida.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

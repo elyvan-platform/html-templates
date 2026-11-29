@@ -1,3 +1,5 @@
+import { editablePages, entryPage, variantFile } from "./paths.mjs";
+import { previewDocument } from "./preview.mjs";
 import { applyCustomization, exportConfig, packageCustomization } from "./apply.mjs";
 import { readConfig, validateConfig, validateImage } from "./fields.mjs";
 import { crc32, encodeZip, parseZip } from "./zip-core.mjs";
@@ -15,7 +17,12 @@ const rights = byId("image-rights");
 const zipButton = byId("export-zip");
 const jsonButton = byId("export-json");
 const importer = byId("import-json");
-const decoder = new TextDecoder();
+const pagePicker = byId("preview-page");
+const pages = editablePages(manifest);
+let previewPage = entryPage(manifest);
+let previewFragment = "";
+let lastValidFiles;
+if (pagePicker) pagePicker.value = previewPage;
 const root = new URL(`/src/${manifest.slug}/`, location.origin).href;
 const fields = manifest.fields.map(field => ({ ...field, input: byId(`field-${field.id}`) }));
 const images = fields.filter(field => field.type === "image");
@@ -85,13 +92,30 @@ function refresh() {
   if (errors.length || pending.size || !originals) return;
   const previewSources = new Map([...assets].map(([id, asset]) => [id, asset.preview]));
   const files = applyCustomization({ manifest, files: originals, values, assets, previewSources, layout });
-  const css = decoder.decode(files.get("assets/style.css"));
-  const html = decoder.decode(files.get("index.html"))
-    .replace("<head>", '<head><base href="about:srcdoc">')
-    .replace('<link rel="stylesheet" href="assets/style.css">', () => `<style>${css}</style>`)
-    .replace('src="assets/main.js"', () => `src="${root}assets/main.js"`)
-    .replace('href="../../index.html"', () => `href="${location.origin}/"`);
+  lastValidFiles = files;
+  renderPreview();
+}
+
+function renderPreview() {
+  if (!lastValidFiles) return;
+  const html = previewDocument(lastValidFiles, originals, previewPage, root, pages, previewFragment);
   if (frame.srcdoc !== html) frame.srcdoc = html;
+}
+
+function selectPreview(page, fragment = "") {
+  previewPage = page;
+  previewFragment = fragment;
+  pagePicker.value = page;
+  renderPreview();
+}
+
+if (pagePicker) {
+  pagePicker.addEventListener("change", () => selectPreview(pagePicker.value));
+  window.addEventListener("message", event => {
+    if (event.source !== frame.contentWindow || event.origin !== "null" || !pages.includes(event.data?.page)) return;
+    const fragment = typeof event.data.fragment === "string" && event.data.fragment.startsWith("#") ? event.data.fragment : "";
+    selectPreview(event.data.page, fragment);
+  });
 }
 
 function scheduleRefresh() {
@@ -462,7 +486,8 @@ history.reset(getState());
 updateButtons();
 byId("zip-compatibility").hidden = canInflate;
 try {
-  const paths = new Set(["index.html", "assets/style.css", ...fields.flatMap(field => field.targets.map(target => target.file))]);
+  const paths = new Set([...pages, ...fields.flatMap(field => field.targets.map(target => target.file))]);
+  if (sections.some(section => section.variants?.length)) paths.add(variantFile(manifest));
   originals = new Map(await Promise.all([...paths].map(async file => [file, await fetchBytes(root + file)])));
   refresh();
 } catch (error) {

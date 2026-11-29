@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "casa-da-mesa",
+  "title": "Casa da Mesa",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Casa da Mesa",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Casa da Mesa | Restaurante</title>",
+          "replace": "<title>{{value}} | Restaurante</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "O prazer de",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 id=\"hero-title\">O prazer de<br>estar <em>à mesa.</em></h1>",
+          "replace": "<h1 id=\"hero-title\">{{value}}<br>estar <em>à mesa.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

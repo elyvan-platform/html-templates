@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "portfolio-developer",
+  "title": "Miguel Costa",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Miguel Costa",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Miguel Costa — Portfolio Developer</title>",
+          "replace": "<title>{{value}} — Portfolio Developer</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Boas ideias.",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>Boas ideias.<br>Código <em>com intenção.</em></h1>",
+          "replace": "<h1>{{value}}<br>Código <em>com intenção.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

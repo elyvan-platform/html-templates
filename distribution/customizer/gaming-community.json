@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "gaming-community",
+  "title": "Pixel Porto",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Pixel Porto",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Pixel Porto | Comunidade Gaming</title>",
+          "replace": "<title>{{value}} | Comunidade Gaming</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Joga, compara e descobre a próxima",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 id=\"destaques-titulo\">Joga, compara e descobre a próxima <span>sessão</span>.</h1>",
+          "replace": "<h1 id=\"destaques-titulo\">{{value}} <span>sessão</span>.</h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

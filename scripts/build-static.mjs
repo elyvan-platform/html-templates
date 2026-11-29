@@ -1,3 +1,4 @@
+import { validateInventory } from "./customizer-catalog.mjs";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -73,17 +74,18 @@ export async function buildStatic({ outDir = "dist", publicBuild = false, origin
     throw new Error(`Diretório de saída inseguro: ${out}`);
   }
 
+  const templates = await listTemplateDirectories();
+  validateInventory(templates);
+  const customizers = await loadCustomizerManifests();
+
   await fs.rm(out, { recursive: true, force: true });
   await fs.mkdir(out, { recursive: true });
-
-  const templates = await listTemplateDirectories();
 
   await fs.writeFile(path.join(out, "index.html"), renderShowcasePage(templates, seo));
 
   await fs.mkdir(path.join(out, "en"), { recursive: true });
   await fs.writeFile(path.join(out, "en", "index.html"), renderShowcasePage(templates, { ...seo, lang: "en" }));
 
-  const customizers = await loadCustomizerManifests();
   for (const template of templates) {
     const dir = path.join(out, "templates", template.slug);
     await fs.mkdir(dir, { recursive: true });

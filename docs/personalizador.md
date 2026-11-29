@@ -1,8 +1,8 @@
 # Personalizador de templates
 
-O botão **Personalizar** na página portuguesa do Café Aurora, da Farmácia do Jardim ou da Estrato abre o editor. Este funciona no browser, tanto com `npm run dev` como no build estático. O preview tem vistas mobile, tablet e desktop. Enquanto houver erros, mantém a última pré-visualização válida.
+O botão **Personalizar** nos cartões e nas páginas dos templates suportados abre o editor. Este funciona no browser, tanto com `npm run dev` como no build estático. O preview tem vistas mobile, tablet e desktop. Enquanto houver erros, mantém a última pré-visualização válida.
 
-Use **Exportar configuração (.json)** para guardar os valores e os metadados dos ficheiros. Ao importar a configuração, volte a selecionar as imagens indicadas. Use **Descarregar ZIP personalizado** para obter o site e os seus ficheiros. Extraia o ZIP e abra `index.html`. O HTML, o CSS, o JavaScript e as imagens carregadas acompanham o pacote. Os recursos remotos do template continuam a depender da rede. Num browser sem suporte para descompactar deflate raw, o preview e o JSON continuam disponíveis.
+Use **Exportar configuração (.json)** para guardar os valores e os metadados dos ficheiros. Ao importar a configuração, volte a selecionar as imagens indicadas. Use **Descarregar ZIP personalizado** para obter o site e os seus ficheiros. Extraia o ZIP e abra a página de entrada (normalmente `index.html`). O HTML, o CSS, o JavaScript e as imagens carregadas acompanham o pacote. Os recursos remotos do template continuam a depender da rede. Num browser sem suporte para descompactar deflate raw, o preview e o JSON continuam disponíveis.
 
 ## Contrato do manifesto
 
@@ -21,16 +21,30 @@ Um alvo literal indica `file`, `find` e, opcionalmente, `replace` e `count`. O c
 
 Em `contrast`, cada par tem `fg`, `bg` e `min`. Use os identificadores dos campos de cor ou uma cor hexadecimal fixa. Para texto de tamanho normal, use pelo menos 4,5:1. Escolha os pares a partir das combinações efetivas do template, incluindo texto fixo sobre um fundo editável. Os pares declarados são validados antes da exportação.
 
-Para acrescentar um template de uma página com `assets/style.css` e o script clássico `assets/main.js`, crie o manifesto e atualize a lista de templates no teste `test/customizer.test.mjs`. Corra esse teste para confirmar as contagens, os contextos e a identidade dos valores originais sobre o ZIP criado pelo pipeline de distribuição.
+## Inventário e promoção
+
+`distribution/customizer-catalog.json` inventaria os 46 slugs descobertos por `listTemplateDirectories()` e declara o lote e o estado de cada um. Um template pendente mantém o viewer e o ZIP original. O motivo está registado na sua entrada. Só os templates suportados têm manifesto publicável e rota de editor.
+
+Os novos editores expõem o nome no título da página e um destaque ou marca visível, com layout fixo. As descrições destes campos estão no registo. Os três contratos originais, com campos e secções específicos, têm fonte em `distribution/customizer-sources/`. Os manifestos em `distribution/customizer/` são gerados a partir dessas descrições e do ZIP original:
+
+```sh
+node scripts/generate-customizer.mjs
+node scripts/generate-customizer.mjs --check
+npm test
+```
+
+O modo `--check` compara os artefactos sem escrever ficheiros e apresenta o total e as pendências por lote. A CI verifica a igualdade dos inventários, os valores originais byte a byte e a aplicação e exportação de cada campo. Antes de promover um slug, confirme os alvos em todas as páginas afetadas, o texto após o arranque e interações do JavaScript, os recursos locais e a navegação no preview e no ZIP extraído. Atualize também a montra com `node scripts/generate-showcase.mjs`.
+
+Os manifestos podem declarar `entry` (por omissão, `index.html`), `pages` (por omissão, só a entrada) e `variantFile` (por omissão, `assets/style.css`). O seletor de página e as ligações sem parâmetros entre páginas declaradas usam a edição em memória. O preview mantém a ordem de carregamento do template e resolve recursos relativamente à página ou à folha de estilo que os referencia.
 
 ## Secções declarativas
 
-Um manifesto pode declarar `sections` (continua em `schemaVersion: 1`; sem esta chave o editor funciona como antes). Não há HTML nem CSS escrito pelo utilizador: o utilizador só escolhe a ordem, a visibilidade e uma variante de uma lista fechada. Cada secção, por ordem no documento, tem:
+Declare `layout: "fixed"` quando o layout é fixo. Templates com disposição editável declaram `sections` na página de entrada, mantendo `schemaVersion: 1`. Não há HTML nem CSS escrito pelo utilizador: o utilizador só escolhe a ordem, a visibilidade e uma variante de uma lista fechada. Cada secção, por ordem no documento, tem:
 
-- `id`, `label` e `start`: o literal exato da etiqueta de abertura em `index.html` (uma única ocorrência, com atributo `class`). O fim é o primeiro `</section>` seguinte e não pode haver `<section` aninhada.
+- `id`, `label` e `start`: o literal exato da etiqueta de abertura na página de entrada (uma única ocorrência, com atributo `class`). O fim é o primeiro `</section>` seguinte e não pode haver `<section` aninhada.
 - `locked: true`: a secção mantém o lugar e não se oculta. É obrigatório no hero (contém o `h1`) e nas secções de que `assets/main.js` depende.
 - `optional: true`: a secção pode ser ocultada. Todas as ocorrências de `href="#<id>"` fora dela têm de ser cobertas por `nav` (o literal da ligação no menu, uma única ocorrência) ou por `links` (outros literais, removidos com a secção). Secções com CTAs essenciais não são opcionais.
-- `variants`: lista de `{ id, label, class, css }`. A variante acrescenta `class` à etiqueta da secção e o `css` é anexado ao fim de `assets/style.css`. Só alteram disposição (sem cores nem `url(`, `@import` ou `!important`), e os seletores começam por `.<class>`; é permitido um `@media` simples à volta.
+- `variants`: lista de `{ id, label, class, css }`. A variante acrescenta `class` à etiqueta da secção e o `css` é anexado ao fim de `variantFile`. Só alteram disposição (sem cores nem `url(`, `@import` ou `!important`), e os seletores começam por `.<class>`; é permitido um `@media` simples à volta.
 
 As secções móveis ocupam os lugares das secções móveis do original, por isso o conteúdo entre secções não muda. O menu mantém a sua ordem enquanto as secções estão na ordem original; depois de reordenar, segue a ordem das secções. Os números das eyebrows ("01 / …") não são renumerados. Os campos podem ter `section: "<id>"` ou `group: "theme"` para agrupar o formulário. Um campo tem de ficar inteiramente dentro de uma secção ou inteiramente fora de todas, e não pode tocar na etiqueta `start`.
 
@@ -38,13 +52,13 @@ O estado de layout é `{ order, hidden, variants }`. Aparece como `layout` em `p
 
 **Anular e repor.** O editor guarda até 100 estados (a escrita seguida no mesmo campo conta como um). "Anular", "Refazer" (Ctrl/⌘+Z e Ctrl/⌘+Shift+Z fora dos campos de texto), "Repor secções" e "Repor tudo" não pedem confirmação porque são anuláveis. Abrir um projeto reinicia o histórico. Ao restaurar uma imagem, o campo de ficheiro não mostra o nome, mas o botão "Remover" indica que há imagem.
 
-Para generalizar a outro template, acrescente `sections` ao manifesto e corra `test/customizer-sections.test.mjs`, que valida âncoras, navegação, CSS das variantes e um layout extremo.
+Ao declarar `sections` para outro template, corra `test/customizer-sections.test.mjs`, que valida âncoras, navegação, CSS das variantes e um layout extremo.
 
 ## Imagens, isolamento e licenças
 
 Os ficheiros são lidos no browser. O editor verifica tamanho, assinatura e capacidade de descodificar a imagem. Os nomes de origem não são usados no ZIP. O iframe de preview tem origem opaca, usa `sandbox="allow-scripts"` e recebe as imagens carregadas como URLs `data:`.
 
-O ZIP personalizado parte do ZIP de distribuição. Preserva `LICENSE.txt` e as atribuições em `THIRD-PARTY.md` e inclui `personalizacao.json`. Se houver imagens próprias, exige uma declaração de direitos e regista os respetivos caminhos em `THIRD-PARTY.md`. A licença do código continua a ser **Todos os direitos reservados**. Os dados e serviços de demonstração devem ser confirmados antes de usar o template.
+O ZIP personalizado parte do ZIP de distribuição. Preserva `LICENSE.txt` e as atribuições em `THIRD-PARTY.md` e inclui `personalizacao.json`. Se houver imagens próprias, exige uma declaração de direitos e regista os respetivos caminhos em `THIRD-PARTY.md`. A licença do código é a indicada no ZIP original. Os dados e serviços de demonstração devem ser confirmados antes de usar o template.
 
 O editor também é acessível a partir do cartão do template na montra (PT e EN) e do viewer EN, com `hreflang="pt-PT"` porque o editor só existe em português.
 

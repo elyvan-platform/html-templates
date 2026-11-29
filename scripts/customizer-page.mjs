@@ -1,19 +1,17 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
+import { manifestDir, supportedSlugs, validateManifest } from "./customizer-catalog.mjs";
 import { downloadLicenseLabel, escapeHtml, page, previewStage, stage } from "./showcase-lib.mjs";
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
+export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "history.mjs", "paths.mjs", "preview.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "sections.mjs", "zip-core.mjs"];
 
-const manifestDir = new URL("../distribution/customizer/", import.meta.url);
-export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "history.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "sections.mjs", "zip-core.mjs"];
+export async function loadCustomizerManifest(slug) {
+  if (!supportedSlugs.has(slug)) return null;
+  const manifest = JSON.parse(await readFile(new URL(`${slug}.json`, manifestDir), "utf8"));
+  return validateManifest(manifest, slug);
+}
 
 export async function loadCustomizerManifests() {
-  const files = (await readdir(manifestDir)).filter(file => /^[a-z0-9-]+\.json$/.test(file));
-  return new Map(await Promise.all(files.map(async file => {
-    const manifest = JSON.parse(await readFile(new URL(file, manifestDir), "utf8"));
-    if (file !== `${manifest.slug}.json` || manifest.schemaVersion !== 1) {
-      throw new Error(`Manifesto de personalização inválido: ${file}.`);
-    }
-    return [manifest.slug, manifest];
-  })));
+  return new Map(await Promise.all([...supportedSlugs].map(async slug => [slug, await loadCustomizerManifest(slug)])));
 }
 
 function renderField(field) {
@@ -36,7 +34,7 @@ ${image ? `<button type="button" data-remove="${escapeHtml(field.id)}" hidden>Re
 
 function renderSections(manifest) {
   const sections = manifest.sections ?? [];
-  if (!sections.length) return "";
+  if (!sections.length) return '<p id="section-panel">Este template tem um layout fixo.</p>';
   const items = sections.map(section => {
     const id = escapeHtml(section.id);
     const label = escapeHtml(section.label);
@@ -124,6 +122,8 @@ ${renderFields(manifest)}
 <div><label for="import-json">Importar configuração (.json)</label><input id="import-json" type="file" accept=".json,application/json"></div></div>
 <p id="customizer-status" role="status"></p></form>
 <section class="custom-preview" aria-labelledby="customizer-preview-title"><div class="preview-toolbar"><h2 id="customizer-preview-title">Pré-visualização</h2>${previewStage(lang)}</div>
+${manifest.pages?.length > 1 ? `<label for="preview-page">Página da pré-visualização</label>
+<select id="preview-page">${manifest.pages.map(file => `<option>${escapeHtml(file)}</option>`).join("")}</select>` : ""}
 ${stage(lang, "about:blank", manifest.title, "allow-scripts")}</section></div>
 <script type="application/json" id="customizer-manifest">${JSON.stringify(manifest).replace(/</g, "\\u003c")}</script>
 <script type="module" src="/customizer/editor.mjs"></script></main>`);

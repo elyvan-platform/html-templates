@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
+import { supportedSlugs } from "./customizer-catalog.mjs";
+import { readFileSync } from "node:fs";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
@@ -69,7 +70,7 @@ export async function extractTemplateMeta(slug, html) {
     slug,
     featured: featuredSlugs.has(slug),
     reuseApproved: isReuseApproved(slug),
-    customizable: existsSync(path.join(rootDir, "distribution", "customizer", `${slug}.json`)),
+    customizable: supportedSlugs.has(slug),
     name,
     description,
     previewHref,

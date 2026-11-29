@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
+import { catalog, supportedSlugs, validateManifest } from "../scripts/customizer-catalog.mjs";
+import { verifyCatalog } from "../scripts/generate-customizer.mjs";
 import { buildStatic } from "../scripts/build-static.mjs";
 import { customizerModules, loadCustomizerManifests, renderCustomizerPage } from "../scripts/customizer-page.mjs";
 import { applyCustomization, exportConfig } from "../scripts/customizer/apply.mjs";
@@ -17,6 +19,17 @@ import { readZip } from "../scripts/zip-lib.mjs";
 
 const manifests = await loadCustomizerManifests();
 const templates = await listTemplateDirectories();
+
+test("o inventário e os manifestos gerados correspondem aos ZIPs originais", async () => {
+  assert.equal((await verifyCatalog()).length, 46);
+  assert.throws(() => validateManifest({ slug: "invalid", schemaVersion: 1 }, "invalid"), /Manifesto inválido/);
+  const manifest = manifests.get("cafe-aurora");
+  const files = unpack(await buildTemplateZip(templates.find(item => item.slug === manifest.slug)), manifest.slug);
+  const ambiguous = new Map(files).set("index.html", Buffer.concat([files.get("index.html"), files.get("index.html")]));
+  assert.throws(() => applyCustomization({ manifest, files: ambiguous, values: {} }), /Âncora inválida/);
+  files.delete("assets/style.css");
+  assert.throws(() => applyCustomization({ manifest, files, values: {} }), /Ficheiro em falta/);
+});
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGPQsVUCAAEkAIzQr3usAAAAAElFTkSuQmCC", "base64");
 const unpack = (zip, slug) => new Map(readZip(zip).map(({ name, data }) => {
   assert.ok(name.startsWith(`${slug}/`), name);
@@ -24,7 +37,7 @@ const unpack = (zip, slug) => new Map(readZip(zip).map(({ name, data }) => {
 }));
 
 test("manifestos: âncoras e valores originais preservam os ficheiros empacotados", async () => {
-  assert.deepEqual([...manifests.keys()].sort(), ["cafe-aurora", "estrato-startup", "farmacia-do-jardim"]);
+  assert.deepEqual(new Set(manifests.keys()), supportedSlugs);
   for (const [slug, manifest] of manifests) {
     const template = templates.find(item => item.slug === slug);
     assert.ok(template?.customizable);
@@ -41,10 +54,10 @@ test("manifestos: âncoras e valores originais preservam os ficheiros empacotado
       if (field.altField) assert.ok(ids.has(field.altField));
       if (field.type === "image") assert.ok(field.maxBytes > 0);
       for (const target of field.targets) {
-        assert.ok(target.file === "index.html" || target.file === "assets/style.css");
+        assert.ok((manifest.pages ?? ["index.html"]).includes(target.file) || target.file.endsWith(".css"));
         if (field.type === "url") assert.equal(target.replace, 'href="{{value}}"');
         if (target.cssVar) assert.equal(field.type, "color");
-        if (target.find && target.file === "index.html") {
+        if (target.find && target.file.endsWith(".html")) {
           const html = files.get(target.file).toString();
           const excluded = [...html.matchAll(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi)];
           let start = html.indexOf(target.find);
@@ -139,7 +152,22 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
   const dir = await mkdtemp(path.join(os.tmpdir(), "customizer-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const outDir = path.join(dir, "dist");
+  const staleRoute = path.join(outDir, "personalizar", catalog.find(item => item.status === "pending").slug);
+  await mkdir(staleRoute, { recursive: true });
+  await writeFile(path.join(staleRoute, "index.html"), "Editor retirado");
   await buildStatic({ outDir });
+  assert.deepEqual(new Set(await readdir(path.join(outDir, "personalizar"))), supportedSlugs);
+  for (const prefix of ["", "en"]) {
+    const home = await readFile(path.join(outDir, prefix, "index.html"), "utf8");
+    assert.equal((home.match(/data-customizable="true"/g) ?? []).length, supportedSlugs.size);
+    for (const template of templates) {
+      const viewer = await readFile(path.join(outDir, prefix, "templates", template.slug, "index.html"), "utf8");
+      const route = `href="/personalizar/${template.slug}/"`;
+      assert.equal(home.includes(route), supportedSlugs.has(template.slug), template.slug);
+      assert.equal(viewer.includes(route), supportedSlugs.has(template.slug), template.slug);
+      assert.ok(viewer.includes(`href="/downloads/${template.slug}.zip"`), template.slug);
+    }
+  }
   for (const [slug, manifest] of manifests) {
     const expected = renderCustomizerPage(templates.find(template => template.slug === slug), manifest);
     assert.equal(await readFile(path.join(outDir, "personalizar", slug, "index.html"), "utf8"), expected);
@@ -163,7 +191,9 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
   });
   const slug = "cafe-aurora";
   const route = `${base}/personalizar/${slug}`;
-  assert.equal((await fetch(`${base}/personalizar/admin-dashboard/`)).status, 404);
+  for (const { slug, status } of catalog) {
+    assert.equal((await fetch(`${base}/personalizar/${slug}/`)).status, status === "supported" ? 200 : 404, slug);
+  }
   assert.equal((await fetch(`${base}/customizer/customizer-page.mjs`)).status, 404);
   assert.match((await fetch(`${base}/customizer/editor.mjs`)).headers.get("content-type"), /^text\/javascript/);
   assert.equal(await (await fetch(route)).text(), await readFile(path.join(outDir, "personalizar", slug, "index.html"), "utf8"));
@@ -176,6 +206,13 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
     const url = new URL(request.request().url());
     return url.origin === base || url.protocol === "file:" ? request.continue() : request.abort();
   });
+  for (const prefix of ["", "en/"]) {
+    await page.goto(`${base}/${prefix}`);
+    await page.locator("#customizable-filter").click();
+    const visible = await page.locator(".template-card:visible").evaluateAll(cards => cards.map(card => card.dataset.slug));
+    assert.deepEqual(new Set(visible), supportedSlugs, prefix);
+  }
+
   await page.goto(`${base}/templates/${slug}`);
   await page.getByRole("link", { name: "Personalizar", exact: true }).click();
   assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex");
@@ -268,4 +305,95 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
   assert.equal(await page.locator("body").evaluate(node => getComputedStyle(node).color), "rgb(34, 51, 68)");
   const background = await page.locator(".hero-image").evaluate(node => getComputedStyle(node).backgroundImage);
   assert.ok(background.includes(pathToFileURL(path.join(extracted, "assets/custom/hero-image.png")).href), background);
+
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  for (const [slug, manifest] of manifests) {
+    if (manifest.layout !== "fixed") continue;
+    await page.goto(`${base}/personalizar/${slug}/`);
+    assert.match(await page.locator("#section-panel").textContent(), /layout fixo/);
+    await page.locator("#field-highlight").fill("Texto personalizado");
+    try {
+      const role = manifest.fields.find(field => field.id === "highlight").label === "Marca" ? "link" : "heading";
+      await preview.getByRole(role, { name: /Texto personalizado/i }).waitFor({ timeout: 5000 });
+    } catch (error) {
+      throw new Error(`${slug}: ${await page.locator("#customizer-status").textContent()}`, { cause: error });
+    }
+    assert.deepEqual(errors, [], slug);
+  }
+
+  await page.goto(`${base}/personalizar/admin-dashboard/`);
+  await page.locator("#field-highlight").fill("Painel personalizado");
+  const dashboardTitle = preview.getByRole("heading", { name: "Painel personalizado" });
+  await dashboardTitle.waitFor();
+  await preview.getByRole("link", { name: "Utilizadores", exact: true }).click();
+  await preview.getByRole("link", { name: "Visão geral", exact: true }).click();
+  await dashboardTitle.waitFor();
+
+  await page.goto(`${base}/personalizar/learning-platform/`);
+  await page.locator("#field-highlight").fill("Aprendizagem");
+  const learningBrand = preview.getByRole("link", { name: /Aprendizagem/ });
+  await learningBrand.waitFor();
+  await preview.getByRole("link", { name: "O meu progresso" }).click();
+  await preview.getByRole("heading", { name: "O meu progresso" }).waitFor();
+  await learningBrand.waitFor();
+
+  await page.goto(`${base}/personalizar/ai-chat-interface/`);
+  await page.locator("#field-highlight").fill("Conversa");
+  const chatBrand = preview.getByRole("link", { name: "Conversa Chat" });
+  await chatBrand.waitFor();
+  await preview.getByRole("button", { name: /Nova conversa/ }).click();
+  await chatBrand.waitFor();
+
+  await page.goto(`${base}/personalizar/music-player/`);
+  await preview.locator("#now-cover").evaluate(image => image.decode());
+
+  await page.goto(`${base}/personalizar/automotive-showcase/`);
+  await page.locator("#field-highlight").fill("Destaque automóvel");
+  const automotiveTitle = preview.getByRole("heading", { name: /Destaque automóvel/ });
+  await automotiveTitle.waitFor();
+  const swatch = preview.locator("#swatches button").nth(1);
+  await swatch.click();
+  assert.equal(await swatch.getAttribute("aria-pressed"), "true");
+  await automotiveTitle.waitFor();
+
+  await page.goto(`${base}/personalizar/weather-app/`);
+  await page.locator("#field-highlight").fill("Previsão personalizada");
+  await preview.getByRole("heading", { name: "Previsão personalizada" }).waitFor();
+  await preview.locator('[data-unit="F"]').click();
+  assert.equal(await preview.locator('[data-unit="F"]').getAttribute("aria-pressed"), "true");
+  await preview.getByRole("heading", { name: "Previsão personalizada" }).waitFor();
+
+  await page.goto(`${base}/personalizar/forma-norte/`);
+  await page.locator("#field-page-name").fill("Atelier de exemplo");
+  await preview.locator("h1").waitFor();
+  const studio = page.frames().find(item => item.url() === "about:srcdoc");
+  await studio.waitForFunction(() => document.title.startsWith("Atelier de exemplo"), null, { timeout: 5000 });
+  await preview.locator('nav a[href="projects.html"]').first().click();
+  await studio.waitForFunction(() => document.title.includes("Projetos") && document.title.includes("Atelier de exemplo"), null, { timeout: 5000 });
+  assert.equal(await page.locator("#preview-page").inputValue(), "projects.html");
+  assert.equal(await preview.locator('link[href$="/tokens.css"]').evaluate(link => link.href), `${base}/src/forma-norte/assets/css/tokens.css`);
+  const [studioZip] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Descarregar ZIP personalizado" }).click(),
+  ]);
+  const studioFiles = unpack(await readFile(await studioZip.path()), "forma-norte");
+  for (const [name, data] of studioFiles) {
+    const target = path.join(dir, "forma-norte", name);
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, data);
+  }
+  await page.goto(pathToFileURL(path.join(dir, "forma-norte", "projects.html")).href);
+  assert.match(await page.title(), /Atelier de exemplo/);
+
+  await page.addInitScript(() => { globalThis.DecompressionStream = undefined; });
+  await page.goto(`${base}/personalizar/forma-norte/`);
+  await page.locator("#field-page-name").fill("Atelier sem descompressão");
+  await page.locator("#preview-page").selectOption("projects.html");
+  await preview.locator("h1").waitFor();
+  const fallback = page.frames().find(item => item.url() === "about:srcdoc");
+  await fallback.waitForFunction(() => document.title.includes("Atelier sem descompressão"), null, { timeout: 5000 });
+  assert.equal(await page.locator("#export-zip").isDisabled(), true);
+  assert.equal(await page.locator("#export-json").isEnabled(), true);
+  assert.deepEqual(errors, []);
 });

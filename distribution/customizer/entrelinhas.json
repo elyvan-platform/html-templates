@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "entrelinhas",
+  "title": "Entrelinhas",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Entrelinhas",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Entrelinhas — Rede social</title>",
+          "replace": "<title>{{value}} — Rede social</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Para descobrir",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h2>Para descobrir</h2>",
+          "replace": "<h2>{{value}}</h2>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

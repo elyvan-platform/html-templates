@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "pastelaria-doce",
+  "title": "Pastelaria Doce",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Pastelaria Doce",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Pastelaria Doce | Feito para adoçar o dia</title>",
+          "replace": "<title>{{value}} | Feito para adoçar o dia</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Os dias sabem",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1>Os dias sabem <em>melhor</em> assim.</h1>",
+          "replace": "<h1>{{value}} <em>melhor</em> assim.</h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

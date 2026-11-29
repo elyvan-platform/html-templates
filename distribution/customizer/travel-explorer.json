@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "travel-explorer",
+  "title": "Atlas Aberto",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Atlas Aberto",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Atlas Aberto | Travel Explorer</title>",
+          "replace": "<title>{{value}} | Travel Explorer</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Há lugares que",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 id=\"hero-title\">Há lugares que<br><em>ficam connosco.</em></h1>",
+          "replace": "<h1 id=\"hero-title\">{{value}}<br><em>ficam connosco.</em></h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "ai-chat-interface",
+  "title": "Lume Chat",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Lume Chat",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Lume Chat | Interface de conversa com assistentes (demo)</title>",
+          "replace": "<title>{{value}} | Interface de conversa com assistentes (demo)</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Marca",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Lume",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<a class=\"brand\" href=\"#\" aria-label=\"Lume Chat\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"16\" cy=\"16\" r=\"4\" fill=\"currentColor\"/></svg><span>Lume</span></a>",
+          "replace": "<a class=\"brand\" href=\"#\" aria-label=\"{{value}} Chat\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"16\" cy=\"16\" r=\"4\" fill=\"currentColor\"/></svg><span>{{value}}</span></a>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}

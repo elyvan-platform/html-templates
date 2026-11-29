@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "clinica-alvorada-dashboard",
+  "title": "Clínica Alvorada",
+  "layout": "fixed",
+  "fields": [
+    {
+      "id": "page-name",
+      "label": "Nome no título da página",
+      "type": "text",
+      "required": true,
+      "maxLength": 100,
+      "default": "Clínica Alvorada",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<title>Clínica Alvorada | Painel de consultas</title>",
+          "replace": "<title>{{value}} | Painel de consultas</title>"
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "label": "Texto de destaque",
+      "type": "text",
+      "required": true,
+      "maxLength": 140,
+      "default": "Painel de consultas",
+      "targets": [
+        {
+          "file": "index.html",
+          "find": "<h1 id=\"page-title\">Painel de consultas</h1>",
+          "replace": "<h1 id=\"page-title\">{{value}}</h1>"
+        }
+      ]
+    }
+  ],
+  "contrast": []
+}
