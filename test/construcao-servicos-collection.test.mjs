@@ -5,6 +5,7 @@ import path from 'node:path';
 import { before, after, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { runInNewContext } from 'node:vm';
+import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 import { catalog, validateManifest } from '../scripts/customizer-catalog.mjs';
 import { applyCustomization } from '../scripts/customizer/apply.mjs';
@@ -17,7 +18,7 @@ import { readZip } from '../scripts/zip-lib.mjs';
 const collection = [
   ['ar-sereno', 'Ar Sereno Climatização', 'area', { service: 'install', units: 1, area: 20, prepared: 'no', access: 'easy' }],
   ['beiral-caleiros', 'Beiral Caleiros', 'length', { service: 'install', length: 10, material: 'pvc', floors: 1, pipes: 0, cleanup: 'no' }],
-  ['traco-remodelacoes', 'Traço Remodelações', 'area', { service: 'kitchen', area: 12, finish: 'base', demolition: 'no' }],
+  ['traco-remodelacoes', 'Traço Remodelações', 'width', { customer: 'Ana Silva', width: '4', length: '5', finish: 'standard' }],
 ];
 const templates = await listTemplateDirectories();
 let browser, tmp;
@@ -63,26 +64,46 @@ for (const [slug, name, size, input] of collection) {
       assert.match(html, /mailto:ola@[^"]+\.example"/);
       assert.match(html, /tel:\+351210000000"/);
 
-      const estimate = runInNewContext(files.get('assets/estimate.js').toString() + '\nestimateRange');
-      const range = estimate(input);
-      assert.ok(range.min > 0 && range.min < range.max);
-      assert.ok(estimate({ ...input, [size]: input[size] + 10 }).min >= range.min);
-      assert.equal(estimate({ ...input, [size]: '' }), null);
-      assert.equal(estimate({ ...input, [size]: -1 }), null);
-      assert.equal(estimate({ ...input, service: 'constructor' }), null);
+      const recipePilot = slug === 'traco-remodelacoes';
+      if (recipePilot) {
+        assert.match(files.get('THIRD-PARTY.md').toString(), /@blocks\/headless 1\.0\.0[\s\S]+Copyright \(c\) 2026 blocks contributors[\s\S]+Zod 4\.6\.7/);
+        const recipe = runInNewContext(files.get('assets/construction-recipe.js').toString() + '\nconstructionRecipe');
+        assert.equal(recipe.valid, true);
+        const example = recipe.run(input);
+        assert.equal(example.status, 'completed');
+        for (const [key, value] of Object.entries({ area: '20.00', net: '250.00', tax: '50.00', total: '300.00' })) {
+          assert.equal(example.outputs[key], value);
+        }
+        assert.equal(recipe.run({ ...input, finish: 'premium' }).outputs.total, '432.00');
+        assert.equal(recipe.run({ ...input, width: '0.1', length: '0.1' }).outputs.total, '0.16');
+        assert.equal(recipe.run({ ...input, width: '1000', length: '1000', finish: 'premium' }).outputs.total, '21600000.00');
+        for (const overrides of [{ width: '' }, { width: '-1' }, { width: '1001' }, { finish: 'constructor' }]) {
+          assert.equal(recipe.run({ ...input, ...overrides }).status, 'failed');
+        }
+      } else {
+        const estimate = runInNewContext(files.get('assets/estimate.js').toString() + '\nestimateRange');
+        const range = estimate(input);
+        assert.ok(range.min > 0 && range.min < range.max);
+        assert.ok(estimate({ ...input, [size]: input[size] + 10 }).min >= range.min);
+        assert.equal(estimate({ ...input, [size]: '' }), null);
+        assert.equal(estimate({ ...input, [size]: -1 }), null);
+        assert.equal(estimate({ ...input, service: 'constructor' }), null);
+      }
 
       const suffix = language === 'en' ? '.en' : '';
       const { default: source } = await import(`../distribution/customizer/${slug}${suffix}.json`, { with: { type: 'json' } });
       const manifest = validateManifest(source, slug);
-      const email = language === 'en' ? 'custom@example.test' : `ola@${slug}.example`;
-      const variantFiles = language === 'en' ? applyCustomization({ manifest, files, values: { email } }) : files;
+      const customize = language === 'en' && !recipePilot;
+      const email = customize ? 'custom@example.test' : `ola@${slug}.example`;
+      const variantFiles = customize ? applyCustomization({ manifest, files, values: { email } }) : files;
       const dir = path.join(tmp, language, slug);
       for (const [file, content] of variantFiles) {
         await mkdir(path.dirname(path.join(dir, file)), { recursive: true });
         await writeFile(path.join(dir, file), content);
       }
 
-      const page = await browser.newPage({ viewport: { width: 320, height: 800 }, offline: true });
+      const context = await browser.newContext({ viewport: { width: 320, height: 800 }, offline: true });
+      const page = await context.newPage();
       const remote = [];
       const errors = [];
       page.on('request', request => {
@@ -109,7 +130,25 @@ for (const [slug, name, size, input] of collection) {
         assert.equal(await toggle.evaluate(button => button === document.activeElement), true);
 
         await page.locator('#estimate-form button').click();
-        assert.match(await page.locator('output').textContent(), /€.*–.*€/);
+        if (recipePilot) {
+          const money = new Intl.NumberFormat(language, { style: 'currency', currency: 'EUR' });
+          const output = page.locator('#estimate-output');
+          assert.equal(await output.textContent(), money.format(300));
+          assert.equal(await output.getAttribute('aria-live'), 'polite');
+          await page.locator('#estimate-finish').selectOption('premium');
+          assert.equal(await output.textContent(), '');
+          await page.locator('#estimate-form button').click();
+          assert.equal(await output.textContent(), money.format(432));
+          const { violations } = await new AxeBuilder({ page }).include('#estimativa').analyze();
+          assert.deepEqual(violations.map(({ id }) => id), []);
+          await page.locator('#estimate-width').fill('');
+          await page.locator('#estimate-form button').click();
+          assert.equal(await page.locator(':focus').getAttribute('id'), 'estimate-width');
+          assert.equal(await page.locator('#estimate-width').getAttribute('aria-invalid'), 'true');
+          assert.match(await page.locator('#estimate-error').textContent(), /Verifique|Check/);
+        } else {
+          assert.match(await page.locator('output').textContent(), /€.*–.*€/);
+        }
         assert.match(await page.locator('#estimate-note').textContent(), /Valores fictícios|Fictional figures/);
         const submit = page.locator('#request-form button');
         await submit.click();
@@ -129,10 +168,18 @@ for (const [slug, name, size, input] of collection) {
         assert.match(draft.searchParams.get('body'), /A & B\?/);
         await page.locator('#request-message').fill('Edited');
         assert.equal(await page.locator('#email-draft').isVisible(), false);
+        if (recipePilot) {
+          await writeFile(path.join(dir, 'incompatible.html'), html.replace('"schemaVersion":1', '"schemaVersion":2'));
+          await page.goto(pathToFileURL(path.join(dir, 'incompatible.html')).href);
+          assert.equal(await page.locator('#estimate-form button').isDisabled(), true);
+          assert.match(await page.locator('#estimate-error').textContent(), /indisponível|unavailable/);
+          assert.equal(await page.locator('#estimate-form a[href="#contactos"]').isVisible(), true);
+          assert.equal(await page.locator('#request-form button').isEnabled(), true);
+        }
         assert.deepEqual(errors, []);
         assert.deepEqual(remote, []);
       } finally {
-        await page.close();
+        await context.close();
       }
 
       const noScript = await browser.newPage({ viewport: { width: 320, height: 800 }, javaScriptEnabled: false, offline: true });

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -115,8 +116,32 @@ export async function auditTemplate(slug, { srcDir, manifest }) {
     }
   }
 
+  const bundled = [];
+  for (const { file, sha256, credits } of entry?.bundledComponents ?? []) {
+    const digest = files.includes(file)
+      ? createHash("sha256").update(await fs.readFile(path.join(root, file))).digest("hex")
+      : null;
+    if (!digest || digest !== sha256 || !credits?.length) {
+      problems.push(`componente incluído sem integridade ou créditos: ${file}`);
+      continue;
+    }
+    for (const credit of credits) {
+      const { name, source, license, licenseFile, noticeFile } = credit;
+      if (!name || !source || !license || !licenseFile ||
+          [licenseFile, noticeFile].some(value => value && path.basename(value) !== value)) {
+        problems.push(`créditos incompletos: ${file}`);
+        continue;
+      }
+      const read = filename => fs.readFile(new URL(`../distribution/recipes/${filename}`, import.meta.url), "utf8");
+      bundled.push({
+        file, name, source, license, legalText: await read(licenseFile),
+        notice: noticeFile ? await read(noticeFile) : "",
+      });
+    }
+  }
+
   if (problems.length) throw new Error(`Auditoria de licenças falhou para ${slug}:\n- ${problems.join("\n- ")}`);
-  return { slug, files, assetHosts: [...assetHosts.values()], fonts: [...fonts].sort() };
+  return { slug, files, bundled, assetHosts: [...assetHosts.values()], fonts: [...fonts].sort() };
 }
 
 export async function auditAll({ srcDir = path.join(process.cwd(), "src"), manifest } = {}) {

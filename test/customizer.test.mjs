@@ -388,6 +388,52 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
   await page.goto(pathToFileURL(path.join(dir, "forma-norte", "projects.html")).href);
   assert.match(await page.title(), /Atelier de exemplo/);
 
+  const recipeSlug = "traco-remodelacoes";
+  for (const [prefix, lang] of [["", "pt-PT"], ["en/", "en"]]) {
+    const money = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR" });
+    await page.goto(`${base}/${prefix}templates/${recipeSlug}/`);
+    await preview.locator("#estimate-form button").click();
+    assert.equal(await preview.locator("#estimate-output").textContent(), money.format(300));
+
+    await page.goto(base + templateVariant(recipeSlug, lang).customizer);
+    await page.locator("#field-name").fill("Traço <em> & Oficina");
+    await page.locator("#field-email").fill("oficina@example.test");
+    await preview.getByText("Traço <em> & Oficina", { exact: true }).first().waitFor();
+    assert.equal(await preview.locator('a[href="mailto:oficina@example.test"]').count(), 1);
+    assert.equal(await iframe.getAttribute("sandbox"), "allow-scripts");
+    await preview.locator("#estimate-width").press("Enter");
+    assert.equal(await preview.locator("#estimate-output").textContent(), money.format(300));
+
+    const [recipeZip] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("#export-zip").click(),
+    ]);
+    const contents = unpack(await readFile(await recipeZip.path()), recipeSlug);
+    assert.match(contents.get("THIRD-PARTY.md").toString(), /blocks contributors/);
+    const zipDir = path.join(dir, lang, recipeSlug);
+    for (const [name, data] of contents) {
+      const target = path.join(zipDir, name);
+      await mkdir(path.dirname(target), { recursive: true });
+      await writeFile(target, data);
+    }
+    const offlineContext = await browser.newContext({ offline: true });
+    try {
+      const offline = await offlineContext.newPage();
+      await offline.goto(pathToFileURL(path.join(zipDir, "index.html")).href);
+      await offline.locator("#estimate-form button").click();
+      assert.equal(await offline.locator("#estimate-output").textContent(), money.format(300));
+      await offline.locator("#request-name").fill("Teste");
+      await offline.locator("#request-area").fill("Lisboa");
+      await offline.locator("#request-email").fill("teste@example.test");
+      await offline.locator("#request-form button").click();
+      const draft = new URL(await offline.locator("#email-draft").getAttribute("href"));
+      assert.equal(draft.protocol, "mailto:");
+      assert.equal(draft.pathname, "oficina@example.test");
+    } finally {
+      await offlineContext.close();
+    }
+  }
+
   await page.addInitScript(() => { globalThis.DecompressionStream = undefined; });
   await page.goto(`${base}/personalizar/forma-norte/`);
   await page.locator("#field-page-name").fill("Atelier sem descompressão");

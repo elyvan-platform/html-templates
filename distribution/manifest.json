@@ -202,7 +202,28 @@
       "codeLicense": "todos-os-direitos-reservados"
     },
     "traco-remodelacoes": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "bundledComponents": [
+        {
+          "file": "assets/construction-recipe.js",
+          "sha256": "379ddef7cf93e5dcb022fc40f8b6e9becb1da9b7e144df2cb542e5498cfcc8cb",
+          "credits": [
+            {
+              "name": "@blocks/headless 1.0.0 · Construction Estimator v1",
+              "source": "https://github.com/elyvan-platform/blocks/tree/4775b278e362d79def4aa33d65034051ac4f1287",
+              "license": "MIT",
+              "licenseFile": "blocks-LICENSE.txt",
+              "noticeFile": "blocks-NOTICE.md"
+            },
+            {
+              "name": "Zod 4.6.7",
+              "source": "https://www.npmjs.com/package/zod/v/4.6.7",
+              "license": "MIT",
+              "licenseFile": "zod-LICENSE.txt"
+            }
+          ]
+        }
+      ]
     },
     "travel-explorer": {
       "codeLicense": "todos-os-direitos-reservados"

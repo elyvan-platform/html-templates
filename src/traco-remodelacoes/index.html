@@ -6,6 +6,7 @@
   <title>Traço Remodelações — Cozinhas, casas de banho e interiores</title>
   <meta name="description" content="Remodelações de cozinhas, casas de banho e interiores. Partilhe as medidas e as prioridades da intervenção.">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/construction-recipe.js" defer></script>
   <script src="assets/estimate.js" defer></script>
   <script src="assets/main.js" defer></script>
 </head>
@@ -62,13 +63,17 @@
       <form id="estimate-form" aria-describedby="estimate-note">
         <fieldset disabled>
           <legend>Características do trabalho</legend>
-          <div class="field"><label for="estimate-service">Tipo de serviço</label><select id="estimate-service" name="service" required><option value="kitchen">Cozinhas</option><option value="bath">Casas de banho</option><option value="floor">Pavimentos</option><option value="paint">Pintura</option><option value="full">Remodelação integral</option></select></div>
-          <div class="field"><label for="estimate-area">Área a remodelar (m²)</label><input id="estimate-area" name="area" type="number" min="1" max="500" value="12" required></div>
-          <div class="field"><label for="estimate-finish">Nível de acabamento</label><select id="estimate-finish" name="finish" required><option value="base">Base</option><option value="mid">Médio</option><option value="premium">Superior</option></select></div>
-          <div class="field"><label for="estimate-demolition">Incluir demolição</label><select id="estimate-demolition" name="demolition" required><option value="no">Não</option><option value="yes">Sim</option></select></div>
-          <button type="submit">Calcular intervalo</button>
+          <div class="field"><label for="estimate-width">Largura (m)</label><input id="estimate-width" name="width" aria-describedby="estimate-error" type="number" min="0.1" max="1000" step="0.01" value="4" required></div>
+          <div class="field"><label for="estimate-length">Comprimento (m)</label><input id="estimate-length" name="length" aria-describedby="estimate-error" type="number" min="0.1" max="1000" step="0.01" value="5" required></div>
+          <div class="field"><label for="estimate-finish">Nível de acabamento</label><select id="estimate-finish" name="finish" aria-describedby="estimate-error" required><option value="standard">Padrão</option><option value="premium">Superior</option></select></div>
+          <button type="button">Calcular total com IVA</button>
         </fieldset>
-        <output id="estimate-output" aria-live="polite" aria-describedby="estimate-note"></output>
+        <script type="application/json" id="estimate-config">
+          {"schemaVersion":1,"recipe":{"id":"construction-estimator","version":1},"fields":{"width":"width","length":"length","finish":"finish"},"constants":{"customer":"—"}}
+        </script>
+        <p id="estimate-error" role="status"></p>
+        <p><a href="#contactos">Contactar para pedir orçamento</a></p>
+        <output id="estimate-output" for="estimate-width estimate-length estimate-finish" aria-live="polite" aria-describedby="estimate-note"></output>
         <p id="estimate-note">Valores fictícios e indicativos. Não é orçamento nem preço final; o valor depende de visita técnica.</p>
       </form>
     </section>

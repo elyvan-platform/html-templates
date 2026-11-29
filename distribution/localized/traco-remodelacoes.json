@@ -48,22 +48,6 @@
       "pt-PT": "Coordenação da intervenção em várias divisões.",
       "en": "Coordination of work across multiple rooms."
     },
-    "text-13": {
-      "pt-PT": "Tipo de serviço",
-      "en": "Service type"
-    },
-    "text-14": {
-      "pt-PT": "Área a remodelar (m²)",
-      "en": "Renovation area (m²)"
-    },
-    "text-15": {
-      "pt-PT": "Base",
-      "en": "Basic"
-    },
-    "text-16": {
-      "pt-PT": "Médio",
-      "en": "Mid-range"
-    },
     "text-17": {
       "pt-PT": "Superior",
       "en": "Premium"
@@ -71,18 +55,6 @@
     "text-18": {
       "pt-PT": "Nível de acabamento",
       "en": "Finish level"
-    },
-    "text-19": {
-      "pt-PT": "Não",
-      "en": "No"
-    },
-    "text-20": {
-      "pt-PT": "Sim",
-      "en": "Yes"
-    },
-    "text-21": {
-      "pt-PT": "Incluir demolição",
-      "en": "Include demolition"
     },
     "text-22": {
       "pt-PT": "Nome (obrigatório)",
@@ -205,8 +177,8 @@
       "en": "Job details"
     },
     "text-52": {
-      "pt-PT": "Calcular intervalo",
-      "en": "Calculate range"
+      "pt-PT": "Calcular total com IVA",
+      "en": "Calculate total including VAT"
     },
     "text-53": {
       "pt-PT": "Os dados ficam no navegador até abrir o rascunho na sua aplicação de email. O envio é feito por si nessa aplicação.",
@@ -275,11 +247,31 @@
     "text-69": {
       "pt-PT": "Voltar ao início",
       "en": "Back to top"
+    },
+    "width": {
+      "pt-PT": "Largura (m)",
+      "en": "Width (m)"
+    },
+    "length": {
+      "pt-PT": "Comprimento (m)",
+      "en": "Length (m)"
+    },
+    "standard": {
+      "pt-PT": "Padrão",
+      "en": "Standard"
+    },
+    "estimate-contact": {
+      "pt-PT": "Contactar para pedir orçamento",
+      "en": "Contact us for a quote"
+    },
+    "text-13": {
+      "pt-PT": "Tipo de serviço",
+      "en": "Service type"
     }
   },
   "scripts": {
     "assets/main.js": {
-      "sha256": "eaa757ef9054962c5ef8642424b9c72a40c25c221fe78266359aeac922318750",
+      "sha256": "892ff4f9b406eacd73854c93617e65bef9107005807c0513aaf17d34c544ba36",
       "messages": {
         "message-1": {
           "pt-PT": "Preencha este campo.",
@@ -319,8 +311,23 @@
       }
     },
     "assets/estimate.js": {
-      "sha256": "9f5f794a7a86f5cc7ab45471ede5997917a452f964f42efb69e380ef99e5ae83",
-      "messages": {}
+      "sha256": "ee352bc4d1238c99d40dd2b79a7e316d9c7f50e7257c8b2e126a947df6048267",
+      "messages": {
+        "invalid": {
+          "pt-PT": "Verifique as medidas e o acabamento.",
+          "en": "Check the dimensions and finish.",
+          "count": 1
+        },
+        "unavailable": {
+          "pt-PT": "Estimativa indisponível.",
+          "en": "Estimate unavailable.",
+          "count": 1
+        }
+      }
+    },
+    "assets/construction-recipe.js": {
+      "messages": {},
+      "sha256": "379ddef7cf93e5dcb022fc40f8b6e9becb1da9b7e144df2cb542e5498cfcc8cb"
     }
   },
   "customizer": {

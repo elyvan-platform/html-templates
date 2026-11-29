@@ -16,7 +16,7 @@ export const packageFileContent = (file, data) =>
 
 export const collectTemplateFiles = (slug) => listFiles(path.join(srcDir, slug));
 
-export function renderPackageReadme(template, originalReadme, license) {
+export function renderPackageReadme(template, originalReadme, license, audit) {
   const parts = [
     `# ${template.name}`,
     template.description,
@@ -25,7 +25,7 @@ export function renderPackageReadme(template, originalReadme, license) {
 - Duplo clique em \`index.html\`; ou
 - servir a pasta com \`python3 -m http.server\` ou \`npx serve\` e abrir o endereço indicado.
 
-As fotografias e as fontes são carregadas por URL remoto: sem ligação à rede, o template abre mas sem esses recursos.
+${audit?.assetHosts.length === 0 ? "Os recursos incluídos funcionam offline." : "Os recursos remotos precisam de ligação à rede."}
 
 ## Licença e terceiros
 
@@ -45,8 +45,7 @@ export function renderThirdParty(template, audit, license) {
     `# Conteúdo de terceiros — ${template.name}`,
     "",
     ...(license?.permissive ? [`A licença MIT (\`LICENSE.txt\`) cobre apenas o código próprio. Confirmação do titular: ${license.confirmation.reference} (${license.confirmation.scope}).`, ""] : []),
-    "O conteúdo abaixo **não está incluído neste ZIP** nem é licenciado por ele: é carregado por URL remoto. Substitua-o por conteúdo com licença adequada antes de publicar.",
-    "",
+    ...(audit.assetHosts.length ? ["Os recursos remotos abaixo são carregados por URL. Substitua-os por conteúdo com licença adequada antes de publicar.", ""] : []),
   ];
   if (!audit.assetHosts.length) lines.push("Este template não carrega fotografias nem fontes de terceiros.", "");
   for (const host of audit.assetHosts) {
@@ -64,6 +63,10 @@ export function renderThirdParty(template, audit, license) {
       lines.push(`- ${family}: consultar a licença em https://fonts.google.com/specimen/${encodeURIComponent(family).replace(/%20/g, "+")}/license`);
     }
     lines.push("");
+  }
+  for (const { file, name, source, license, legalText, notice } of audit.bundled ?? []) {
+    lines.push(`## ${name}`, "", `Incluído em \`${file}\` · ${license}`, "", source, "", legalText.trim(), "");
+    if (notice) lines.push(notice.trim(), "");
   }
   return lines.join("\n");
 }
@@ -92,14 +95,14 @@ export async function buildTemplateZip(template, { manifest, audit, language = d
   }
   const originalReadme = await readIfExists(path.join(srcDir, slug, "README.md"));
   entries.push(
-    { name: `${slug}/README.md`, data: language === "en" ? renderEnglishReadme(template, license) : renderPackageReadme(template, originalReadme, license) },
+    { name: `${slug}/README.md`, data: language === "en" ? renderEnglishReadme(template, license, audit) : renderPackageReadme(template, originalReadme, license, audit) },
     { name: `${slug}/LICENSE.txt`, data: `Template: ${template.name} (${slug})\n\n${license.text}` },
     { name: `${slug}/THIRD-PARTY.md`, data: renderThirdParty(template, audit, license) },
   );
   return createZip(entries);
 }
 
-function renderEnglishReadme(template, license) {
+function renderEnglishReadme(template, license, audit) {
   const rights = license.permissive
     ? "The MIT licence covers the template's own code. See THIRD-PARTY.md for asset credits and licences."
     : "The template is available for local evaluation. See LICENSE.txt for the terms and THIRD-PARTY.md for asset credits and licences.";
@@ -111,7 +114,7 @@ ${templateDescription(template, "en").text}
 
 Double-click \`index.html\`, or serve this directory with \`python3 -m http.server\` or \`npx serve\` and open the address shown.
 
-Remote images and fonts require an internet connection.
+${audit.assetHosts.length ? "Remote resources require an internet connection." : "The included resources work offline."}
 
 ## Licence and credits
 
