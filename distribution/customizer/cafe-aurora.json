@@ -40,7 +40,8 @@
           "find": "Há sempre tempo <em>para um café.</em>"
         }
       ],
-      "maxLength": 140
+      "maxLength": 140,
+      "section": "inicio"
     },
     {
       "id": "lead",
@@ -54,7 +55,8 @@
           "find": "Um lugar para abrandar, encontrar amigos e saborear as coisas boas, uma chávena de cada vez."
         }
       ],
-      "maxLength": 240
+      "maxLength": 240,
+      "section": "inicio"
     },
     {
       "id": "email",
@@ -74,7 +76,8 @@
           "replace": ">{{value}} ↗<"
         }
       ],
-      "maxLength": 254
+      "maxLength": 254,
+      "section": "visita"
     },
     {
       "id": "map",
@@ -89,7 +92,8 @@
           "replace": "href=\"{{value}}\""
         }
       ],
-      "maxLength": 2048
+      "maxLength": 2048,
+      "section": "visita"
     },
     {
       "id": "ink",
@@ -102,7 +106,8 @@
           "file": "assets/style.css",
           "cssVar": "--ink"
         }
-      ]
+      ],
+      "group": "theme"
     },
     {
       "id": "cream",
@@ -115,7 +120,8 @@
           "file": "assets/style.css",
           "cssVar": "--cream"
         }
-      ]
+      ],
+      "group": "theme"
     },
     {
       "id": "logo",
@@ -145,7 +151,8 @@
           "replace": "url('{{src}}')"
         }
       ],
-      "maxBytes": 1500000
+      "maxBytes": 1500000,
+      "section": "inicio"
     },
     {
       "id": "about-image",
@@ -161,7 +168,8 @@
         }
       ],
       "maxBytes": 1500000,
-      "altField": "about-alt"
+      "altField": "about-alt",
+      "section": "sobre"
     },
     {
       "id": "about-alt",
@@ -177,7 +185,8 @@
         }
       ],
       "maxLength": 180,
-      "help": "Descreva a imagem carregada. Obrigatório se substituir a fotografia."
+      "help": "Descreva a imagem carregada. Obrigatório se substituir a fotografia.",
+      "section": "sobre"
     },
     {
       "id": "visit-image",
@@ -193,7 +202,8 @@
         }
       ],
       "maxBytes": 1500000,
-      "altField": "visit-alt"
+      "altField": "visit-alt",
+      "section": "visita"
     },
     {
       "id": "visit-alt",
@@ -209,7 +219,55 @@
         }
       ],
       "maxLength": 180,
-      "help": "Descreva a imagem carregada. Obrigatório se substituir a fotografia."
+      "help": "Descreva a imagem carregada. Obrigatório se substituir a fotografia.",
+      "section": "visita"
+    }
+  ],
+  "sections": [
+    {
+      "id": "inicio",
+      "label": "Capa",
+      "start": "<section class=\"hero\" id=\"inicio\">",
+      "locked": true
+    },
+    {
+      "id": "sobre",
+      "label": "A nossa casa",
+      "start": "<section class=\"about section\" id=\"sobre\">",
+      "optional": true,
+      "nav": "<a href=\"#sobre\">A nossa casa</a>",
+      "variants": [
+        {
+          "id": "flip",
+          "label": "Imagem à direita",
+          "class": "about-flip",
+          "css": "@media(min-width:801px){.about-flip .about-image{order:2}}"
+        }
+      ]
+    },
+    {
+      "id": "ementa",
+      "label": "Ementa",
+      "start": "<section class=\"menu-section section\" id=\"ementa\">",
+      "optional": true,
+      "nav": "<a href=\"#ementa\">Ementa</a>",
+      "links": [
+        "<a class=\"button\" href=\"#ementa\">Explorar a ementa <span aria-hidden=\"true\">↗</span></a>"
+      ],
+      "variants": [
+        {
+          "id": "two",
+          "label": "Duas colunas",
+          "class": "menu-two",
+          "css": "@media(min-width:801px){.menu-two .menu-grid{grid-template-columns:repeat(2,1fr)}}"
+        }
+      ]
+    },
+    {
+      "id": "visita",
+      "label": "Visita",
+      "start": "<section class=\"visit\" id=\"visita\">",
+      "nav": "<a href=\"#visita\">Visitar</a>"
     }
   ],
   "contrast": [

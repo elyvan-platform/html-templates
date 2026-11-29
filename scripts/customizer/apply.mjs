@@ -1,3 +1,5 @@
+import { defaultLayout, isDefaultLayout, layoutEdits, locateSections, sectionsOf, variantCss, variantOf } from "./sections.mjs";
+
 const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
 const encoder = new TextEncoder();
 const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -28,7 +30,36 @@ function locate(text, field, target) {
   throw new Error(`Âncora inválida em ${target.file}: ${target.cssVar ?? target.find}.`);
 }
 
-export function applyCustomization({ manifest, files, values, assets = new Map(), previewSources = new Map() }) {
+function applyEdits(text, edits, from = 0, to = text.length) {
+  let end = from;
+  const parts = [];
+  for (const edit of edits) {
+    if (edit.start < from || edit.end > to) continue;
+    parts.push(text.slice(end, edit.start), edit.replacement ?? text.slice(edit.start, edit.end));
+    end = edit.end;
+  }
+  return parts.join("") + text.slice(end, to);
+}
+
+function assemble(text, edits, located, layout) {
+  const hidden = new Set(layout.hidden);
+  const movable = new Map(located.filter(item => !item.section.locked).map(item => [item.section.id, item]));
+  const order = layout.order.filter(id => movable.has(id));
+  let next = 0;
+  const parts = [];
+  let position = 0;
+  for (const item of located) {
+    parts.push(applyEdits(text, edits, position, item.start));
+    const source = item.section.locked ? item : movable.get(order[next++]);
+    parts.push(hidden.has(source.section.id) ? "" : applyEdits(text, edits, source.start, source.end));
+    position = item.end;
+  }
+  parts.push(applyEdits(text, edits, position, text.length));
+  return parts.join("");
+}
+
+export function applyCustomization({ manifest, files, values, assets = new Map(), previewSources = new Map(), layout }) {
+  layout ??= defaultLayout(manifest);
   const changes = new Map();
   const altFields = new Map(manifest.fields.filter(field => field.altField).map(field => [field.altField, field.id]));
   for (const field of manifest.fields) {
@@ -64,40 +95,85 @@ export function applyCustomization({ manifest, files, values, assets = new Map()
       }
     }
   }
+  let located = [];
+  if (sectionsOf(manifest).length) {
+    if (!changes.has("index.html")) {
+      const original = files.get("index.html");
+      if (!original) throw new Error("Ficheiro em falta: index.html.");
+      changes.set("index.html", { text: decoder.decode(original), edits: [] });
+    }
+    const page = changes.get("index.html");
+    located = locateSections(page.text, manifest);
+    for (const edit of page.edits) {
+      for (const { section, start, end } of located) {
+        if (edit.start < end && edit.end > start && (edit.start < start || edit.end > end)) {
+          throw new Error(`Âncora cruza a secção «${section.label}».`);
+        }
+      }
+    }
+    page.edits.push(...layoutEdits(located, layout));
+  }
   const result = new Map(files);
   for (const [file, { text, edits }] of changes) {
-    edits.sort((a, b) => a.start - b.start);
+    edits.sort((a, b) => a.start - b.start || a.end - b.end);
     let end = 0;
-    const parts = [];
     for (const edit of edits) {
       if (edit.start < end) throw new Error(`Âncoras sobrepostas: ${file}.`);
-      parts.push(text.slice(end, edit.start), edit.replacement ?? text.slice(edit.start, edit.end));
       end = edit.end;
     }
-    if (edits.some(edit => edit.replacement !== null)) {
-      result.set(file, encoder.encode(parts.join("") + text.slice(end)));
+    const reorder = file === "index.html" && located.length && !isDefaultLayout(manifest, layout);
+    const extra = file === "assets/style.css" ? variantCss(manifest, layout) : "";
+    if (!edits.some(edit => edit.replacement !== null) && !reorder && !extra) continue;
+    const output = (reorder ? assemble(text, edits, located, layout) : applyEdits(text, edits)) + extra;
+    result.set(file, encoder.encode(output));
+  }
+  if (located.length) {
+    const html = decoder.decode(result.get("index.html"));
+    for (const id of layout.hidden) {
+      if (html.includes(`href="#${id}"`)) throw new Error(`Ainda existem ligações para a secção oculta «${id}».`);
     }
+  }
+  const cssAdded = variantCss(manifest, layout);
+  if (cssAdded && !changes.has("assets/style.css")) {
+    const css = files.get("assets/style.css");
+    if (!css) throw new Error("Ficheiro em falta: assets/style.css.");
+    result.set("assets/style.css", encoder.encode(decoder.decode(css) + cssAdded));
   }
   return result;
 }
 
-export function exportConfig(manifest, values, assets) {
+export function exportConfig(manifest, values, assets, layout) {
   return JSON.stringify({
     schemaVersion: manifest.schemaVersion,
     template: manifest.slug,
     values,
     assets: Object.fromEntries([...assets].map(([id, { file, type, bytes }]) =>
       [id, { file, type, bytes: bytes.length }])),
+    ...(isDefaultLayout(manifest, layout) ? {} : { layout }),
   }, null, 2) + "\n";
 }
 
-export function packageCustomization({ manifest, files, values, assets }) {
-  const result = applyCustomization({ manifest, files, values, assets });
+function layoutSummary(manifest, layout) {
+  if (isDefaultLayout(manifest, layout)) return [];
+  const sections = sectionsOf(manifest);
+  const label = id => sections.find(section => section.id === id).label;
+  const base = defaultLayout(manifest).order;
+  return [
+    ...(layout.order.some((id, index) => id !== base[index]) ? ["Ordem das secções alterada"] : []),
+    ...layout.hidden.map(id => `Secção oculta: ${label(id)}`),
+    ...sections.filter(section => variantOf(section, layout))
+      .map(section => `Variante de ${section.label}: ${variantOf(section, layout).label}`),
+  ];
+}
+
+export function packageCustomization({ manifest, files, values, assets, layout }) {
+  const result = applyCustomization({ manifest, files, values, assets, layout });
   const changed = manifest.fields.filter(field => {
     if (field.type === "image") return assets.has(field.id);
     const imageField = manifest.fields.find(image => image.altField === field.id);
     return values[field.id] !== field.default && (!imageField || assets.has(imageField.id));
   });
+  const layoutChanges = layoutSummary(manifest, layout);
   const uploads = [...assets.values()];
   const append = (file, section) => {
     const original = result.get(file);
@@ -105,7 +181,8 @@ export function packageCustomization({ manifest, files, values, assets }) {
     result.set(file, encoder.encode(decoder.decode(original) + section));
   };
   append("README.md", "\n\n## Personalização\n\n" +
-    (changed.length ? changed.map(field => `- ${field.label}\n`).join("") : "Configuração original.\n") +
+    (changed.length || layoutChanges.length
+      ? [...changed.map(field => field.label), ...layoutChanges].map(line => `- ${line}\n`).join("") : "Configuração original.\n") +
     "\nEste template continua a ser demonstrativo. Confirme os dados antes de o utilizar.\n");
   if (uploads.length) {
     append("THIRD-PARTY.md", "\n\n## Conteúdo fornecido por si\n\n" +
@@ -113,6 +190,6 @@ export function packageCustomization({ manifest, files, values, assets }) {
       uploads.map(({ file }) => `- \`${file}\`\n`).join(""));
   }
   for (const { file, bytes } of uploads) result.set(file, bytes);
-  result.set("personalizacao.json", encoder.encode(exportConfig(manifest, values, assets)));
+  result.set("personalizacao.json", encoder.encode(exportConfig(manifest, values, assets, layout)));
   return [...result].map(([file, data]) => ({ name: `${manifest.slug}/${file}`, data }));
 }

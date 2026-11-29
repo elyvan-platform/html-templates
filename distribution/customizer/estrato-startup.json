@@ -60,7 +60,8 @@
           "find": "O próximo ciclo<br>começa <em>aqui.</em>"
         }
       ],
-      "maxLength": 140
+      "maxLength": 140,
+      "section": "inicio"
     },
     {
       "id": "lead",
@@ -74,7 +75,8 @@
           "find": "Transformamos excedentes industriais em novas possibilidades. Uma plataforma que liga materiais, empresas e decisões melhores."
         }
       ],
-      "maxLength": 240
+      "maxLength": 240,
+      "section": "inicio"
     },
     {
       "id": "email",
@@ -89,7 +91,8 @@
           "replace": "Investidores, parceiros industriais ou pessoas com uma boa pergunta. As melhores ligações começam com uma conversa.</p><p><a href=\"mailto:{{email}}\">{{value}}</a></p>"
         }
       ],
-      "maxLength": 254
+      "maxLength": 254,
+      "section": "contacto"
     },
     {
       "id": "ink",
@@ -102,7 +105,8 @@
           "file": "assets/style.css",
           "cssVar": "--ink"
         }
-      ]
+      ],
+      "group": "theme"
     },
     {
       "id": "lime",
@@ -115,7 +119,8 @@
           "file": "assets/style.css",
           "cssVar": "--lime"
         }
-      ]
+      ],
+      "group": "theme"
     },
     {
       "id": "logo",
@@ -131,6 +136,88 @@
         }
       ],
       "maxBytes": 300000
+    }
+  ],
+  "sections": [
+    {
+      "id": "inicio",
+      "label": "Capa",
+      "start": "<section class=\"hero wrap\" id=\"inicio\" aria-labelledby=\"hero-title\">",
+      "locked": true
+    },
+    {
+      "id": "visao",
+      "label": "A visão",
+      "start": "<section class=\"section wrap\" id=\"visao\" aria-labelledby=\"vision-title\">",
+      "optional": true,
+      "nav": "<a href=\"#visao\">A visão</a>",
+      "links": [
+        "<a class=\"text-link\" href=\"#visao\">Explorar a nossa visão <span aria-hidden=\"true\">↓</span></a>"
+      ]
+    },
+    {
+      "id": "mercado",
+      "label": "Mercado",
+      "start": "<section class=\"market section\" id=\"mercado\" aria-labelledby=\"market-title\">",
+      "optional": true
+    },
+    {
+      "id": "produto",
+      "label": "Produto",
+      "start": "<section class=\"section wrap\" id=\"produto\" aria-labelledby=\"product-title\">",
+      "optional": true,
+      "nav": "<a href=\"#produto\">Produto</a>",
+      "links": [
+        "<a class=\"button\" href=\"#produto\">Conhecer o produto <span aria-hidden=\"true\">↗</span></a>"
+      ]
+    },
+    {
+      "id": "modelo",
+      "label": "Modelo de negócio",
+      "start": "<section class=\"section business wrap\" id=\"modelo\" aria-labelledby=\"business-title\">",
+      "optional": true
+    },
+    {
+      "id": "tracao",
+      "label": "Tração",
+      "start": "<section class=\"traction section\" id=\"tracao\" aria-labelledby=\"traction-title\">",
+      "optional": true,
+      "nav": "<a href=\"#tracao\">Tração</a>"
+    },
+    {
+      "id": "equipa",
+      "label": "Equipa",
+      "start": "<section class=\"section wrap\" id=\"equipa\" aria-labelledby=\"team-title\">",
+      "optional": true,
+      "nav": "<a href=\"#equipa\">Equipa</a>",
+      "variants": [
+        {
+          "id": "tight",
+          "label": "Compacta",
+          "class": "team-tight",
+          "css": ".team-tight .team-grid{gap:12px}"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "label": "Roadmap",
+      "start": "<section class=\"section roadmap wrap\" id=\"roadmap\" aria-labelledby=\"roadmap-title\">",
+      "optional": true,
+      "variants": [
+        {
+          "id": "two",
+          "label": "Duas colunas",
+          "class": "roadmap-two",
+          "css": "@media(min-width:1001px){.roadmap-two .roadmap-grid{grid-template-columns:repeat(2,1fr)}}"
+        }
+      ]
+    },
+    {
+      "id": "contacto",
+      "label": "Contacto",
+      "start": "<section class=\"contact section\" id=\"contacto\" aria-labelledby=\"contact-title\">",
+      "locked": true
     }
   ],
   "contrast": [

@@ -36,7 +36,8 @@
           "find": "Cuidar de si.<br><em>Está na nossa natureza.</em>"
         }
       ],
-      "maxLength": 140
+      "maxLength": 140,
+      "section": "inicio"
     },
     {
       "id": "lead",
@@ -50,7 +51,8 @@
           "find": "Uma dúvida, uma conversa, um cuidado. Estamos ao seu lado para ajudar a viver cada dia com mais bem-estar."
         }
       ],
-      "maxLength": 240
+      "maxLength": 240,
+      "section": "inicio"
     },
     {
       "id": "email",
@@ -70,7 +72,8 @@
           "replace": ">{{value}}<"
         }
       ],
-      "maxLength": 254
+      "maxLength": 254,
+      "section": "contactos"
     },
     {
       "id": "phone",
@@ -91,7 +94,8 @@
           "count": 2
         }
       ],
-      "maxLength": 21
+      "maxLength": 21,
+      "section": "contactos"
     },
     {
       "id": "green",
@@ -104,7 +108,8 @@
           "file": "assets/style.css",
           "cssVar": "--green"
         }
-      ]
+      ],
+      "group": "theme"
     },
     {
       "id": "dark",
@@ -117,7 +122,8 @@
           "file": "assets/style.css",
           "cssVar": "--dark"
         }
-      ]
+      ],
+      "group": "theme"
     },
     {
       "id": "logo",
@@ -134,6 +140,73 @@
         }
       ],
       "maxBytes": 300000
+    }
+  ],
+  "sections": [
+    {
+      "id": "inicio",
+      "label": "Capa",
+      "start": "<section class=\"hero\" id=\"inicio\">",
+      "locked": true
+    },
+    {
+      "id": "servicos",
+      "label": "Serviços",
+      "start": "<section class=\"section\" id=\"servicos\">",
+      "optional": true,
+      "nav": "<a href=\"#servicos\">Serviços</a>",
+      "links": [
+        "<a class=\"button\" href=\"#servicos\">Conheça os serviços <span aria-hidden=\"true\">↗</span></a>"
+      ],
+      "variants": [
+        {
+          "id": "tight",
+          "label": "Compacta",
+          "class": "service-tight",
+          "css": ".service-tight .service-grid{gap:10px}"
+        }
+      ]
+    },
+    {
+      "id": "sobre",
+      "label": "A farmácia",
+      "start": "<section class=\"about section\" id=\"sobre\">",
+      "optional": true,
+      "nav": "<a href=\"#sobre\">A farmácia</a>",
+      "variants": [
+        {
+          "id": "flip",
+          "label": "Painel à direita",
+          "class": "about-flip",
+          "css": "@media(min-width:901px){.about-flip .about-panel{order:2}}"
+        }
+      ]
+    },
+    {
+      "id": "cuidados",
+      "label": "Cuidados",
+      "start": "<section class=\"section\" id=\"cuidados\">",
+      "optional": true,
+      "nav": "<a href=\"#cuidados\">Cuidados</a>",
+      "variants": [
+        {
+          "id": "two",
+          "label": "Duas colunas",
+          "class": "care-two",
+          "css": "@media(min-width:1001px){.care-two .care-grid{grid-template-columns:repeat(2,1fr)}}"
+        }
+      ]
+    },
+    {
+      "id": "contactos",
+      "label": "Contactos",
+      "start": "<section class=\"contact section\" id=\"contactos\">"
+    },
+    {
+      "id": "faq",
+      "label": "Perguntas frequentes",
+      "start": "<section class=\"faq section\">",
+      "optional": true
     }
   ],
   "contrast": [

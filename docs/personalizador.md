@@ -23,6 +23,23 @@ Em `contrast`, cada par tem `fg`, `bg` e `min`. Use os identificadores dos campo
 
 Para acrescentar um template de uma página com `assets/style.css` e o script clássico `assets/main.js`, crie o manifesto e atualize a lista de templates no teste `test/customizer.test.mjs`. Corra esse teste para confirmar as contagens, os contextos e a identidade dos valores originais sobre o ZIP criado pelo pipeline de distribuição.
 
+## Secções declarativas
+
+Um manifesto pode declarar `sections` (continua em `schemaVersion: 1`; sem esta chave o editor funciona como antes). Não há HTML nem CSS escrito pelo utilizador: o utilizador só escolhe a ordem, a visibilidade e uma variante de uma lista fechada. Cada secção, por ordem no documento, tem:
+
+- `id`, `label` e `start`: o literal exato da etiqueta de abertura em `index.html` (uma única ocorrência, com atributo `class`). O fim é o primeiro `</section>` seguinte e não pode haver `<section` aninhada.
+- `locked: true`: a secção mantém o lugar e não se oculta. É obrigatório no hero (contém o `h1`) e nas secções de que `assets/main.js` depende.
+- `optional: true`: a secção pode ser ocultada. Todas as ocorrências de `href="#<id>"` fora dela têm de ser cobertas por `nav` (o literal da ligação no menu, uma única ocorrência) ou por `links` (outros literais, removidos com a secção). Secções com CTAs essenciais não são opcionais.
+- `variants`: lista de `{ id, label, class, css }`. A variante acrescenta `class` à etiqueta da secção e o `css` é anexado ao fim de `assets/style.css`. Só alteram disposição (sem cores nem `url(`, `@import` ou `!important`), e os seletores começam por `.<class>`; é permitido um `@media` simples à volta.
+
+As secções móveis ocupam os lugares das secções móveis do original, por isso o conteúdo entre secções não muda. O menu mantém a sua ordem enquanto as secções estão na ordem original; depois de reordenar, segue a ordem das secções. Os números das eyebrows ("01 / …") não são renumerados. Os campos podem ter `section: "<id>"` ou `group: "theme"` para agrupar o formulário. Um campo tem de ficar inteiramente dentro de uma secção ou inteiramente fora de todas, e não pode tocar na etiqueta `start`.
+
+O estado de layout é `{ order, hidden, variants }`. Aparece como `layout` em `personalizacao.json` e nos projetos apenas quando difere do original; ficheiros sem `layout` abrem com o layout original. Ids desconhecidos são ignorados; repetições, ocultar secções não opcionais ou variantes inexistentes são erros. O ZIP e a pré-visualização usam a mesma função `applyCustomization`, e o README do ZIP lista as alterações de layout. As imagens carregadas para secções ocultas continuam no ZIP.
+
+**Anular e repor.** O editor guarda até 100 estados (a escrita seguida no mesmo campo conta como um). "Anular", "Refazer" (Ctrl/⌘+Z e Ctrl/⌘+Shift+Z fora dos campos de texto), "Repor secções" e "Repor tudo" não pedem confirmação porque são anuláveis. Abrir um projeto reinicia o histórico. Ao restaurar uma imagem, o campo de ficheiro não mostra o nome, mas o botão "Remover" indica que há imagem.
+
+Para generalizar a outro template, acrescente `sections` ao manifesto e corra `test/customizer-sections.test.mjs`, que valida âncoras, navegação, CSS das variantes e um layout extremo.
+
 ## Imagens, isolamento e licenças
 
 Os ficheiros são lidos no browser. O editor verifica tamanho, assinatura e capacidade de descodificar a imagem. Os nomes de origem não são usados no ZIP. O iframe de preview tem origem opaca, usa `sandbox="allow-scripts"` e recebe as imagens carregadas como URLs `data:`.

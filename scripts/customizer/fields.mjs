@@ -1,3 +1,5 @@
+import { validateLayout } from "./sections.mjs";
+
 const colorPattern = /^#[0-9a-f]{6}$/i;
 const patterns = {
   email: /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/u,
@@ -92,11 +94,15 @@ export function readConfig(manifest, config) {
   if (!record(config.values) || !record(config.assets)) throw new Error("O ficheiro de configuração está incompleto.");
   const valueFields = new Set(manifest.fields.filter(field => field.type !== "image").map(field => field.id));
   const imageFields = new Set(manifest.fields.filter(field => field.type === "image").map(field => field.id));
+  const parsed = validateLayout(manifest, config.layout);
+  if (parsed.errors.length) throw new Error(parsed.errors.join(" "));
   return {
+    ...(config.layout === undefined ? {} : { layout: parsed.layout }),
     values: Object.fromEntries(Object.entries(config.values).filter(([id]) => valueFields.has(id))),
     images: Object.keys(config.assets).filter(id => imageFields.has(id)),
     unknown: Object.keys(config.values).some(id => !valueFields.has(id))
       || Object.keys(config.assets).some(id => !imageFields.has(id))
-      || Object.keys(config).some(id => !["schemaVersion", "template", "values", "assets"].includes(id)),
+      || parsed.unknown
+      || Object.keys(config).some(id => !["schemaVersion", "template", "values", "assets", "layout"].includes(id)),
   };
 }

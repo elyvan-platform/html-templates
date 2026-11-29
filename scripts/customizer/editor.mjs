@@ -1,6 +1,8 @@
 import { applyCustomization, exportConfig, packageCustomization } from "./apply.mjs";
 import { readConfig, validateConfig, validateImage } from "./fields.mjs";
 import { crc32, encodeZip, parseZip } from "./zip-core.mjs";
+import { createHistory } from "./history.mjs";
+import { defaultLayout, isDefaultLayout, sectionsOf, validateLayout } from "./sections.mjs";
 import { initProjects } from "./projects-ui.mjs";
 
 const byId = id => document.getElementById(id);
@@ -21,6 +23,12 @@ const textFields = fields.filter(field => field.type !== "image");
 const assets = new Map();
 const imageErrors = new Map();
 const pending = new Set();
+const sections = sectionsOf(manifest);
+const history = createHistory();
+const list = byId("section-list");
+const undoButton = byId("history-undo");
+const redoButton = byId("history-redo");
+let layout = defaultLayout(manifest);
 let originals;
 let timer;
 let exporting = false;
@@ -76,7 +84,7 @@ function refresh() {
   showErrors(errors);
   if (errors.length || pending.size || !originals) return;
   const previewSources = new Map([...assets].map(([id, asset]) => [id, asset.preview]));
-  const files = applyCustomization({ manifest, files: originals, values, assets, previewSources });
+  const files = applyCustomization({ manifest, files: originals, values, assets, previewSources, layout });
   const css = decoder.decode(files.get("assets/style.css"));
   const html = decoder.decode(files.get("index.html"))
     .replace("<head>", '<head><base href="about:srcdoc">')
@@ -142,6 +150,7 @@ async function readImage(field) {
   remove.hidden = !file;
   if (!file) {
     updateImages();
+    commit(null);
     return;
   }
   rights.checked = false;
@@ -159,6 +168,7 @@ async function readImage(field) {
     if (field.input.files[0] === file) {
       pending.delete(field.id);
       updateImages();
+      commit(null);
     }
   }
 }
@@ -167,15 +177,105 @@ function getState() {
   return {
     values: Object.fromEntries(textFields.map(field => [field.id, field.input.value])),
     assets: new Map([...assets].map(([id, { file, type, bytes }]) => [id, { file, type, bytes }])),
+    layout: structuredClone(layout),
   };
 }
 
+function updateHistoryButtons() {
+  undoButton.disabled = !history.canUndo;
+  redoButton.disabled = !history.canRedo;
+}
+
+function commit(key) {
+  history.push(getState(), { key });
+  updateHistoryButtons();
+}
+
+// Reflete o layout nos controlos: ordem da lista, caixas, variantes e botões de mover.
+function syncSections(moved) {
+  if (!list) return;
+  const items = new Map([...list.children].map(item => [item.dataset.section, item]));
+  for (const id of layout.order) list.append(items.get(id));
+  const movable = layout.order.filter(id => !sections.find(section => section.id === id).locked);
+  for (const section of sections) {
+    const item = items.get(section.id);
+    const show = item.querySelector("[data-show]");
+    if (show && !section.locked) show.checked = !layout.hidden.includes(section.id);
+    const variant = item.querySelector("[data-variant]");
+    if (variant) variant.value = layout.variants[section.id] ?? "default";
+    const at = movable.indexOf(section.id);
+    item.querySelector('[data-move="up"]').disabled = section.locked || at <= 0;
+    item.querySelector('[data-move="down"]').disabled = section.locked || at === movable.length - 1;
+    item.classList.toggle("is-hidden", layout.hidden.includes(section.id));
+  }
+  // Um botão desativado perde o foco: passa para o botão oposto da mesma secção.
+  if (moved) (moved.disabled ? moved.parentElement.querySelector(`[data-move]:not([data-move="${moved.dataset.move}"])`) : moved).focus();
+}
+
+function changeLayout(next, key, message, focus) {
+  const parsed = validateLayout(manifest, next);
+  layout = parsed.layout;
+  syncSections(focus);
+  commit(key);
+  scheduleRefresh();
+  notify();
+  if (message) status.textContent = message;
+}
+
+function moveSection(id, direction, button) {
+  const movable = layout.order.filter(item => !sections.find(section => section.id === item).locked);
+  const at = movable.indexOf(id);
+  const to = at + direction;
+  if (at < 0 || to < 0 || to >= movable.length) return;
+  [movable[at], movable[to]] = [movable[to], movable[at]];
+  let next = 0;
+  const order = layout.order.map(item => sections.find(section => section.id === item).locked ? item : movable[next++]);
+  const label = sections.find(section => section.id === id).label;
+  changeLayout({ ...layout, order }, null, `«${label}» passou para a posição ${order.indexOf(id) + 1} de ${order.length}.`, button);
+}
+
+// Aplica um instantâneo do histórico sem criar nova entrada.
+async function restore(snapshot, message) {
+  await setState(snapshot);
+  updateHistoryButtons();
+  notify();
+  status.textContent = message;
+}
+
+async function undo() {
+  const snapshot = history.undo();
+  if (snapshot) await restore(snapshot, "Alteração anulada.");
+}
+
+async function redo() {
+  const snapshot = history.redo();
+  if (snapshot) await restore(snapshot, "Alteração refeita.");
+}
+
+function resetSections() {
+  if (isDefaultLayout(manifest, layout)) return;
+  changeLayout(defaultLayout(manifest), null, "Secções repostas.");
+}
+
+async function resetAll() {
+  const before = getState();
+  const isBase = !before.assets.size && isDefaultLayout(manifest, before.layout)
+    && textFields.every(field => before.values[field.id] === field.default);
+  if (isBase) return;
+  await setState({});
+  commit(null);
+  notify();
+  status.textContent = "Tudo reposto. Pode anular esta ação.";
+}
+
 // Substitui o estado do editor; os valores em falta voltam ao valor por omissão.
-async function setState({ values = {}, assets: next = new Map() }) {
+async function setState({ values = {}, assets: next = new Map(), layout: nextLayout }) {
   silent = true;
   try {
     for (const field of images) clearImage(field);
     rights.checked = false;
+    layout = validateLayout(manifest, nextLayout).layout;
+    syncSections();
     for (const field of textFields) field.input.value = Object.hasOwn(values, field.id) ? values[field.id] : field.default;
     const token = {};
     setState.token = token;
@@ -239,6 +339,7 @@ async function exportZip(event) {
   event.preventDefault();
   if (zipButton.disabled) return;
   const { values, errors } = currentConfig(true);
+  const exportLayout = structuredClone(layout);
   showErrors(errors, true);
   if (errors.length) return;
   const selectedAssets = new Map(assets);
@@ -247,7 +348,7 @@ async function exportZip(event) {
   status.textContent = "A preparar o ZIP…";
   try {
     const files = await loadZip();
-    const entries = packageCustomization({ manifest, files, values, assets: selectedAssets });
+    const entries = packageCustomization({ manifest, files, values, assets: selectedAssets, layout: exportLayout });
     if (canDeflate) {
       for (const entry of entries) entry.deflated = await transform(entry.data, new CompressionStream("deflate-raw"));
     }
@@ -281,7 +382,10 @@ async function importJson() {
     }
     for (const field of textFields) field.input.value = values[field.id];
     for (const field of images) clearImage(field);
+    layout = imported.layout ?? defaultLayout(manifest);
+    syncSections();
     updateImages();
+    commit(null);
     status.textContent = [
       "Configuração importada.",
       imported.unknown ? "Foram ignoradas chaves desconhecidas." : "",
@@ -300,11 +404,40 @@ for (const field of images) {
     clearImage(field);
     field.input.focus();
     updateImages();
+    commit(null);
   });
 }
-form.addEventListener("input", () => {
+form.addEventListener("input", event => {
+  if (event.target.closest("#section-list")) return;
+  if (textFields.some(field => field.input === event.target)) commit(`field:${event.target.id}`);
   scheduleRefresh();
   notify();
+});
+list?.addEventListener("change", ({ target }) => {
+  const { show, variant } = target.dataset;
+  const section = sections.find(item => item.id === (show ?? variant));
+  if (show) {
+    const hidden = target.checked ? layout.hidden.filter(id => id !== show) : [...layout.hidden, show];
+    changeLayout({ ...layout, hidden }, null, `«${section.label}» ${target.checked ? "visível" : "oculta"}.`);
+  } else if (variant) {
+    const variants = { ...layout.variants, [variant]: target.value };
+    changeLayout({ ...layout, variants }, null, `Variante de «${section.label}» alterada.`);
+  }
+});
+list?.addEventListener("click", ({ target }) => {
+  const button = target.closest("[data-move]");
+  if (button && !button.disabled) moveSection(button.dataset.for, button.dataset.move === "up" ? -1 : 1, button);
+});
+undoButton.addEventListener("click", undo);
+redoButton.addEventListener("click", redo);
+byId("reset-sections").addEventListener("click", resetSections);
+byId("reset-all").addEventListener("click", resetAll);
+document.addEventListener("keydown", event => {
+  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== "z") return;
+  const { target } = event;
+  if (target.closest?.('textarea,select,input:not([type="checkbox"]):not([type="file"])')) return;
+  event.preventDefault();
+  (event.shiftKey ? redo : undo)();
 });
 form.addEventListener("submit", exportZip);
 importer.addEventListener("change", importJson);
@@ -312,11 +445,20 @@ jsonButton.addEventListener("click", () => {
   const { values, errors } = currentConfig();
   showErrors(errors, true);
   if (errors.length) return;
-  download(exportConfig(manifest, values, assets), "application/json", `${manifest.slug}-personalizacao.json`);
+  download(exportConfig(manifest, values, assets, layout), "application/json", `${manifest.slug}-personalizacao.json`);
   status.textContent = "Configuração JSON pronta.";
 });
 
-initProjects({ manifest, getState, setState, subscribe: callback => { notify = callback; }, download });
+// Abrir um projeto (ou começar um novo) torna esse estado a base do histórico.
+async function openState(state) {
+  await setState(state);
+  history.reset(getState());
+  updateHistoryButtons();
+}
+
+initProjects({ manifest, getState, setState: openState, subscribe: callback => { notify = callback; }, download });
+syncSections();
+history.reset(getState());
 updateButtons();
 byId("zip-compatibility").hidden = canInflate;
 try {

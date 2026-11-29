@@ -1,4 +1,5 @@
 import { readConfig, validateImage } from "./fields.mjs";
+import { isDefaultLayout, validateLayout } from "./sections.mjs";
 
 export const PROJECT_SCHEMA_VERSION = 1;
 export const PROJECT_FORMAT = "template.space/projeto";
@@ -59,7 +60,7 @@ export function projectFilename(manifest, name) {
 
 const newId = () => globalThis.crypto.randomUUID();
 
-export function createProject(manifest, { name, values = {}, assets = {}, thumbnail, now = new Date() } = {}) {
+export function createProject(manifest, { name, values = {}, assets = {}, layout, thumbnail, now = new Date() } = {}) {
   const stamp = now.toISOString();
   return {
     schemaVersion: PROJECT_SCHEMA_VERSION,
@@ -71,13 +72,14 @@ export function createProject(manifest, { name, values = {}, assets = {}, thumbn
     revision: 1,
     values: { ...values },
     assets: Object.fromEntries(Object.entries(assets).map(([id, { type, bytes }]) => [id, { type, bytes: new Uint8Array(bytes) }])),
+    ...(layout && !isDefaultLayout(manifest, layout) ? { layout } : {}),
     ...(thumbnail ? { thumbnail } : {}),
   };
 }
 
 export function duplicateProject(manifest, source, now = new Date()) {
   const copy = createProject(manifest, {
-    name: normalizeName(`Cópia de ${source.name}`), values: source.values, assets: source.assets, thumbnail: source.thumbnail, now,
+    name: normalizeName(`Cópia de ${source.name}`), values: source.values, assets: source.assets, layout: source.layout, thumbnail: source.thumbnail, now,
   });
   return copy;
 }
@@ -119,6 +121,7 @@ export function validateProject(manifest, value) {
       }
     }
   }
+  if (value.layout !== undefined && validateLayout(manifest, value.layout).errors.length) errors.push("layout inválido");
   if (value.thumbnail !== undefined && !(record(value.thumbnail) && value.thumbnail.bytes instanceof Uint8Array &&
       typeof value.thumbnail.type === "string")) errors.push("miniatura inválida");
   return { valid: errors.length === 0, errors };
@@ -148,7 +151,7 @@ export function projectState(manifest, value) {
       assets.set(field.id, validateImage(field, value.assets[field.id].bytes));
     }
   }
-  return { values, assets };
+  return { values, assets, layout: validateLayout(manifest, value.layout).layout };
 }
 
 export function serializeProject(manifest, value) {
@@ -173,6 +176,7 @@ export function serializeProject(manifest, value) {
     updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : new Date().toISOString(),
     values,
     assets,
+    ...(value.layout && !isDefaultLayout(manifest, value.layout) ? { layout: validateLayout(manifest, value.layout).layout } : {}),
   }, null, 2) + "\n";
 }
 
@@ -192,7 +196,7 @@ export function parseProjectFile(manifest, text) {
     for (const item of Object.values(legacy.values)) {
       if (typeof item !== "string") throw new Error("Os valores do ficheiro têm de ser texto.");
     }
-    return { name: DEFAULT_NAME, values: legacy.values, assets: {}, unknown: legacy.unknown };
+    return { name: DEFAULT_NAME, values: legacy.values, assets: {}, layout: legacy.layout, unknown: legacy.unknown };
   }
   if (data.format !== PROJECT_FORMAT) throw new Error("O formato do ficheiro não é reconhecido.");
   if (data.schemaVersion !== PROJECT_SCHEMA_VERSION) throw new Error("A versão do ficheiro de projeto é incompatível.");
@@ -215,5 +219,7 @@ export function parseProjectFile(manifest, text) {
     const { type, bytes } = validateImage(field, fromBase64(item.data));
     assets[field.id] = { type, bytes };
   }
-  return { name: normalizeName(data.name), values, assets, unknown: false };
+  const parsed = validateLayout(manifest, data.layout);
+  if (parsed.errors.length) throw new Error(parsed.errors.join(" "));
+  return { name: normalizeName(data.name), values, assets, layout: parsed.layout, unknown: parsed.unknown };
 }

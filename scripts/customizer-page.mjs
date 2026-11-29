@@ -3,7 +3,7 @@ import { downloadLicenseLabel, escapeHtml, page, previewStage, stage } from "./s
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
 
 const manifestDir = new URL("../distribution/customizer/", import.meta.url);
-export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "zip-core.mjs"];
+export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "history.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "sections.mjs", "zip-core.mjs"];
 
 export async function loadCustomizerManifests() {
   const files = (await readdir(manifestDir)).filter(file => /^[a-z0-9-]+\.json$/.test(file));
@@ -34,6 +34,37 @@ ${image ? `<button type="button" data-remove="${escapeHtml(field.id)}" hidden>Re
 </div>`;
 }
 
+function renderSections(manifest) {
+  const sections = manifest.sections ?? [];
+  if (!sections.length) return "";
+  const items = sections.map(section => {
+    const id = escapeHtml(section.id);
+    const label = escapeHtml(section.label);
+    const locked = Boolean(section.locked);
+    const toggle = section.optional || locked;
+    return `<li data-section="${id}"><span class="section-name" id="section-${id}-name">${label}</span>
+${toggle ? `<label><input type="checkbox" data-show="${id}" checked${locked ? ` disabled aria-describedby="section-${id}-locked"` : ""}> Mostrar «${label}»</label>` : `<small>Esta secção é sempre apresentada.</small>`}
+${locked ? `<small id="section-${id}-locked">Secção fixa: mantém o lugar e não pode ser ocultada.</small>` : ""}
+<button type="button" data-move="up" data-for="${id}"${locked ? " disabled" : ""}>Mover «${label}» para cima</button>
+<button type="button" data-move="down" data-for="${id}"${locked ? " disabled" : ""}>Mover «${label}» para baixo</button>
+${section.variants?.length ? `<label>Variante de «${label}» <select data-variant="${id}"><option value="default">Original</option>${section.variants.map(variant => `<option value="${escapeHtml(variant.id)}">${escapeHtml(variant.label)}</option>`).join("")}</select></label>` : ""}</li>`;
+  });
+  return `<fieldset class="custom-group" id="section-panel"><legend>Secções</legend>
+<p id="section-help">Reordene, oculte ou escolha uma variante de disposição. A navegação acompanha as alterações.</p>
+<ol id="section-list" aria-describedby="section-help">${items.join("\n")}</ol></fieldset>`;
+}
+
+function renderFields(manifest) {
+  if (!manifest.sections?.length) return manifest.fields.map(renderField).join("\n");
+  const labels = new Map(manifest.sections.map(section => [section.id, section.label]));
+  const groups = [["Tema", manifest.fields.filter(field => field.group === "theme")]];
+  for (const [id, label] of labels) groups.push([label, manifest.fields.filter(field => field.group !== "theme" && field.section === id)]);
+  groups.push(["Geral", manifest.fields.filter(field => field.group !== "theme" && !labels.has(field.section))]);
+  return groups.filter(([, fields]) => fields.length)
+    .map(([label, fields]) => `<fieldset class="custom-group"><legend>${escapeHtml(label)}</legend>\n${fields.map(renderField).join("\n")}</fieldset>`)
+    .join("\n");
+}
+
 export function renderCustomizerPage(template, manifest, { siteUrl = defaultSiteUrl() } = {}) {
   const lang = "pt-PT";
   const name = escapeHtml(manifest.title);
@@ -49,6 +80,10 @@ export function renderCustomizerPage(template, manifest, { siteUrl = defaultSite
 .custom-field{margin-bottom:14px}.custom-field label,.custom-field small{display:block}
 .custom-form input:not([type="checkbox"]){display:block;box-sizing:border-box;width:100%;min-width:0;margin:5px 0;padding:8px;background:var(--bg);color:var(--text);border:1px solid var(--muted);border-radius:6px;font:inherit}
 .custom-field small,.custom-form button{font-size:.875rem}.custom-error{font-weight:700}
+.custom-group{margin:0 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-width:0}.custom-group legend{padding:0 6px;font-weight:700}
+.custom-history{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#section-list{list-style:decimal;padding-left:1.4rem;margin:8px 0}#section-list li{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#section-list li>*{display:block;margin:4px 0}#section-list .section-name{font-weight:700}#section-list select{margin-top:4px;font:inherit}
 .custom-actions{display:grid;gap:8px}.custom-actions button:disabled{opacity:.65}
 .custom-preview{min-width:0}.custom-preview h2{margin:0;font-size:1.125rem}
 @media(min-width:901px){.custom-preview{position:sticky;top:12px}}
@@ -75,7 +110,11 @@ export function renderCustomizerPage(template, manifest, { siteUrl = defaultSite
 <p id="projects-status" role="status"></p></section>
 <div class="custom-layout">
 <form id="customizer-form" class="custom-form" novalidate aria-label="Campos do template">
-${manifest.fields.map(renderField).join("\n")}
+<div class="custom-history" role="group" aria-label="Histórico de alterações">
+<button type="button" id="history-undo" disabled>Anular</button> <button type="button" id="history-redo" disabled>Refazer</button>
+<button type="button" id="reset-sections"${manifest.sections?.length ? "" : " hidden"}>Repor secções</button> <button type="button" id="reset-all">Repor tudo</button></div>
+${renderSections(manifest)}
+${renderFields(manifest)}
 <p id="customizer-rights" hidden><label><input type="checkbox" id="image-rights" aria-describedby="image-rights-error"> Tenho direitos sobre as imagens carregadas</label><small id="image-rights-error" class="custom-error"></small></p>
 <p class="license-note">Licença do template · ${escapeHtml(downloadLicenseLabel(template.slug))}</p>
 <div id="customizer-errors" role="alert"></div>

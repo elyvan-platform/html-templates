@@ -3,6 +3,7 @@ import {
   MAX_PROJECT_FILE, createProject, duplicateProject, inspectProject, normalizeName, parseProjectFile,
   projectFilename, projectState, serializeProject,
 } from "./projects.mjs";
+import { isDefaultLayout } from "./sections.mjs";
 
 const byId = id => document.getElementById(id);
 const AUTOSAVE_MS = 1000;
@@ -95,7 +96,7 @@ export async function initProjects({ manifest, getState, setState, subscribe, do
   }
 
   async function doSave({ auto, asCopy }) {
-    const { values, assets } = getState();
+    const { values, assets, layout } = getState();
     const bytes = Object.fromEntries([...assets].map(([id, { type, bytes }]) => [id, { type, bytes }]));
     const thumbnail = await thumbnailFor(assets);
     const name = normalizeName(nameInput.value);
@@ -105,11 +106,12 @@ export async function initProjects({ manifest, getState, setState, subscribe, do
       value = {
         schemaVersion: 1, id: current.id, template: manifest.slug, name, createdAt: current.createdAt,
         updatedAt: new Date().toISOString(), revision: current.revision + 1, values, assets: bytes,
+        ...(layout && !isDefaultLayout(manifest, layout) ? { layout } : {}),
         ...(thumbnail ? { thumbnail } : {}),
       };
       expected = current.revision;
     } else {
-      value = createProject(manifest, { name: asCopy ? normalizeName(`Cópia de ${name}`) : name, values, assets: bytes, thumbnail });
+      value = createProject(manifest, { name: asCopy ? normalizeName(`Cópia de ${name}`) : name, values, assets: bytes, layout, thumbnail });
     }
     try {
       await store.put(value, expected);
