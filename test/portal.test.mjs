@@ -15,8 +15,8 @@ before(async () => {
   tmp = await fs.mkdtemp(path.join(os.tmpdir(), "portal-"));
   outOff = path.join(tmp, "off");
   outOn = path.join(tmp, "on");
-  await buildStatic({ outDir: outOff, publicBuild: true, origin: SITE });
-  await buildStatic({ outDir: outOn, publicBuild: true, origin: SITE, includePortal: true });
+  await buildStatic({ outDir: outOff, publicBuild: true, origin: SITE, includePortal: false });
+  await buildStatic({ outDir: outOn, publicBuild: true, origin: SITE });
   templates = await listTemplateDirectories();
   status = portalStatus(templates);
 });
@@ -26,14 +26,18 @@ const exists = file => fs.access(file).then(() => true, () => false);
 const render = (lang, extra = {}) => renderPortalPage({ lang, siteUrl: SITE, allowIndexing: true, status, ...extra });
 const files = { "pt-PT": "projetos/index.html", en: "en/projetos/index.html" };
 
-test("publicação desligada por omissão", async () => {
-  assert.equal(portalPublish, false);
+test("exclusão explícita remove rotas, navegação e entradas no sitemap", async () => {
+  assert.equal(portalPublish, true);
   for (const file of Object.values(files)) assert.equal(await exists(path.join(outOff, file)), false);
-  assert.doesNotMatch(await fs.readFile(path.join(outOff, "sitemap.xml"), "utf8"), /\/projetos\//);
+  for (const file of ["index.html", "en/index.html", "sitemap.xml"]) {
+    assert.doesNotMatch(await fs.readFile(path.join(outOff, file), "utf8"), /\/projetos\//);
+  }
 });
 
-test("com includePortal o build é igual ao render e o sitemap inclui a rota", async () => {
+test("o build público por omissão inclui as rotas, a navegação e o sitemap", async () => {
   for (const lang of Object.keys(files)) assert.equal(await fs.readFile(path.join(outOn, files[lang]), "utf8"), render(lang));
+  assert.match(await fs.readFile(path.join(outOn, "index.html"), "utf8"), /href="\/projetos\/">Projetos<\/a>/);
+  assert.match(await fs.readFile(path.join(outOn, "en/index.html"), "utf8"), /href="\/en\/projetos\/">Projects<\/a>/);
   const sitemap = await fs.readFile(path.join(outOn, "sitemap.xml"), "utf8");
   assert.match(sitemap, new RegExp(`<loc>${SITE}/projetos/</loc>`));
   assert.match(sitemap, new RegExp(`<loc>${SITE}/en/projetos/</loc>`));
@@ -48,26 +52,47 @@ test("head: lang, canonical, hreflang e robots", () => {
   for (const html of [pt, en]) {
     assert.match(html, new RegExp(`hreflang="x-default" href="${SITE}/projetos/"`));
     assert.match(html, new RegExp(`hreflang="en" href="${SITE}/en/projetos/"`));
-    assert.match(html, /name="robots" content="noindex"/);
+    assert.match(html, /name="robots" content="index,follow"/);
   }
   assert.match(render("pt-PT", { allowIndexing: false }), /name="robots" content="noindex"/);
 });
 
-test("três projetos e regra de verdade", () => {
+test("destinos públicos e âmbito das licenças nas duas secções e línguas", () => {
+  const sites = [
+    "https://blocks.elyvan-platform.workers.dev/",
+    "https://decision-studio.elyvan-platform.workers.dev/",
+    "https://html-templates.elyvan-platform.workers.dev/",
+  ];
+  assert.deepEqual(projects.map(project => project.links.site.href), sites);
   for (const lang of ["pt-PT", "en"]) {
     const html = render(lang);
-    for (const project of projects) assert.match(html, new RegExp(`data-project="${project.id}"`));
-    assert.ok(html.includes(text[lang].toConfirm));
+    const prefix = lang === "en" ? "/en" : "";
+    assert.ok(html.includes(`href="${prefix}/"`));
+    assert.ok(html.includes(`href="${prefix}/guia/publicar/"`));
+    const licenses = [
+      /Licen[çc][ae]: MIT\./,
+      lang === "en" ? /Licence: Private SDK \(UNLICENSED\)/ : /Licença: SDK privado \(UNLICENSED\)/,
+      lang === "en" ? /Licence: Local evaluation.*requires approval for each template/ : /Licença: Avaliação local.*autorização por template/,
+    ];
+    for (const [index, project] of projects.entries()) {
+      const card = html.match(new RegExp(`<article[^>]+data-project="${project.id}"[^>]*>[\\s\\S]*?</article>`))?.[0];
+      const arch = html.match(new RegExp(`<article[^>]+data-arch="${project.id}"[^>]*>[\\s\\S]*?</article>`))?.[0];
+      assert.ok(card.includes(`href="${sites[index]}"`));
+      assert.match(card, licenses[index]);
+      assert.match(arch, licenses[index]);
+      assert.equal(project.links.source, null);
+    }
   }
-  for (const project of projects.filter(p => p.id !== "html-templates")) {
-    assert.deepEqual(Object.values(project.links), [null, null, null, null]);
-    assert.equal(project.status, "unverified");
-    assert.equal(project.license.verified, false);
+});
+
+test("preview sem origem pública mantém o portal acessível e fora do sitemap", async () => {
+  const preview = path.join(tmp, "preview");
+  await buildStatic({ outDir: preview, origin: "" });
+  for (const [lang, file] of Object.entries(files)) {
+    const html = await fs.readFile(path.join(preview, file), "utf8");
+    assert.equal(html, render(lang, { siteUrl: "http://localhost:4321", allowIndexing: false }));
   }
-  for (const project of projects) for (const link of Object.values(project.links).filter(Boolean)) {
-    assert.match(link.href, /^(https:\/\/|\/)/);
-    assert.match(link.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
-  }
+  assert.doesNotMatch(await fs.readFile(path.join(preview, "sitemap.xml"), "utf8"), /\/projetos\//);
 });
 
 test("nota de integração, cenário ilustrativo e estado real", () => {

@@ -68,7 +68,7 @@ Se o build de preview recebeu `SITE_URL`, usar essa origem em `--canonical`.
 4. Registar o ID da versão publicada e o resultado do smoke. Para verificar uma versão de preview, usar `npm run smoke -- "$PREVIEW_ORIGIN" --cloudflare --mode=preview --canonical="$PUBLIC_ORIGIN"`, com `PREVIEW_ORIGIN` definido para o URL da versão.
 5. Se for necessário um rollback, selecionar uma versão anterior no dashboard do mesmo Worker e repetir o smoke.
 
-O smoke cobre a montra em PT e EN, `/health`, sitemap, robots, páginas de template, demos incorporadas, personalizador e downloads ZIP. A opção `--alias=<origem>` verifica domínios alternativos que devam estar desativados ou protegidos.
+O smoke cobre a montra e o portal Elyvan Labs em PT e EN, incluindo navegação, identificação dos projetos, canonical, alternates e diretivas de indexação do portal. Também verifica `/health`, sitemap, robots, páginas de template, demos incorporadas, personalizador e downloads ZIP. A opção `--alias=<origem>` verifica domínios alternativos que devam estar desativados ou protegidos.
 
 ## Plano Free
 

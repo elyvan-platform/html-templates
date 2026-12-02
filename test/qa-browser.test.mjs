@@ -60,6 +60,58 @@ test('QA: accessibility, keyboard and local link integrity', { timeout: 180000 }
         await axe(`${route} mobile`);
       }
     });
+    await t.test('portal navigation, keyboard, themes and layout with and without JavaScript', async () => {
+      for (const javaScriptEnabled of [true, false]) {
+        const portalContext = await browser.newContext({ javaScriptEnabled });
+        try {
+          const portalPage = await portalContext.newPage();
+          for (const width of [390, 1440]) {
+            await portalPage.setViewportSize({ width, height: 900 });
+            for (const [home, label, route, alternate] of [
+              ['/', 'Projetos', '/projetos/', '/en/projetos/'],
+              ['/en/', 'Projects', '/en/projetos/', '/projetos/'],
+            ]) {
+              await portalPage.goto(base + home);
+              const active = () => portalPage.locator(':focus');
+              await portalPage.keyboard.press('Tab');
+              assert.equal(await active().getAttribute('href'), '#main');
+              await portalPage.keyboard.press('Tab');
+              assert.equal(await active().getAttribute('href'), home);
+              await portalPage.keyboard.press('Tab');
+              assert.equal(await active().getAttribute('class'), 'lang-switch');
+              await portalPage.keyboard.press('Tab');
+              assert.equal(await active().getAttribute('id'), 'theme');
+              await portalPage.keyboard.press('Tab');
+              assert.equal(await active().textContent(), label);
+              assert.equal(await active().evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle === 'solid'), true);
+              await portalPage.keyboard.press('Enter');
+              await portalPage.waitForURL(base + route);
+              const cards = portalPage.locator('[data-project]');
+              assert.equal(await cards.count(), 3);
+              assert.match(await cards.nth(0).textContent(), /MIT/);
+              assert.match(await cards.nth(1).textContent(), /UNLICENSED/);
+              assert.match(await cards.nth(2).textContent(), /Avaliação local|Local evaluation/);
+              assert.equal(await cards.locator('a[href^="https://"]').count(), 3);
+              const checkLayout = () => portalPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+              assert.equal(await checkLayout(), true);
+              if (javaScriptEnabled) {
+                for (const theme of ['light', 'dark']) {
+                  await portalPage.locator('#theme').selectOption(theme);
+                  await portalPage.waitForFunction(value => document.documentElement.dataset.theme === value, theme);
+                  assert.equal(await checkLayout(), true);
+                  const result = await new AxeBuilder({ page: portalPage }).options(axeOptions).analyze();
+                  assert.deepEqual(failures(result), [], `${route} ${width}px ${theme}`);
+                }
+              }
+              await portalPage.locator('.lang-switch').press('Enter');
+              await portalPage.waitForURL(base + alternate);
+            }
+          }
+        } finally {
+          await portalContext.close();
+        }
+      }
+    });
     await t.test('keyboard search, filters, preview, devices and focus restoration', async () => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(base);
@@ -142,7 +194,7 @@ test('QA: accessibility, keyboard and local link integrity', { timeout: 180000 }
     });
     await t.test('local href, anchors, src, srcset and CSS assets', async () => {
       const { checkLinks } = await import('./qa/links.mjs');
-      await checkLinks(page, context.request, base, ['/', '/en/', '/guia/publicar/', '/en/guia/publicar/', '/en/templates/cafe-aurora', ...templateRoutes, ...templateRoutes.map(r => `/templates/${r.split('/')[2]}`)]);
+      await checkLinks(page, context.request, base, ['/', '/en/', '/projetos/', '/en/projetos/', '/guia/publicar/', '/en/guia/publicar/', '/en/templates/cafe-aurora', ...templateRoutes, ...templateRoutes.map(r => `/templates/${r.split('/')[2]}`)]);
     });
   } finally {
     await browser?.close();

@@ -67,7 +67,7 @@ export async function checkAssetLimits(dir, { maxFiles = CF_MAX_FILES, maxBytes 
 }
 
 export async function buildStatic({ outDir = "dist", publicBuild = false, origin, includePortal = portalPublish, metrics = { enabled: false } } = {}) {
-  const seo = { ...resolveSiteConfig({ publicBuild, origin }), metrics };
+  const seo = { ...resolveSiteConfig({ publicBuild, origin }), metrics, includePortal };
   const out = path.resolve(rootDir, outDir);
   const isSameOrParent = (target) => {
     const rel = path.relative(out, target);
@@ -125,7 +125,7 @@ export async function buildStatic({ outDir = "dist", publicBuild = false, origin
   await Promise.all(customizerModules.map(file =>
     fs.copyFile(new URL(`./customizer/${file}`, import.meta.url), path.join(modulesDir, file))));
 
-  await fs.writeFile(path.join(out, "sitemap.xml"), renderSitemap(templates, { ...seo, includePortal }));
+  await fs.writeFile(path.join(out, "sitemap.xml"), renderSitemap(templates, seo));
   await fs.writeFile(path.join(out, "robots.txt"), renderRobots(seo));
 
   await fs.writeFile(path.join(out, "404.html"), renderNotFoundPage("Página não encontrada."));

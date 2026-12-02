@@ -112,6 +112,20 @@ checkCatalogue(home, "/", "/");
 const en = await get("/en/");
 checkCatalogue(en, "/en/", "/");
 check(/<html lang="en"/.test(en.body), "/en/ sem lang=en");
+const portalPath = "/projetos/";
+for (const [prefix, lang, title, showcase] of [
+  ["", "pt-PT", "Elyvan Labs — Projetos", home],
+  ["/en", "en", "Elyvan Labs — Projects", en],
+]) {
+  const route = prefix + portalPath;
+  check(showcase.body.includes(`href="${route}"`), `montra ${lang} sem ligação para ${route}`);
+  const page = await get(route);
+  checkCatalogue(page, route, portalPath);
+  check(page.body.includes(`<html lang="${lang}">`) && page.body.includes(`<h1>${title}</h1>`), `${route} tem idioma ou título incorreto`);
+  for (const project of ["blocks", "decision-studio", "html-templates"]) {
+    check(page.body.includes(`data-project="${project}"`) && page.body.includes(`href="https://${project}.elyvan-platform.workers.dev/"`), `${route} sem cartão ou destino de ${project}`);
+  }
+}
 const robots = await get("/robots.txt");
 check(robots.response.status === 200, "/robots.txt não responde 200");
 const directives = robots.body.trim().split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
@@ -121,7 +135,7 @@ check(directives.join("\n") === (allowIndexing
 
 const sitemap = await get("/sitemap.xml");
 check(sitemap.response.status === 200, "/sitemap.xml não responde 200");
-const expectedRoutes = ["/", "/guia/publicar/", ...allSlugs.map((slug) => `/templates/${slug}/`)];
+const expectedRoutes = ["/", "/guia/publicar/", ...(canonical === DEFAULT_SITE_URL ? [] : [portalPath]), ...allSlugs.map((slug) => `/templates/${slug}/`)];
 const expectedLocs = expectedRoutes.flatMap((route) => [canonical + route, canonical + "/en" + route]);
 const locs = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 check(JSON.stringify(locs.sort()) === JSON.stringify(expectedLocs.sort()), "sitemap tem URLs incorretos");

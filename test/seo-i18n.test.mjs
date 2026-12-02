@@ -37,6 +37,8 @@ const pages = () => [
   ["/en/", "en/index.html", "en"],
   ["/guia/publicar/", "guia/publicar/index.html", "pt-PT"],
   ["/en/guia/publicar/", "en/guia/publicar/index.html", "en"],
+  ["/projetos/", "projetos/index.html", "pt-PT"],
+  ["/en/projetos/", "en/projetos/index.html", "en"],
   ...templates.flatMap((t) => [
     [`/templates/${t.slug}/`, `templates/${t.slug}/index.html`, "pt-PT"],
     [`/en/templates/${t.slug}/`, `en/templates/${t.slug}/index.html`, "en"],

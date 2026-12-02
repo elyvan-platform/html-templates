@@ -26,7 +26,7 @@
 .card-actions .download-action{color:var(--accent)}
 .license-note{color:var(--muted);font-size:13px;margin:0 0 20px}
 
-.topbar-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}.lang-switch{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px}.lang-switch:hover{border-color:var(--accent)}.template-description{max-width:720px;color:var(--muted)}
+.topbar-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}.lang-switch,.projects-link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px}.lang-switch:hover,.projects-link:hover{border-color:var(--accent)}.template-description{max-width:720px;color:var(--muted)}
 @media(max-width:650px){.topbar-controls{gap:8px 12px}}
 
 .hero-points{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted)}.hero-points li{overflow-wrap:anywhere}.hero-points li::before{content:"✓";color:var(--accent);margin-right:8px}

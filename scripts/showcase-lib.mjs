@@ -1,9 +1,10 @@
+import { portalPtPath, portalPublish } from "./portal/content.mjs";
 import { templateVariant } from "./localized-content.mjs";
 import { supportedSlugs } from "./customizer-catalog.mjs";
 import { readFileSync } from "node:fs";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
+import { publicOrigin, siteUrl as defaultSiteUrl } from "./site-config.mjs";
 import { DEFAULT_LANG, areaLabel, clientStrings, localPath, normalizeLang, t, templateDescription } from "./showcase/i18n.mjs";
 import { licenseProblems } from "./license-audit.mjs";
 import { THUMBNAIL_DIR, THUMBNAIL_SIZE, THUMBNAIL_WIDTHS } from "./thumbnail-lib.mjs";
@@ -270,7 +271,7 @@ ${og('og:type', 'website')}${og('og:site_name', SITE_NAME)}${og('og:title', meta
 </head><body><a class="skip-link" href="#main">${t(lang, 'skip')}</a><div class="shell">
 <header class="topbar"><a class="brand" href="${localPath(lang, '/')}" aria-label="${escapeHtml(t(lang, 'brandAria'))}"><span class="brand-mark" aria-hidden="true">✦</span>template.space</a>
 <div class="topbar-controls">${meta.alternates === false ? "" : `<a class="lang-switch" href="${escapeHtml(canonicalPath(otherLang, meta.ptPath))}" hreflang="${t(otherLang, 'htmlLang')}" lang="${t(otherLang, 'htmlLang')}" aria-label="${escapeHtml(t(otherLang, 'langSwitchName'))}">${t(otherLang, 'langSwitchLabel')}</a>`}
-<label class="theme-control" for="theme">${t(lang, 'appearance')} <select id="theme"><option value="system" selected>${t(lang, 'system')}</option><option value="light">${t(lang, 'light')}</option><option value="dark">${t(lang, 'dark')}</option></select></label></div></header>
+<label class="theme-control" for="theme">${t(lang, 'appearance')} <select id="theme"><option value="system" selected>${t(lang, 'system')}</option><option value="light">${t(lang, 'light')}</option><option value="dark">${t(lang, 'dark')}</option></select></label>${meta.includePortal ? `<a class="projects-link" href="${localPath(lang, portalPtPath)}">${t(lang, 'projectsLink')}</a>` : ""}</div></header>
 ${body}
 <footer class="footer"><span>${t(lang, 'footerLeft')}</span><span>${t(lang, 'footerRight')}</span></footer>${measure.notice}</div><script type="application/json" id="ui-strings">${JSON.stringify(clientStrings(lang)).replace(/</g, '\\u003c')}</script><script>${clientScript}</script>${measure.scripts}</body></html>`;
 }
@@ -308,7 +309,7 @@ function customizeLinkHtml(lang, slug, name, className = '') {
   return `<a${className ? ` class="${className}"` : ''} href="${escapeHtml(variant.customizer)}"${attrs}>${t(lang, 'customizeLink')}${note ? ` ${note}` : ''}${name ? `<span class="sr-only"> ${name}</span>` : ''}</a>`;
 }
 
-export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false, metrics } = {}) {
+export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = defaultSiteUrl(), allowIndexing = false, metrics, includePortal = portalPublish } = {}) {
   lang = normalizeLang(lang);
   const sortLocale = t(lang, 'sortLocale');
   const areas = [...new Set(templates.map(templateArea))].map(pt => [pt, areaLabel(pt, lang)]).sort((a, b) => a[1].localeCompare(b[1], sortLocale));
@@ -339,7 +340,7 @@ export function renderShowcasePage(templates, { lang = DEFAULT_LANG, siteUrl = d
   const meta = {
     lang, siteUrl, robots: allowIndexing ? "index,follow" : "noindex", ptPath: '/', title: t(lang, 'homeTitle'), description: t(lang, 'homeDescription'),
     image: ogImage(heroTemplate), imageAlt: heroTemplate ? t(lang, 'thumbAlt', { name: heroTemplate.name }) : '',
-    metrics: pageMetrics(metrics, 'showcase'),
+    metrics: pageMetrics(metrics, 'showcase'), includePortal,
   };
   const customizableCount = templates.filter(template => template.customizable === true).length;
   const approvedCount = templates.filter(template => template.reuseApproved === true).length;
@@ -384,7 +385,7 @@ export function renderSitemap(templates, { siteUrl = defaultSiteUrl(), includePo
       .map(([hreflang, lang]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${xmlEscape(siteUrl + canonicalPath(lang, ptPath))}"/>`).join('');
     return ['pt-PT', 'en'].map(lang => `<url><loc>${xmlEscape(siteUrl + canonicalPath(lang, ptPath))}</loc>${links}</url>`).join('\n');
   };
-  const paths = ['/', '/guia/publicar/', ...(includePortal ? ['/projetos/'] : []), ...templates.map(template => `/templates/${template.slug}/`)];
+  const paths = ['/', '/guia/publicar/', ...(includePortal && publicOrigin(siteUrl) ? [portalPtPath] : []), ...templates.map(template => `/templates/${template.slug}/`)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${paths.map(entry).join('\n')}

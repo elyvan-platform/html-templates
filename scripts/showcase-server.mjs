@@ -33,7 +33,8 @@ const metricsConfig = resolveMetricsConfig({
   ...process.env,
   METRICS_ENDPOINT: process.env.METRICS_ENDPOINT || (metricsStore ? "/metrics" : undefined),
 });
-const seo = { ...siteConfig, metrics: metricsConfig };
+// O servidor local inclui o portal para revisão, independentemente do modo de publicação.
+const seo = { ...siteConfig, metrics: metricsConfig, includePortal: true };
 const collector = metricsStore
   ? createMetricsCollector({
     storeFile: path.resolve(metricsStore),
