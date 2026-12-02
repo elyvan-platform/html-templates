@@ -6,6 +6,7 @@ import { after, before, test } from "node:test";
 import { buildStatic } from "../scripts/build-static.mjs";
 import { integration, portalPublish, projects, text } from "../scripts/portal/content.mjs";
 import { portalStatus, renderPortalPage } from "../scripts/portal/render.mjs";
+import { supportedSlugs } from "../scripts/customizer-catalog.mjs";
 import { listTemplateDirectories } from "../scripts/showcase-lib.mjs";
 
 const SITE = "https://portal-verificacao.pt";
@@ -112,4 +113,42 @@ test("sem dependências externas nem frases PT no EN", () => {
   const en = render("en");
   assert.ok(!en.includes(text["pt-PT"].intro));
   assert.ok(!en.includes(text["pt-PT"].integrationNote));
+});
+
+const externalUrls = [
+  "https://blocks.elyvan-platform.workers.dev/recipes",
+  "https://blocks.elyvan-platform.workers.dev/downloads/headless/1.0.1/manifest.json",
+  "https://decision-studio.elyvan-platform.workers.dev/lab/hybrid",
+  "https://decision-studio.elyvan-platform.workers.dev/lab/application",
+];
+
+test("links externos exatos, personalizador sem prefixo EN e código-fonte por confirmar", () => {
+  for (const lang of ["pt-PT", "en"]) {
+    const html = render(lang);
+    for (const url of externalUrls) assert.ok(html.includes(`href="${url}"`), url);
+    assert.ok(html.includes('href="/personalizar/traco-remodelacoes/" hreflang="pt-PT"'));
+    assert.ok(!html.includes("/en/personalizar/"));
+    const confirm = text[lang].toConfirm;
+    assert.equal(html.split(confirm).length - 1, projects.length);
+    for (const match of html.matchAll(new RegExp(`<li>([^<]*)<span[^>]*>${confirm}`, "g"))) assert.ok(match[1].startsWith(text[lang].linkLabels.source));
+  }
+});
+
+test("personalizáveis calculados a partir do catálogo e sem promessas de integração", () => {
+  assert.equal(status.customizable, templates.filter(t => supportedSlugs.has(t.slug)).length);
+  assert.equal(integration.validated, false);
+  for (const lang of ["pt-PT", "en"]) {
+    const html = render(lang);
+    assert.ok(html.includes(text[lang].countsFact(status)));
+    assert.doesNotMatch(html, /integração total|full integration|fully integrated/i);
+    assert.match(html, /vetores locais|local vectors/);
+    assert.equal(html.match(/UNLICENSED/g).length, 2);
+  }
+});
+
+test("textos EN não reutilizam textos PT", () => {
+  const en = render("en");
+  for (const [key, value] of Object.entries(text["pt-PT"])) {
+    if (typeof value === "string" && value !== text.en[key]) assert.ok(!en.includes(value), key);
+  }
 });

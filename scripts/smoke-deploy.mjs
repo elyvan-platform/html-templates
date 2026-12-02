@@ -125,6 +125,7 @@ for (const [prefix, lang, title, showcase] of [
   for (const project of ["blocks", "decision-studio", "html-templates"]) {
     check(page.body.includes(`data-project="${project}"`) && page.body.includes(`href="https://${project}.elyvan-platform.workers.dev/"`), `${route} sem cartão ou destino de ${project}`);
   }
+  check(page.body.includes('href="/personalizar/traco-remodelacoes/"') && page.body.includes('href="https://blocks.elyvan-platform.workers.dev/recipes"'), `${route} sem ligações do personalizador ou das Recipes`);
 }
 const robots = await get("/robots.txt");
 check(robots.response.status === 200, "/robots.txt não responde 200");

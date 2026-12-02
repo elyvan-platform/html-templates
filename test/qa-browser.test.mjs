@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { templateRoutes } from './qa/routes.mjs';
+import { projects } from '../scripts/portal/content.mjs';
 
 const requiredRules = new Set(['region', 'landmark-one-main', 'page-has-heading-one', 'heading-order', 'label', 'image-alt', 'button-name', 'link-name', 'color-contrast']);
 // Explicitly include this experimental rule in axe 4.11 (compatible with Node 20).
@@ -91,7 +92,14 @@ test('QA: accessibility, keyboard and local link integrity', { timeout: 180000 }
               assert.match(await cards.nth(0).textContent(), /MIT/);
               assert.match(await cards.nth(1).textContent(), /UNLICENSED/);
               assert.match(await cards.nth(2).textContent(), /Avaliação local|Local evaluation/);
-              assert.equal(await cards.locator('a[href^="https://"]').count(), 3);
+              for (const project of projects) {
+                const card = portalPage.locator(`[data-project="${project.id}"]`);
+                assert.equal(await card.locator(`a[href="${project.links.site.href}"]`).count(), 1);
+                const cta = card.locator('a.portal-cta');
+                await cta.focus();
+                assert.equal(await cta.evaluate(el => el === document.activeElement), true);
+                assert.ok((await cta.boundingBox()).height >= 44);
+              }
               const checkLayout = () => portalPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
               assert.equal(await checkLayout(), true);
               if (javaScriptEnabled) {
