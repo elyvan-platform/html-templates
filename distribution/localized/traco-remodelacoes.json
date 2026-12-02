@@ -101,8 +101,8 @@
       "en": "Fictional demo business"
     },
     "text-33": {
-      "pt-PT": "Valores fictícios e indicativos. Não é orçamento nem preço final; o valor depende de visita técnica.",
-      "en": "Fictional figures for illustration only. A quote and final price depend on a site visit."
+      "pt-PT": "Valores fictícios, incluindo a taxa de IVA. A estimativa é ilustrativa e não vinculativa. Um orçamento vinculativo exige confirmação do prestador.",
+      "en": "Fictional figures, including the VAT rate. This estimate is illustrative and non-binding. A binding quote requires confirmation from the provider."
     },
     "text-34": {
       "pt-PT": "Pedir visita técnica",
@@ -311,7 +311,7 @@
       }
     },
     "assets/estimate.js": {
-      "sha256": "ac7014edad664454ed74399ca59ea444893f5c8796ddf2851bb0404d8e4d808e",
+      "sha256": "750236eefb5a978fb9d786d4421139b9d3e3577a9432e30e68a945c9c1b240e7",
       "messages": {
         "invalid": {
           "pt-PT": "Verifique as medidas e o acabamento.",
@@ -327,7 +327,7 @@
     },
     "assets/construction-recipe.js": {
       "messages": {},
-      "sha256": "2dfb89017980dbdebaf3d2499486d329bae9173222a1bfeb61606b290dee0ea3"
+      "sha256": "03dfc9bf13607d565e6d2c4ffd2bcf0cb95abb91375ff2b7c8b39a37ad533f5c"
     }
   },
   "customizer": {

@@ -206,7 +206,7 @@
       "bundledComponents": [
         {
           "file": "assets/construction-recipe.js",
-          "sha256": "2dfb89017980dbdebaf3d2499486d329bae9173222a1bfeb61606b290dee0ea3",
+          "sha256": "03dfc9bf13607d565e6d2c4ffd2bcf0cb95abb91375ff2b7c8b39a37ad533f5c",
           "credits": [
             {
               "name": "@blocks/headless 1.0.0 · Construction Estimator v1",

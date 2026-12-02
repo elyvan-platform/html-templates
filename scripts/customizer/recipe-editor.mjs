@@ -1,3 +1,4 @@
+import { recipeParameters } from "./recipe-parameters.mjs";
 import { finishOptions, initialFields, initialParameters, recipeId, recipeLabels, recipeVersion, supportsRecipe, validateRecipe } from "./recipe.mjs";
 
 const fields = Object.keys(initialFields);
@@ -6,6 +7,10 @@ const languages = ["pt-PT", "en"];
 
 export function createRecipeEditor(panel) {
   let explicit = new Set();
+  panel.addEventListener("input", ({ target }) => {
+    const key = target.id.slice("recipe-".length);
+    if (Object.hasOwn(recipeParameters, key)) explicit.add(key);
+  });
   function render(manifest, draft = {}) {
     explicit = new Set(Object.keys(draft));
     panel.hidden = !supportsRecipe(manifest);
@@ -49,10 +54,17 @@ export function createRecipeEditor(panel) {
     }
     control(panel, "finish", recipeLabels.finish[en], { choices: finishOptions.map(key => [key, recipeLabels[key][en]]) });
     control(panel, "customer", en ? "Customer name" : "Nome do cliente", { maxlength: 200 });
-    control(panel, "standardRate", en ? "Standard rate (EUR/m²)" : "Tarifa padrão (EUR/m²)", { inputmode: "decimal" });
-    control(panel, "premiumRate", en ? "Premium rate (EUR/m²)" : "Tarifa superior (EUR/m²)", { inputmode: "decimal" });
-    control(panel, "vatRateBp", en ? "VAT (basis points, 100 = 1%)" : "IVA (pontos base, 100 = 1%)",
-      { type: "number", min: 0, max: 10000, step: 1 });
+    const commercial = document.createElement("fieldset");
+    commercial.className = "custom-group";
+    const commercialLegend = document.createElement("legend");
+    commercialLegend.textContent = en ? "Pricing rules" : "Tarifas e regras comerciais";
+    const units = document.createElement("p");
+    units.textContent = en ? "Measured in m². 100 basis points = 1%." : "Medição em m². 100 pontos base = 1%.";
+    commercial.append(commercialLegend, units);
+    for (const [key, spec] of Object.entries(recipeParameters)) {
+      control(commercial, key, spec.labels[en], { inputmode: spec.format === "rate" ? "decimal" : "numeric" });
+    }
+    panel.append(commercial);
     for (const language of languages) {
       const group = document.createElement("fieldset");
       group.className = "custom-group";
@@ -90,7 +102,8 @@ export function createRecipeEditor(panel) {
     }
     for (const key of parameters) {
       if (!Object.hasOwn(draft, key)) continue;
-      recipe.parameters[key] = key === "vatRateBp" ? parseNumber(draft[key], /^\d+$/) : decimalRate(draft[key]);
+      recipe.parameters[key] = recipeParameters[key].format === "basisPoints"
+        ? parseNumber(draft[key], /^\d+(?![\s\S])/) : decimalRate(draft[key]);
     }
     for (const language of languages) {
       for (const key of Object.keys(recipeLabels)) {

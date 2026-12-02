@@ -10,10 +10,12 @@ function cssUrls(css, base) {
       (_, keyword, quote, value) => keyword + JSON.stringify(absolute(value)));
 }
 
-export function previewDocument(files, originals, page, root, pages, fragment = "") {
+export function previewDocument(files, originals, page, root, pages, fragment = "", recipeInvalid = false) {
   const pageUrl = new URL(page, root);
   const rootPath = new URL(root).pathname;
   const doc = new DOMParser().parseFromString(decoder.decode(files.get(page)), "text/html");
+  const estimator = doc.querySelector("#estimate-form:has(#estimate-config)");
+  if (estimator) estimator.dataset.preview = recipeInvalid ? "invalid" : "example";
   const base = doc.createElement("base");
   base.href = pageUrl.href;
   doc.head.prepend(base);

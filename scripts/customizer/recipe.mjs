@@ -1,4 +1,4 @@
-import { validRecipeParameter } from "./recipe-parameters.mjs";
+import { recipeParameters, validRecipeParameter } from "./recipe-parameters.mjs";
 
 export const recipeId = "construction-estimator";
 export const recipeVersion = 1;
@@ -12,7 +12,8 @@ export const recipeLabels = {
   action: ["Calcular total com IVA", "Calculate total including VAT"],
 };
 export const initialFields = { width: 4, length: 5, finish: "standard", customer: "—" };
-export const initialParameters = { standardRate: "12.50", premiumRate: "18.00", vatRateBp: 2000 };
+export const initialParameters = Object.fromEntries(
+  Object.entries(recipeParameters).map(([key, spec]) => [key, spec.default]));
 
 export function supportsRecipe(manifest) {
   return manifest.slug === "traco-remodelacoes" && manifest.recipe?.id === recipeId &&
@@ -48,7 +49,7 @@ export function validateRecipe(manifest, value) {
   }
   for (const [key, item] of Object.entries(value.parameters)) {
     if (validRecipeParameter(key, item)) continue;
-    errors.push(key === "vatRateBp"
+    errors.push(recipeParameters[key].format === "basisPoints"
       ? error(key, "Use um inteiro de 0 a 10000 pontos base.", "Use an integer from 0 to 10000 basis points.")
       : error(key, "Use 0.00 a 10000000.00, com duas casas decimais.", "Use 0.00 to 10000000.00, with two decimal places."));
   }
@@ -124,6 +125,7 @@ export function recipeEdit(html, manifest, value) {
   edit(/<fieldset disabled>/g, value?.enabled === false ? "<fieldset disabled hidden>" : "$&");
   if (value?.enabled === false) {
     edit(/<output id="estimate-output"/g, '<output hidden id="estimate-output"');
+    edit(/<dl id="estimate-breakdown"/g, '<dl hidden id="estimate-breakdown"');
     edit(/<p id="estimate-note"/g, '<p hidden id="estimate-note"');
   }
   if (value) {

@@ -85,14 +85,28 @@ for (const [slug, name, size, input] of collection) {
           [{ width: '0.1', length: '0.1' }, { vatRateBp: 1250 }, ['0.01', '0.13', '0.02', '0.15']],
           [{ width: '6', finish: 'premium' }, { premiumRate: '20.00', vatRateBp: 2300 },
             ['30.00', '600.00', '138.00', '738.00']],
+          [{ width: '6.25', finish: 'premium' }, { premiumRate: '20.00', vatRateBp: 2300, globalDiscountBp: 1250 },
+            ['31.25', '546.87', '125.78', '672.65']],
+          [{}, { standardRate: '0.00', vatRateBp: 0, globalDiscountBp: 0 }, ['20.00', '0.00', '0.00', '0.00']],
+          [{ width: '1', length: '1' }, { standardRate: '0.01', vatRateBp: 5000 }, ['1.00', '0.01', '0.01', '0.02']],
+          [{}, { globalDiscountBp: 10000 }, ['20.00', '0.00', '0.00', '0.00']],
+          [{ width: '1000', length: '1000' }, { standardRate: '10000000.00', vatRateBp: 10000 },
+            ['1000000.00', '10000000000000.00', '10000000000000.00', '20000000000000.00']],
         ]) {
           const result = recipe.run({ ...input, ...overrides }, parameters);
           assert.equal(result.status, 'completed');
           assert.deepEqual(['area', 'net', 'tax', 'total'].map(key => result.outputs[key]), expected);
         }
+        const discounted = recipe.run(input, { globalDiscountBp: 1250 });
+        assert.equal(discounted.steps.quote.output.display.globalDiscount, '31.25');
+        assert.equal(discounted.steps.document.output.values.fields.discount, '31.25');
         assert.equal(recipe.run(input).outputs.total, '300.00');
         assert.equal(recipe.run({ ...input, width: '1001' }, { standardRate: '15.00' }).status, 'failed');
-        for (const parameters of [{ premiumRate: '-5.00' }, { vatRateBp: 10001 }, JSON.parse('{"__proto__":8}')]) {
+        for (const parameters of [
+          { premiumRate: '-5.00' }, { standardRate: '10000000.01' }, { vatRateBp: 10001 }, { vatRateBp: -1 },
+          { globalDiscountBp: -1 }, { globalDiscountBp: 10001 }, { globalDiscountBp: 0.1 }, { globalDiscountBp: '500' },
+          { unit: 'm' }, { marginBp: 1500 }, { terms: 'Example' }, JSON.parse('{"__proto__":8}'),
+        ]) {
           assert.throws(() => recipe.run(input, parameters), /Invalid Construction Estimator parameters/);
         }
         for (const overrides of [{ width: '' }, { width: '-1' }, { width: '1001' }, { finish: 'constructor' }]) {

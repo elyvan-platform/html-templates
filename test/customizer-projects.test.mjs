@@ -95,7 +95,7 @@ test("projetos: validateProject marca registos danificados sem lançar", () => {
 test("projetos: Recipe em registos novos, legados e ficheiros portáteis", () => {
   const traco = manifests.get("traco-remodelacoes");
   const recipe = { id: "construction-estimator", version: 1, enabled: false,
-    fields: { width: 7.25, customer: "Ana" }, parameters: { vatRateBp: 2300 },
+    fields: { width: 7.25, customer: "Ana" }, parameters: { vatRateBp: 2300, globalDiscountBp: 0 },
     labels: { "pt-PT": { action: "Calcular agora" }, en: { action: "Calculate now" } } };
   const old = createProject(traco);
   assert.equal(projectState(traco, old).recipe, undefined);
@@ -294,6 +294,7 @@ test("projetos: browser (guardar, retomar, gerir, falhas e privacidade)", { time
   await other.locator("#recipe-width").fill("6");
   await other.locator("#recipe-premiumRate").fill("20.00");
   await other.locator("#recipe-vatRateBp").fill("2300");
+  await other.locator("#recipe-globalDiscountBp").fill("1250");
   await other.locator("#recipe-finish").selectOption("premium");
   await other.locator("#recipe-label-pt-PT-action").fill("Calcular o projeto");
   await other.locator("#content-language").selectOption("en");
@@ -307,11 +308,12 @@ test("projetos: browser (guardar, retomar, gerir, falhas e privacidade)", { time
   await other.waitForFunction(() => document.getElementById("recipe-width")?.value === "6");
   assert.equal(await other.locator("#recipe-label-en-action").inputValue(), "Calculate the project");
   assert.equal(await other.locator("#recipe-enabled").isChecked(), false);
+  assert.equal(await other.locator("#recipe-globalDiscountBp").inputValue(), "1250");
   await other.locator("#recipe-enabled").check();
   const estimator = other.frameLocator("#device-frame");
   await estimator.getByRole("button", { name: "Calculate the project" }).click();
   assert.equal(await estimator.locator("#estimate-output").textContent(),
-    new Intl.NumberFormat("en", { style: "currency", currency: "EUR" }).format(738));
+    new Intl.NumberFormat("en", { style: "currency", currency: "EUR" }).format(645.75));
   await other.locator("#content-language").selectOption("pt-PT");
   await estimator.getByRole("button", { name: "Calcular o projeto" }).click();
   await other.locator("#recipe-width").fill("0");

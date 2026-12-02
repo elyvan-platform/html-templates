@@ -3,6 +3,7 @@
   if (!form) return;
   const message = document.getElementById('estimate-error');
   const output = document.getElementById('estimate-output');
+  const breakdown = document.getElementById('estimate-breakdown');
   const fieldset = form.querySelector('fieldset');
   const invalid = 'Verifique as medidas e o acabamento.';
   const unavailable = 'Estimativa indisponível.';
@@ -46,10 +47,38 @@
     const recipe = globalThis.constructionRecipe;
     const controls = connect(config, recipe);
     if (config.enabled === false) return;
-    const currency = new Intl.NumberFormat(document.documentElement.lang, { style: 'currency', currency: 'EUR' });
+    const locale = document.documentElement.lang;
+    const en = locale === 'en';
+    if (form.dataset.preview === 'invalid') {
+      message.textContent = en ? 'Check the estimator settings in the editor.' : 'Verifique as definições do estimador no editor.';
+      return;
+    }
+    const currency = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
+    const quantity = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+
+    function showBreakdown(result) {
+      const { rows: [line], display } = result.steps.quote.output;
+      const entries = [
+        [en ? 'Quantity' : 'Quantidade', `${quantity.format(result.outputs.area)} m²`],
+        [en ? 'Rate' : 'Tarifa', `${currency.format(line.unitPrice)}/m²`],
+        [en ? 'Global discount' : 'Desconto global', currency.format(display.globalDiscount)],
+        [en ? 'Net' : 'Líquido', currency.format(result.outputs.net)],
+        [en ? `VAT (${line.vat})` : `IVA (${line.vat})`, currency.format(result.outputs.tax)],
+      ];
+      for (const [label, value] of entries) {
+        const term = document.createElement('dt');
+        const detail = document.createElement('dd');
+        term.textContent = label;
+        detail.textContent = value;
+        breakdown.append(term, detail);
+      }
+      breakdown.hidden = false;
+    }
 
     function clear() {
       output.textContent = '';
+      breakdown.replaceChildren();
+      breakdown.hidden = true;
       message.textContent = '';
       for (const control of controls.keys()) control.removeAttribute('aria-invalid');
     }
@@ -57,6 +86,7 @@
     form.addEventListener('input', clear);
     form.addEventListener('invalid', event => {
       output.textContent = '';
+      breakdown.hidden = true;
       event.target.setAttribute('aria-invalid', 'true');
       message.textContent = invalid;
     }, true);
@@ -70,13 +100,15 @@
         const result = recipe.run(input, config.parameters);
         if (result.status === 'completed' && typeof result.outputs.total === 'string' &&
             /^\d+\.\d{2}$/.test(result.outputs.total)) {
+          showBreakdown(result);
           output.textContent = currency.format(result.outputs.total);
           return;
         }
         const invalidFields = new Set(result.steps.form?.issues?.map(issue => issue.path?.[0]));
         const invalidControls = [...controls].filter(([, key]) => invalidFields.has(key));
         for (const [control] of invalidControls) control.setAttribute('aria-invalid', 'true');
-        message.textContent = invalidControls.length ? invalid : unavailable;
+        message.textContent = invalidControls.length ? invalid :
+          (en ? 'These values exceed the limits of the estimator.' : 'Estes valores excedem os limites do estimador.');
         invalidControls[0]?.[0].focus();
       } catch {
         message.textContent = unavailable;
@@ -92,6 +124,7 @@
     });
     form.addEventListener('submit', event => event.preventDefault());
     fieldset.disabled = false;
+    if (form.dataset.preview === 'example') calculate();
   } catch {
     message.textContent = unavailable;
   }

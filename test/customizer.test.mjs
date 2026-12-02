@@ -133,6 +133,8 @@ test("Recipe: versão, capacidade e chaves permitidas no roundtrip JSON", () => 
     { ...recipe, fields: { finish: "constructor" } }, { ...recipe, fields: { customer: "" } },
     { ...recipe, fields: { width: 4, extra: 5 } },
     { ...recipe, parameters: { standardRate: 12.55 } }, { ...recipe, parameters: { vatRateBp: -1 } },
+    { ...recipe, parameters: { standardRate: "12.55\n" } }, { ...recipe, parameters: { unit: "m" } },
+    { ...recipe, parameters: { globalDiscountBp: 10001 } }, { ...recipe, parameters: { globalDiscountBp: null } },
     { ...recipe, labels: { en: { action: "a".repeat(121) } } },
     { ...recipe, labels: JSON.parse('{"en":{"__proto__":"bad"}}') },
     { ...recipe, fields: { source: "return 7" } },
@@ -479,6 +481,24 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
     const recipeFrame = page.frames().find(frame => frame.url() === "about:srcdoc");
     assert.equal(await recipeFrame.evaluate(() => window.injected), undefined);
 
+    const total = preview.locator("#estimate-output");
+    const breakdown = preview.locator("#estimate-breakdown");
+    const discount = page.locator("#recipe-globalDiscountBp");
+    await discount.fill("1250");
+    await total.filter({ hasText: money.format(645.75) }).waitFor();
+    assert.ok((await breakdown.textContent()).includes(money.format(75)));
+    await page.locator("#history-undo").click();
+    await total.filter({ hasText: money.format(738) }).waitFor();
+    await page.locator("#history-redo").click();
+    await total.filter({ hasText: money.format(645.75) }).waitFor();
+    await discount.fill("");
+    await page.locator("#recipe-globalDiscountBp-error").filter({ hasText: /10000/ }).waitFor();
+    await preview.locator("#estimate-error").filter({ hasText: /editor/ }).waitFor();
+    assert.equal(await total.textContent(), "");
+    assert.equal(await breakdown.isVisible(), false);
+    await discount.fill("1250");
+    await total.filter({ hasText: money.format(645.75) }).waitFor();
+
     await page.locator("#recipe-enabled").uncheck();
     await calculate.waitFor({ state: "hidden" });
     await preview.locator('#estimate-form a[href="#contactos"]').waitFor();
@@ -505,7 +525,7 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
     const config = JSON.parse(jsonBytes);
     assert.deepEqual(config.recipe.fields, { width: 6, finish: "premium", customer: 'Ana "</script>' });
     assert.equal(config.recipe.labels[lang].action, action);
-    assert.deepEqual(config.recipe.parameters, { premiumRate: "20.00", vatRateBp: 2300 });
+    assert.deepEqual(config.recipe.parameters, { premiumRate: "20.00", vatRateBp: 2300, globalDiscountBp: 1250 });
     const [recipeZip] = await Promise.all([
       page.waitForEvent("download"),
       page.locator("#export-zip").click(),
@@ -523,9 +543,16 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
     });
     await importRecipe(jsonBytes);
     await calculate.waitFor();
+    await total.filter({ hasText: money.format(645.75) }).waitFor();
     await importRecipe(Buffer.from(JSON.stringify({ ...config, recipe: { ...config.recipe, version: 2 } })));
     await page.locator("#customizer-status").filter({ hasText: /Recipe.*(incompatível|configuration)/i }).waitFor();
     assert.equal(await page.locator("#recipe-width").inputValue(), "6");
+    await importRecipe(Buffer.from(JSON.stringify({
+      ...config, recipe: { ...config.recipe, parameters: { ...config.recipe.parameters, globalDiscountBp: 10001 } },
+    })));
+    await page.locator("#customizer-status").filter({ hasText: /10000/ }).waitFor();
+    assert.equal(await discount.inputValue(), "1250");
+    assert.equal(await total.textContent(), money.format(645.75));
 
     const zipDir = path.join(dir, lang, recipeSlug);
     for (const [name, data] of contents) {
@@ -540,7 +567,9 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
       offline.on("request", request => { if (!request.url().startsWith("file:")) remote.push(request.url()); });
       await offline.goto(pathToFileURL(path.join(zipDir, "index.html")).href);
       await offline.getByRole("button", { name: action, exact: true }).click();
-      assert.equal(await offline.locator("#estimate-output").textContent(), money.format(738));
+      assert.equal(await offline.locator("#estimate-output").textContent(), money.format(645.75));
+      assert.ok((await offline.locator("#estimate-breakdown").textContent()).includes(money.format(75)));
+      assert.match(await offline.locator("#estimate-note").textContent(), /não vinculativa|non-binding/);
       assert.equal(await offline.evaluate(() => window.injected), undefined);
       assert.deepEqual(remote, []);
       await offline.locator("#request-name").fill("Teste");

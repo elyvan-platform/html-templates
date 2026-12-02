@@ -88,22 +88,27 @@ O idioma é guardado em `personalizacao.json`, nos projetos e no histórico (`la
 
 O Traço declara a capacidade `construction-estimator` v1 nos manifestos PT e
 EN. No painel da Recipe, pode alterar as medidas iniciais, o acabamento, o
-nome do cliente, as tarifas por m² e o IVA. Cada idioma tem os seus próprios
+nome do cliente, as tarifas por m², o IVA fictício e o desconto global. Cada idioma tem os seus próprios
 rótulos. Ao desativar o estimador, as edições ficam guardadas e o contacto
 continua disponível. Um projeto antigo sem o bloco `recipe` abre com o
 estimador original ativo.
 
 O mesmo bloco opcional é usado no JSON de configuração e no ficheiro de
-projeto. Exemplo do bloco dentro de `personalizacao.json`:
+projeto. Guarde este exemplo fictício como `personalizacao.json` e importe-o na variante PT do Traço.
 
 ```json
 {
+  "schemaVersion": 1,
+  "template": "traco-remodelacoes",
+  "language": "pt-PT",
+  "values": {},
+  "assets": {},
   "recipe": {
     "id": "construction-estimator",
     "version": 1,
     "enabled": true,
-    "fields": { "width": 6, "finish": "premium", "customer": "Ana" },
-    "parameters": { "premiumRate": "20.00", "vatRateBp": 2300 },
+    "fields": { "width": 6, "length": 5, "finish": "premium", "customer": "Cliente fictício" },
+    "parameters": { "premiumRate": "20.00", "vatRateBp": 2300, "globalDiscountBp": 1250 },
     "labels": {
       "pt-PT": { "premium": "Superior", "action": "Estimar agora" },
       "en": { "action": "Estimate now" }
@@ -115,14 +120,28 @@ projeto. Exemplo do bloco dentro de `personalizacao.json`:
 As medidas aceitam 0,1 a 1000 metros com até duas casas decimais. Os acabamentos
 enviam `standard` ou `premium`. `standardRate` e `premiumRate` são montantes
 decimais em EUR/m², com duas casas decimais, de `"0.00"` a `"10000000.00"`.
-`vatRateBp` aceita inteiros de 0 a 10000 pontos base (2300 corresponde a 23%).
+O editor aceita vírgula ou ponto para as tarifas e exporta sempre duas casas
+decimais com ponto. `vatRateBp` e `globalDiscountBp` aceitam inteiros de 0 a
+10000 pontos base (100 pontos base equivalem a 1%). Blocks aplica o desconto
+global ao subtotal antes de calcular o IVA. Um zero explícito é válido e um
+campo comercial vazio pede correção.
+
+A Recipe v1 calcula a área em m² e usa essa unidade para as duas tarifas.
+Esta versão suporta o desconto global ligado ao resumo da composição.
+Unidades alternativas, margens, descontos de linha e condições comerciais
+adicionais exigem um contrato de Recipe que declare esses campos e a sua
+semântica. A importação rejeita chaves fora do contrato suportado.
 Os rótulos aceitam as chaves `width`, `length`, `finish`, `standard`,
 `premium` e `action`. Os valores omitidos vêm da variante original. O motor
 Blocks valida e executa a composição com os parâmetros configurados.
 
-Com o exemplo e os 5 m de comprimento originais, o resultado é 738,00 EUR
-(valor líquido de 600,00 EUR e IVA de 138,00 EUR). Depois de carregar a
-variante, pode desligar a rede e descarregar o JSON e o ZIP. Ao reimportar
+A pré-visualização calcula o exemplo de 30 m² a 20,00 EUR/m². O desconto é
+75,00 EUR, o líquido é 525,00 EUR, o IVA é 120,75 EUR e o total é 645,75 EUR.
+Ao omitir o desconto, obtém 738,00 EUR. A estimativa é ilustrativa e não
+vinculativa. Um orçamento vinculativo exige confirmação do prestador. A taxa
+de IVA é fictícia e serve apenas para demonstrar o cálculo.
+
+Depois de carregar a variante, pode desligar a rede e descarregar o JSON e o ZIP. Ao reimportar
 `personalizacao.json` da variante correspondente, o editor repõe os campos,
 os parâmetros e os rótulos. Ao abrir o `index.html` extraído do ZIP, o
 estimador calcula localmente. O ZIP inclui as licenças e os avisos do
@@ -139,7 +158,7 @@ que a disponibilidade pública da release não condiciona o editor.
 
 Para o piloto #415, a identidade do template no JSON é
 `template: "traco-remodelacoes"` com `schemaVersion: 1` e `language: "pt-PT"`
-ou `"en"`. O exemplo acima é o bloco de configuração a incluir nesse
-envelope, junto de `values` e `assets`. Os direitos de redistribuição do
+ou `"en"`. Para usar o exemplo na variante inglesa, altere `language` para
+`"en"`. Os direitos de redistribuição do
 Traço continuam a exigir verificação antes de uma publicação no Studio.
 [Decision Studio #415](https://github.com/elyvan-platform/decision-studio/pull/24)

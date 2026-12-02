@@ -63,6 +63,16 @@ e `zod@4.6.7` no diretório que contém `src/` e corra
 SHA-256 com o manifesto. Uma atualização requer rever contrato, licenças,
 integridade e inventário PT/EN antes de substituir o bundle.
 
+A configuração comercial do Traço aceita duas tarifas em EUR/m² entre
+`"0.00"` e `"10000000.00"`, IVA fictício e desconto global antes do IVA.
+As duas percentagens são inteiros de 0 a 10000 pontos base. A Recipe v1 usa a
+área calculada em m² e liga o desconto global ao resumo. Uma versão que
+declare como aplicar outras unidades, margens, descontos de linha ou condições
+comerciais é necessária para expor esses campos. O exemplo importável do
+personalizador usa 30 m² a 20,00 EUR/m², com 12,5% de desconto e IVA fictício
+de 23%, para um total indicativo de 645,75 EUR. Um orçamento vinculativo
+exige confirmação do prestador. [Exemplo JSON](personalizador.md#construction-estimator-v1)
+
 ## Verificação antes de publicar
 
 - Abra os ZIPs PT e EN offline e experimente o menu, a estimativa e o pedido.

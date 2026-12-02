@@ -39,6 +39,7 @@ const pages = editablePages(manifest);
 let previewPage = entryPage(manifest);
 let previewFragment = "";
 let lastValidFiles;
+let recipePreviewInvalid = false;
 if (pagePicker) pagePicker.value = previewPage;
 let root = new URL(variant.root, location.origin).href;
 const fields = manifest.fields.map(field => ({ ...field, input: byId(`field-${field.id}`) }));
@@ -113,7 +114,11 @@ function currentConfig(requireRights = false) {
 function refresh() {
   const { values, errors, recipe } = currentConfig();
   showErrors(errors);
-  if (errors.length || pending.size || !originals) return;
+  recipePreviewInvalid = errors.some(({ field }) => field.startsWith("recipe-"));
+  if (errors.length || pending.size || !originals) {
+    renderPreview();
+    return;
+  }
   const previewSources = new Map([...assets].map(([id, asset]) => [id, asset.preview]));
   const files = applyCustomization({ manifest, files: originals, values, assets, previewSources, layout, recipe });
   lastValidFiles = files;
@@ -122,7 +127,7 @@ function refresh() {
 
 function renderPreview() {
   if (!lastValidFiles) return;
-  const html = previewDocument(lastValidFiles, originals, previewPage, root, pages, previewFragment);
+  const html = previewDocument(lastValidFiles, originals, previewPage, root, pages, previewFragment, recipePreviewInvalid);
   if (frame.srcdoc !== html) frame.srcdoc = html;
 }
 
