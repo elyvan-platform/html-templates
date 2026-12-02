@@ -13,11 +13,13 @@ const execFile = promisify(execFileCallback);
 
 const release = 'blocks-headless-1.0.1';
 const archiveName = `${release}-source.zip`;
-if (process.argv.length !== 3) {
-  throw new Error('Usage: node scripts/bundle-blocks-recipes.mjs <official release directory>');
+const args = process.argv.slice(2);
+const checkOnly = args[0] === '--check';
+if (args.length !== (checkOnly ? 2 : 1)) {
+  throw new Error('Usage: node scripts/bundle-blocks-recipes.mjs [--check] <official release directory>');
 }
 
-const releaseDir = path.resolve(process.argv[2]);
+const releaseDir = path.resolve(args[checkOnly ? 1 : 0]);
 const reference = new URL(`../distribution/recipes/${release}/`, import.meta.url);
 const officialSums = await readFile(new URL('SHA256SUMS', reference), 'utf8');
 if (await readFile(path.join(releaseDir, 'SHA256SUMS'), 'utf8') !== officialSums) {
@@ -128,7 +130,15 @@ try {
     const input = Object.fromEntries(Object.entries(fields).map(([key, spec]) => [key, String(spec.initial)]));
     if (engine.run(id, input).status !== 'completed') throw new Error(`Invalid default inputs for ${id}`);
   }
+  const pinnedBundle = JSON.parse(await readFile(new URL('../distribution/manifest.json', import.meta.url)));
   for (const { slug } of recipeDescriptors) {
+    if (checkOnly) {
+      const expected = pinnedBundle.templates[slug]?.bundledComponents?.[0]?.sha256;
+      const built = createHash('sha256').update(bundle).digest('hex');
+      const current = await readFile(new URL(`../src/${slug}/assets/blocks-recipes.js`, import.meta.url), 'utf8');
+      if (current !== bundle || built !== expected) throw new Error(`Bundle differs for ${slug} (built ${built})`);
+      continue;
+    }
     await writeFile(new URL(`../src/${slug}/assets/blocks-recipes.js`, import.meta.url), bundle);
   }
 } finally {

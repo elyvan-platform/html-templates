@@ -104,9 +104,25 @@ do ficheiro correspondente, obtido com `sha256sum`.
 ```sh
 npm ci
 npm test
-TRACO_REQUIRE_STUDIO_EXPORTS=1 TRACO_STUDIO_EXPORTS=/caminho/exports.json \
-  node --test test/decision-studio-traco-e2e.test.mjs
+npm run verify:blocks-release -- --out /caminho/release.json
+BLOCKS_RELEASE_DIR=/caminho/release TRACO_STUDIO_EXPORTS=/caminho/exports.json \
+  npm run test:e2e:real
 ```
+
+O gate local (`npm test`) usa vetores do contrato e **não** é validação
+transversal. O modo estrito (`TRACO_REQUIRE_REAL_RELEASE=1`, também
+`TRACO_REQUIRE_STUDIO_EXPORTS=1`) exige `BLOCKS_RELEASE_DIR` com os
+artefactos descarregados da release pública (hashes conferidos) e um
+índice `schemaVersion: 2` com `provenance` (`studioRevision`,
+`customizerRevision`, `blocksRevision` de 40 hexadecimais, `capturedAt`,
+`studioIssues`), além das entradas `pt-PT`/`en`. Exports iguais à fixture
+sintética ou com origem `replay`/`fixture`/`synthetic` são rejeitados, e os
+caminhos do índice têm de ficar dentro da sua pasta. Contrato de aprovação
+e pendência de #423/#424: BLOQUEADO até existir no repositório.
+
+Dependências cross-board, por ordem: Blocks #412 (release) → Studio
+#413/#415 → Customizer #416 → Studio #423/#424 (exports reais) → execução
+estrita.
 
 A execução com evidência exige os quatro exports válidos e verifica os
 bytes que efetivamente entrega ao importador. A origem dos ficheiros
@@ -120,7 +136,9 @@ falhar, e a execução local do gate usa vetores do contrato.
 
 | Componente | Resultado | Evidência ou bloqueio |
 | --- | --- | --- |
-| Blocks no Traço | Passou localmente | Headless API v1, fontes 1.0.0 atribuídas à revisão `4775b278e362d79def4aa33d65034051ac4f1287`. Bundle do checkout e dos ZIPs conferido com `03dfc9bf13607d565e6d2c4ffd2bcf0cb95abb91375ff2b7c8b39a37ad533f5c`. |
+| Blocks no Traço | Passou localmente | Headless API v1, release 1.0.1 (revisão `1217e37c3698f12898790f30752d2d3141e8b70e`). Bundle `assets/blocks-recipes.js` conferido nos três templates com `7619eecb…a06a5`; `node scripts/bundle-blocks-recipes.mjs --check <release>` compara sem gravar. |
+| Release pública Blocks 1.0.1 | Bloqueado | `npm run verify:blocks-release` em 2026-12-02: endpoint inacessível, código de saída 2 (proxy CONNECT 403). Ação: liberar `*.elyvan-platform.workers.dev` no proxy ou executar numa máquina com acesso. |
+| Decision Studio #423/#424 | Bloqueado | Sem exports reais nem índice v2 neste checkout. Ação: concluir #423/#424 com artefactos reais e fornecer o índice. A execução estrita (`npm run test:e2e:real`) falha com mensagens `BLOQUEADO` até haver release e exports. |
 | Distribuição #412 | Integridade confirmada, release bloqueada | PR em rascunho, revisão `1217e37c3698f12898790f30752d2d3141e8b70e`. Os bytes dos cinco ficheiros abaixo coincidem com os checksums do PR. No GitHub Actions, CI e E2E passaram, Registry falhou e o job de deployment foi omitido. [PR Blocks #412](https://github.com/elyvan-platform/blocks/pull/37) · [Registry](https://github.com/elyvan-platform/blocks/actions/runs/46844750200) |
 | Integração real #413 | Bloqueado | O merge `78ccb4983979271bf7cc6ff877d7f25fbeaaacad` documenta a indisponibilidade da release naquela execução e mantém a demonstração sintética. A instalação de um motor oficial no Studio e a sua paridade ficaram pendentes. [PR Studio #413](https://github.com/elyvan-platform/decision-studio/pull/22) |
 | Application Studio #415 | Bloqueado | O merge `66f186dd15be55777e3f41b37d9bb3816980d504` entrega `/lab/application` com replay de Service Quotation. A ligação ao Traço e a distribuição autorizada com o fluxo real continuam pendentes. A CI do PR falhou em lint. Briefs demo/manual, aprovação, correção, pendências e teclado no percurso Traço do Studio ficam por executar. [PR Studio #415](https://github.com/elyvan-platform/decision-studio/pull/24) · [CI](https://github.com/elyvan-platform/decision-studio/actions/runs/46842682769) |

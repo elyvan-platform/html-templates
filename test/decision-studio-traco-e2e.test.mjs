@@ -10,6 +10,7 @@ import { runInNewContext } from "node:vm";
 import { chromium } from "playwright";
 import { templateVariant } from "../scripts/localized-content.mjs";
 import { readZip } from "../scripts/zip-lib.mjs";
+import { verifyReleaseDir } from "../scripts/verify-blocks-release.mjs";
 
 const slug = "traco-remodelacoes";
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -58,11 +59,23 @@ async function checkBreakdown(surface, language, money, [area, net, tax], discou
 
 test("Traço PT/EN: importação versionada → Blocks → pré-visualização → ZIP offline", { timeout: 120_000 }, async t => {
   const evidenceFile = process.env.TRACO_STUDIO_EXPORTS;
-  if (process.env.TRACO_REQUIRE_STUDIO_EXPORTS === "1") {
-    assert.ok(evidenceFile, "BLOQUEADO: TRACO_STUDIO_EXPORTS deve indicar o índice dos exports reais PT/EN do Studio #415 com #413.");
+  const strict = process.env.TRACO_REQUIRE_REAL_RELEASE === "1" || process.env.TRACO_REQUIRE_STUDIO_EXPORTS === "1";
+  if (strict) {
+    const releaseDir = process.env.BLOCKS_RELEASE_DIR;
+    assert.ok(releaseDir, "BLOQUEADO: BLOCKS_RELEASE_DIR deve indicar os artefactos descarregados de https://blocks.elyvan-platform.workers.dev/downloads/headless/1.0.1/. Ação: libertar o proxy ou descarregar noutra máquina (npm run verify:blocks-release).");
+    assert.ok(evidenceFile, "BLOQUEADO: TRACO_STUDIO_EXPORTS deve indicar o índice v2 dos exports reais PT/EN do Decision Studio (#423/#424). Ação: concluir #423/#424 com exports reais.");
+    console.log("# release", JSON.stringify(await verifyReleaseDir(releaseDir)));
   }
   const evidence = evidenceFile && JSON.parse(await readFile(evidenceFile));
   if (evidenceFile) assert.ok(evidence && typeof evidence === "object", "Índice de exports inválido");
+  if (strict) {
+    assert.equal(evidence.schemaVersion, 2, "Índice de evidência deve ter schemaVersion 2");
+    const { provenance = {} } = evidence;
+    for (const key of ["studioRevision", "customizerRevision", "blocksRevision"]) {
+      assert.match(provenance[key] ?? "", /^[a-f0-9]{40}$/, `BLOQUEADO: provenance.${key} deve ser uma revisão de 40 hexadecimais`);
+    }
+    assert.ok(!Number.isNaN(Date.parse(provenance.capturedAt)), "provenance.capturedAt deve ser uma data ISO");
+  }
   const source = await readFile(`src/${slug}/${bundle.file}`);
   assert.equal(sha256(source), bundle.sha256);
 
@@ -87,6 +100,7 @@ test("Traço PT/EN: importação versionada → Blocks → pré-visualização �
   for (const language of ["pt-PT", "en"]) {
     for (const [name, fields, parameters, expected, discount] of vectors) {
       const external = Boolean(evidenceFile) && (name === "demo" || name === "manual");
+      if (strict && (name === "demo" || name === "manual")) assert.ok(external);
       await t.test(`${language}/${name} (${external ? "export fornecido" : "vetor local"})`, async t => {
         const fixture = {
           schemaVersion: 1, template: slug, language, values: {}, assets: {},
@@ -97,7 +111,16 @@ test("Traço PT/EN: importação versionada → Blocks → pré-visualização �
           const record = evidence[language]?.[name];
           assert.ok(record && typeof record.file === "string" && /^[a-f0-9]{64}$/.test(record.sha256),
             `BLOQUEADO: falta ficheiro ou SHA-256 de ${language}/${name}`);
-          bytes = await readFile(path.resolve(path.dirname(evidenceFile), record.file));
+          const root = path.dirname(path.resolve(evidenceFile));
+          const target = path.resolve(root, record.file);
+          assert.ok(!path.isAbsolute(record.file) && target.startsWith(root + path.sep), "Caminho do export fora do diretório do índice");
+          const synthetic = Buffer.from(JSON.stringify(fixture));
+          bytes = await readFile(target);
+          if (strict) {
+            assert.notEqual(sha256(bytes), sha256(synthetic), "Export igual à fixture sintética não é evidência real");
+            const origin = [...JSON.stringify(JSON.parse(bytes)).matchAll(/"(?:source|origin|mode)":"(replay|fixture|synthetic|demo-replay)"/g)];
+            assert.equal(origin.length, 0, "Export com origem replay/fixture não é validação transversal");
+          }
           assert.equal(sha256(bytes), record.sha256, "SHA-256 do export do Studio");
         }
         checkForSecrets(bytes, "importação");
