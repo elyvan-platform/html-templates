@@ -38,3 +38,114 @@ Apenas o mesmo origin local é bloqueante. Não se consultam serviços externos 
 Testes automáticos não demonstram conformidade WCAG total. Rever com leitor de ecrã (NVDA/VoiceOver), ordem e visibilidade de foco, navegação completa e ausência de armadilhas no iframe, qualidade dos textos alternativos/nomes, mensagens e erros de formulários, zoom/reflow a 200–400%, contraste de estados/imagens/gradientes que axe não resolve, movimento reduzido e todos os estados interativos dos templates. Validar temas do sistema nos dois modos e conteúdo após fontes/serviços externos reais carregarem. As páginas e estados fora da lista representativa permanecem por auditar.
 
 O catálogo e o viewer incluem o link `/downloads/<slug>.zip`; o QA de links pede-o ao servidor Node.
+
+## Decision Studio × Blocks × Traço
+
+O teste `test/decision-studio-traco-e2e.test.mjs` começa na importação de uma
+configuração v1. Usa o editor servido em loopback, o motor Blocks incluído
+no Traço, o download do editor e um novo Chromium offline a abrir o ZIP
+extraído por `file://`. Trabalha em diretórios temporários. O gate local
+executa os vetores abaixo em PT e EN.
+
+| Vetor | Área | Líquido EUR | IVA EUR | Total EUR |
+| --- | ---: | ---: | ---: | ---: |
+| Demo, 4 × 5 m, standard | 20.00 | 250.00 | 50.00 | 300.00 |
+| Manual, 6 × 5 m, premium a 20.00, desconto 1250 pb, IVA 2300 pb | 30.00 | 525.00 | 120.75 | 645.75 |
+| Manual sem desconto | 30.00 | 600.00 | 138.00 | 738.00 |
+| Manual com desconto explícito de 0 pb | 30.00 | 600.00 | 138.00 | 738.00 |
+| 1 × 1 m a 0.01, IVA 5000 pb | 1.00 | 0.01 | 0.01 | 0.02 |
+| Demo com desconto de 10000 pb | 20.00 | 0.00 | 0.00 | 0.00 |
+
+O TAP regista SHA-256 da importação e do bundle e o total conferido por
+superfície. O teste verifica a rejeição de versão de Recipe, idioma
+indisponível, IVA e margem inválidos, e a preservação do estado anterior.
+PT e EN são idiomas suportados e o importador pode mudar para a variante
+do ficheiro. A suite da coleção verifica axe, ordem de foco do menu e o
+estimador original. As suites do Customizer e de projetos preservam a
+cobertura de Recipe desativada e dos projetos legados.
+
+A inspeção automática cobre caminhos de ficheiros, padrões comuns de
+credenciais e textos legais. Reveja os campos livres dos exports e a
+proveniência dos artefactos antes de os usar como evidência. Use somente
+briefs fictícios. Os ZIPs derivados do Traço ficam em avaliação local.
+Consulte [o contrato da Recipe](personalizador.md#integração-com-blocks-e-decision-studio)
+e [a proveniência da coleção](colecao-construcao-servicos.md#piloto-traço-remodelações).
+
+### Handoff com exports reais
+
+Quando o Studio disponibilizar a integração Traço com motor oficial,
+prepare uma distribuição local autorizada,
+conferindo licença, revisão e SHA-256 face à release ou ao comprovativo
+de CI. Siga os passos de arranque da revisão entregue e use apenas
+extração local. Para cada idioma, descarregue o JSON após aprovar o
+brief demo e após corrigir e aprovar o brief manual. O teste espera
+os valores das duas primeiras linhas da tabela. Guarde os ficheiros
+descarregados sem editar o JSON. No Studio, registe também o resultado
+da tentativa de exportar uma decisão comercial pendente, a navegação
+por teclado e o total apresentado, quando disponível.
+
+Crie um índice fora do repositório, com caminhos relativos ao próprio
+índice. Substitua cada marcador pelo SHA-256 de 64 dígitos hexadecimais
+do ficheiro correspondente, obtido com `sha256sum`.
+
+```json
+{
+  "pt-PT": {
+    "demo": { "file": "demo-pt.json", "sha256": "<sha256>" },
+    "manual": { "file": "manual-pt.json", "sha256": "<sha256>" }
+  },
+  "en": {
+    "demo": { "file": "demo-en.json", "sha256": "<sha256>" },
+    "manual": { "file": "manual-en.json", "sha256": "<sha256>" }
+  }
+}
+```
+
+```sh
+npm ci
+npm test
+TRACO_REQUIRE_STUDIO_EXPORTS=1 TRACO_STUDIO_EXPORTS=/caminho/exports.json \
+  node --test test/decision-studio-traco-e2e.test.mjs
+```
+
+A execução com evidência exige os quatro exports válidos e verifica os
+bytes que efetivamente entrega ao importador. A origem dos ficheiros
+depende da evidência de captura do Studio. Guarde junto ao índice a
+origem da distribuição, a licença, os hashes, as revisões imutáveis,
+os passos de reprodução e os resultados observados no Studio. O modo
+estrito termina com código diferente de zero se a evidência faltar ou
+falhar, e a execução local do gate usa vetores do contrato.
+
+### Estado da verificação em 2026-12-02
+
+| Componente | Resultado | Evidência ou bloqueio |
+| --- | --- | --- |
+| Blocks no Traço | Passou localmente | Headless API v1, fontes 1.0.0 atribuídas à revisão `4775b278e362d79def4aa33d65034051ac4f1287`. Bundle do checkout e dos ZIPs conferido com `03dfc9bf13607d565e6d2c4ffd2bcf0cb95abb91375ff2b7c8b39a37ad533f5c`. |
+| Distribuição #412 | Integridade confirmada, release bloqueada | PR em rascunho, revisão `1217e37c3698f12898790f30752d2d3141e8b70e`. Os bytes dos cinco ficheiros abaixo coincidem com os checksums do PR. No GitHub Actions, CI e E2E passaram, Registry falhou e o job de deployment foi omitido. [PR Blocks #412](https://github.com/elyvan-platform/blocks/pull/37) · [Registry](https://github.com/elyvan-platform/blocks/actions/runs/46844750200) |
+| Integração real #413 | Bloqueado | O merge `78ccb4983979271bf7cc6ff877d7f25fbeaaacad` documenta a indisponibilidade da release naquela execução e mantém a demonstração sintética. A instalação de um motor oficial no Studio e a sua paridade ficaram pendentes. [PR Studio #413](https://github.com/elyvan-platform/decision-studio/pull/22) |
+| Application Studio #415 | Bloqueado | O merge `66f186dd15be55777e3f41b37d9bb3816980d504` entrega `/lab/application` com replay de Service Quotation. A ligação ao Traço e a distribuição autorizada com o fluxo real continuam pendentes. A CI do PR falhou em lint. Briefs demo/manual, aprovação, correção, pendências e teclado no percurso Traço do Studio ficam por executar. [PR Studio #415](https://github.com/elyvan-platform/decision-studio/pull/24) · [CI](https://github.com/elyvan-platform/decision-studio/actions/runs/46842682769) |
+| Customizer Recipes #416 | Passou localmente | Merge `ef30212cbffbb4558b1bce0fb80bf69e32c5c311`. A CI do PR registou falha em `npm test`. A importação até ao ZIP foi verificada em PT/EN neste checkout, base `796b3c012d98332b677098109444895c7949d20c` com esta suite. [PR Customizer #416](https://github.com/elyvan-platform/html-templates/pull/83) · [CI](https://github.com/elyvan-platform/html-templates/actions/runs/46847577915) |
+| Deployments | Bloqueado | A rota pública do Customizer em PT/EN e o manifesto público de Blocks ficaram inacessíveis. O proxy devolveu CONNECT 403 nas consultas de shell. O guia do Studio identifica o Worker e a rota, mas deixa a origem de produção por confirmar. A consulta aos estados dos três commits no GitHub devolveu listas vazias. Faltam os IDs de deploy, a ligação às revisões imutáveis e a verificação funcional das rotas. [Customizer público](https://html-templates.elyvan-platform.workers.dev/personalizar/traco-remodelacoes/) · [Manifesto público previsto](https://blocks.elyvan-platform.workers.dev/downloads/headless/1.0.1/manifest.json) · [Guia de deploy do Studio](https://github.com/elyvan-platform/decision-studio/blob/66f186dd15be55777e3f41b37d9bb3816980d504/docs/deployment.md) |
+
+| Ficheiro de Blocks | SHA-256 medido |
+| --- | --- |
+| `legacy/blocks-headless-1.0.0.tgz` | `7a3651b5b695a37526b0843ebae12155c7a04cdb74d741e2d500fc25f1e0c75a` |
+| `legacy/blocks-headless-source.zip` | `13b174d68e44b3419d1eb97b21cc59659453f8beaffb340ae07f8650753096aa` |
+| `1.0.1/blocks-headless-1.0.1.tgz` | `1f8859f86910e20d699f9258c54bef9bdf5edcdcf07e489ef0b8ae0c4181493a` |
+| `1.0.1/blocks-headless-1.0.1-source.zip` | `298323b5f3327b00011eba83f026d427e188a1714ffd864917039fc125afe91c` |
+| `1.0.1/manifest.json` | `952b20d96d16233d2585984b40e445c57172596101296cc3c06385e434cf1132` |
+
+A composição Construction Estimator no ZIP de fontes 1.0.1 tem SHA-256
+`e6dbcdcc5b1f8a8de24f6424b3fe27b9781028c7fbd2eeb95d7b3496d88d3003`,
+o digest exigido pelo gerador do bundle. O ZIP legado não inclui esse
+JSON. A verificação usou os bytes do PR e os seus checksums.
+[Checksums 1.0.1](https://github.com/elyvan-platform/blocks/blob/1217e37c3698f12898790f30752d2d3141e8b70e/packages/blocks/headless/releases/1.0.1/SHA256SUMS) ·
+[Checksums legados](https://github.com/elyvan-platform/blocks/blob/1217e37c3698f12898790f30752d2d3141e8b70e/packages/blocks/headless/releases/legacy/SHA256SUMS)
+
+Neste checkout, `npm ci` e `npm test` terminaram com código 0,
+com 200 testes aprovados. A invocação estrita sem índice terminou com
+código 1 e indicou o bloqueio.
+
+O resultado transversal fica **bloqueado** até haver evidência da
+execução do Studio e dos deployments. As referências cross-board são
+dependências documentadas.

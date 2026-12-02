@@ -465,7 +465,9 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
     await preview.getByText("Traço <em> & Oficina", { exact: true }).first().waitFor();
     assert.equal(await preview.locator('a[href="mailto:oficina@example.test"]').count(), 1);
     assert.equal(await iframe.getAttribute("sandbox"), "allow-scripts");
-    await preview.locator("#estimate-width").press("Enter");
+    const width = preview.locator("#estimate-width:enabled");
+    await width.waitFor();
+    await width.press("Enter");
     assert.equal(await preview.locator("#estimate-output").textContent(), money.format(300));
 
     const action = `Calcular "${lang}" </script><script>window.injected = true</script>`;
