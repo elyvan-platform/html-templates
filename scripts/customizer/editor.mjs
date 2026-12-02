@@ -1,3 +1,5 @@
+import { createRecipeEditor } from "./recipe-editor.mjs";
+import { readRecipe, recipeEdit, supportsRecipe } from "./recipe.mjs";
 import { editablePages, entryPage, variantFile } from "./paths.mjs";
 import { previewDocument } from "./preview.mjs";
 import { applyCustomization, exportConfig, packageCustomization } from "./apply.mjs";
@@ -23,6 +25,8 @@ function resolveVariant(language = "pt-PT") {
 }
 const manifestForLanguage = language => resolveVariant(language).manifest;
 const form = byId("customizer-form");
+const recipePanel = byId("recipe-editor");
+const recipeEditor = createRecipeEditor(recipePanel);
 const frame = byId("device-frame");
 const alert = byId("customizer-errors");
 const status = byId("customizer-status");
@@ -51,6 +55,7 @@ const undoButton = byId("history-undo");
 const redoButton = byId("history-redo");
 let layout = defaultLayout(manifest);
 let originals;
+const recipePackages = new Map();
 let timer;
 let exporting = false;
 let variantLoading = false;
@@ -71,7 +76,7 @@ const canDeflate = supportsStream(globalThis.CompressionStream);
 
 function updateButtons() {
   if (languagePicker) languagePicker.disabled = exporting || pending.size > 0;
-  jsonButton.disabled = exporting || variantLoading || pending.size > 0;
+  jsonButton.disabled = exporting || variantLoading || pending.size > 0 || !originals;
   zipButton.disabled = jsonButton.disabled || !canInflate;
 }
 
@@ -81,6 +86,7 @@ function showErrors(errors, focus = false) {
     byId(`field-${id}-error`).textContent = messages.join(" ");
     input.setAttribute("aria-invalid", String(messages.length > 0));
   }
+  recipeEditor.showErrors(errors);
   const rightsError = errors.find(error => error.field === "rights");
   byId("image-rights-error").textContent = rightsError?.message ?? "";
   rights.setAttribute("aria-invalid", String(Boolean(rightsError)));
@@ -88,7 +94,7 @@ function showErrors(errors, focus = false) {
   if (alert.textContent !== summary) alert.textContent = summary;
   if (focus && errors.length) {
     const first = fields.find(field => errors.some(error => error.field === field.id));
-    (first?.input ?? rights).focus();
+    (first?.input ?? byId(errors[0].field) ?? rights).focus();
   }
 }
 
@@ -99,15 +105,17 @@ function currentConfig(requireRights = false) {
   if (requireRights && assets.size && !rights.checked) {
     errors.push({ field: "rights", message: "Confirme que tem direitos sobre as imagens carregadas." });
   }
-  return { values, errors };
+  const recipe = recipeEditor.config(manifest);
+  errors.push(...recipe.errors);
+  return { values, errors, recipe: recipe.recipe };
 }
 
 function refresh() {
-  const { values, errors } = currentConfig();
+  const { values, errors, recipe } = currentConfig();
   showErrors(errors);
   if (errors.length || pending.size || !originals) return;
   const previewSources = new Map([...assets].map(([id, asset]) => [id, asset.preview]));
-  const files = applyCustomization({ manifest, files: originals, values, assets, previewSources, layout });
+  const files = applyCustomization({ manifest, files: originals, values, assets, previewSources, layout, recipe });
   lastValidFiles = files;
   renderPreview();
 }
@@ -217,8 +225,11 @@ async function readImage(field) {
 }
 
 function getState() {
+  const recipeDraft = recipeEditor.snapshot();
+  const { recipe, errors: recipeErrors } = recipeEditor.config(manifest, recipeDraft);
   return {
     language: variant.language,
+    recipe, recipeDraft, recipeErrors,
     values: Object.fromEntries(textFields.filter(field => edited.has(field.id)).map(field => [field.id, field.input.value])),
     assets: new Map([...assets].map(([id, { file, type, bytes }]) => [id, { file, type, bytes }])),
     layout: structuredClone(layout),
@@ -304,7 +315,7 @@ function resetSections() {
 async function resetAll() {
   const before = getState();
   const isBase = !before.assets.size && isDefaultLayout(manifest, before.layout)
-    && !edited.size;
+    && !edited.size && !before.recipeDraft;
   if (isBase) return;
   await setState({ language: variant.language });
   commit(null);
@@ -313,8 +324,11 @@ async function resetAll() {
 }
 
 // Substitui o estado do editor; os valores em falta voltam ao valor por omissão.
-async function setState({ values = {}, assets: next = new Map(), layout: nextLayout, language, legacy = false }) {
-  if (!await activateVariant(resolveVariant(language))) return false;
+async function setState({ values = {}, assets: next = new Map(), layout: nextLayout, language, legacy = false, recipe, recipeDraft }) {
+  const nextVariant = resolveVariant(language);
+  if (!recipeDraft && recipe !== undefined) recipe = readRecipe(nextVariant.manifest, { recipe });
+  if (!await activateVariant(nextVariant)) return false;
+  recipeEditor.restore(manifest, recipe, recipeDraft);
   silent = true;
   try {
     for (const field of images) clearImage(field);
@@ -363,9 +377,9 @@ async function transform(bytes, stream) {
   return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
 }
 
-async function loadZip() {
-  const prefix = `${manifest.slug}/`;
-  const entries = parseZip(await fetchBytes(variant.download));
+async function loadZip(selected) {
+  const prefix = `${selected.manifest.slug}/`;
+  const entries = parseZip(await fetchBytes(selected.download));
   const files = new Map();
   for (const { name, method, raw, crc, size } of entries) {
     if (!name.startsWith(prefix) || files.has(name.slice(prefix.length))) throw new Error("O ZIP do template é inválido.");
@@ -391,18 +405,21 @@ function download(data, type, filename) {
 async function exportZip(event) {
   event.preventDefault();
   if (zipButton.disabled) return;
-  const { values, errors } = currentConfig(true);
+  const { values, errors, recipe } = currentConfig(true);
   const exportLayout = structuredClone(layout);
   const overrides = [...edited];
   showErrors(errors, true);
   if (errors.length) return;
   const selectedAssets = new Map(assets);
+  const selected = variant;
+  const exportManifest = manifest;
   exporting = true;
   updateButtons();
   status.textContent = "A preparar o ZIP…";
   try {
-    const files = await loadZip();
-    const entries = packageCustomization({ manifest, files, values, assets: selectedAssets, layout: exportLayout, overrides });
+    const files = recipePackages.get(selected) ?? await loadZip(selected);
+    const entries = packageCustomization({ manifest: exportManifest, files, values, assets: selectedAssets,
+      layout: exportLayout, overrides, recipe });
     if (canDeflate) {
       for (const entry of entries) entry.deflated = await transform(entry.data, new CompressionStream("deflate-raw"));
     }
@@ -439,7 +456,7 @@ async function importJson() {
     }
     if (importer.files[0] !== file) return;
     const overrides = Object.fromEntries(Object.keys(imported.values).map(id => [id, values[id]]));
-    if (!await setState({ values: overrides, layout: imported.layout, language: next.language, legacy: config.language === undefined })) return;
+    if (!await setState({ values: overrides, layout: imported.layout, recipe: imported.recipe, language: next.language, legacy: config.language === undefined })) return;
     commit(null);
     notify();
     status.textContent = [
@@ -465,6 +482,9 @@ for (const field of images) {
 }
 form.addEventListener("input", event => {
   if (event.target === languagePicker || event.target.closest("#section-list")) return;
+  if (recipePanel.contains(event.target)) {
+    commit(event.target.type === "checkbox" ? null : event.target.id);
+  }
   const field = textFields.find(field => field.input === event.target);
   if (field) {
     edited.add(field.id);
@@ -502,10 +522,10 @@ document.addEventListener("keydown", event => {
 form.addEventListener("submit", exportZip);
 importer.addEventListener("change", importJson);
 jsonButton.addEventListener("click", () => {
-  const { values, errors } = currentConfig();
+  const { values, errors, recipe } = currentConfig();
   showErrors(errors, true);
   if (errors.length) return;
-  download(exportConfig(manifest, values, assets, layout, [...edited]), "application/json", `${manifest.slug}-personalizacao.json`);
+  download(exportConfig(manifest, values, assets, layout, [...edited], recipe), "application/json", `${manifest.slug}-personalizacao.json`);
   status.textContent = "Configuração JSON pronta.";
 });
 
@@ -535,7 +555,19 @@ async function activateVariant(next) {
   updateButtons();
   let files;
   try {
-    files = new Map(await Promise.all([...paths].map(async file => [file, await fetchBytes(nextRoot + file)])));
+    if (supportsRecipe(nextManifest) && canInflate) {
+      files = recipePackages.get(next) ?? await loadZip(next);
+      if (!recipePackages.has(next)) {
+        const html = files.get(entryPage(nextManifest));
+        if (!html || !files.has("assets/estimate.js") || !files.has("assets/construction-recipe.js")) {
+          throw new Error("O ZIP da Recipe está incompleto.");
+        }
+        recipeEdit(new TextDecoder().decode(html), nextManifest);
+        if (id === requestId) recipePackages.set(next, files);
+      }
+    } else {
+      files = new Map(await Promise.all([...paths].map(async file => [file, await fetchBytes(nextRoot + file)])));
+    }
   } catch (error) {
     if (id === requestId) throw error;
     return false;
@@ -553,6 +585,7 @@ async function activateVariant(next) {
     field.default = nextDefault;
     field.input.defaultValue = nextDefault;
   }
+  recipeEditor.restore(nextManifest, undefined, recipeEditor.snapshot());
   variant = next;
   manifest = nextManifest;
   root = nextRoot;

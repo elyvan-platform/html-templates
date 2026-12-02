@@ -1,3 +1,4 @@
+import { readRecipe } from "./recipe.mjs";
 import { readConfig, validateImage } from "./fields.mjs";
 import { isDefaultLayout, validateLayout } from "./sections.mjs";
 
@@ -60,8 +61,9 @@ export function projectFilename(manifest, name) {
 
 const newId = () => globalThis.crypto.randomUUID();
 
-export function createProject(manifest, { name, language = manifest.language ?? "pt-PT", values = {}, assets = {}, layout, thumbnail, now = new Date() } = {}) {
+export function createProject(manifest, { name, language = manifest.language ?? "pt-PT", values = {}, assets = {}, layout, recipe, thumbnail, now = new Date() } = {}) {
   const stamp = now.toISOString();
+  if (recipe !== undefined) recipe = readRecipe(manifest, { recipe });
   return {
     schemaVersion: PROJECT_SCHEMA_VERSION,
     id: newId(),
@@ -74,13 +76,14 @@ export function createProject(manifest, { name, language = manifest.language ?? 
     values: { ...values },
     assets: Object.fromEntries(Object.entries(assets).map(([id, { type, bytes }]) => [id, { type, bytes: new Uint8Array(bytes) }])),
     ...(layout && !isDefaultLayout(manifest, layout) ? { layout } : {}),
+    ...(recipe === undefined ? {} : { recipe }),
     ...(thumbnail ? { thumbnail } : {}),
   };
 }
 
 export function duplicateProject(manifest, source, now = new Date()) {
   const copy = createProject(manifest, {
-    name: normalizeName(`Cópia de ${source.name}`), language: source.language ?? "pt-PT", values: source.values, assets: source.assets, layout: source.layout, thumbnail: source.thumbnail, now,
+    name: normalizeName(`Cópia de ${source.name}`), language: source.language ?? "pt-PT", values: source.values, assets: source.assets, layout: source.layout, recipe: readRecipe(manifest, source), thumbnail: source.thumbnail, now,
   });
   return copy;
 }
@@ -123,6 +126,9 @@ export function validateProject(manifest, value) {
     }
   }
   if (value.layout !== undefined && validateLayout(manifest, value.layout).errors.length) errors.push("layout inválido");
+  if (value.schemaVersion <= PROJECT_SCHEMA_VERSION) {
+    try { readRecipe(manifest, value); } catch (error) { errors.push(error.message); }
+  }
   if (value.thumbnail !== undefined && !(record(value.thumbnail) && value.thumbnail.bytes instanceof Uint8Array &&
       typeof value.thumbnail.type === "string")) errors.push("miniatura inválida");
   return { valid: errors.length === 0, errors };
@@ -143,6 +149,7 @@ export function inspectProject(manifest, input, migrations = MIGRATIONS) {
 
 // Extrai valores e imagens utilizáveis, descartando campos que o manifesto já não tem.
 export function projectState(manifest, value) {
+  const recipe = readRecipe(manifest, value);
   const textIds = new Set(manifest.fields.filter(field => field.type !== "image").map(field => field.id));
   const values = {};
   for (const [id, item] of Object.entries(value.values ?? {})) if (textIds.has(id) && typeof item === "string") values[id] = item;
@@ -152,10 +159,11 @@ export function projectState(manifest, value) {
       assets.set(field.id, validateImage(field, value.assets[field.id].bytes));
     }
   }
-  return { language: value.language === undefined ? "pt-PT" : value.language, legacy: value.language === undefined, values, assets, layout: validateLayout(manifest, value.layout).layout };
+  return { language: value.language === undefined ? "pt-PT" : value.language, legacy: value.language === undefined, values, assets, ...(recipe === undefined ? {} : { recipe }), layout: validateLayout(manifest, value.layout).layout };
 }
 
 export function serializeProject(manifest, value) {
+  const recipe = value.schemaVersion > PROJECT_SCHEMA_VERSION ? undefined : readRecipe(manifest, value);
   const assets = {};
   for (const field of manifest.fields.filter(item => item.type === "image")) {
     const asset = record(value.assets) && Object.hasOwn(value.assets, field.id) ? value.assets[field.id] : null;
@@ -178,6 +186,7 @@ export function serializeProject(manifest, value) {
     updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : new Date().toISOString(),
     values,
     assets,
+    ...(recipe === undefined ? {} : { recipe }),
     ...(value.layout && !isDefaultLayout(manifest, value.layout) ? { layout: validateLayout(manifest, value.layout).layout } : {}),
   }, null, 2) + "\n";
 }
@@ -203,7 +212,7 @@ export function parseProjectFile(manifest, text, resolveManifest = language => {
     for (const item of Object.values(legacy.values)) {
       if (typeof item !== "string") throw new Error("Os valores do ficheiro têm de ser texto.");
     }
-    return { name: DEFAULT_NAME, language, values: legacy.values, assets: {}, layout: legacy.layout, unknown: legacy.unknown };
+    return { name: DEFAULT_NAME, language, values: legacy.values, assets: {}, layout: legacy.layout, ...(legacy.recipe === undefined ? {} : { recipe: legacy.recipe }), unknown: legacy.unknown };
   }
   if (data.format !== PROJECT_FORMAT) throw new Error("O formato do ficheiro não é reconhecido.");
   if (data.schemaVersion !== PROJECT_SCHEMA_VERSION) throw new Error("A versão do ficheiro de projeto é incompatível.");
@@ -228,5 +237,6 @@ export function parseProjectFile(manifest, text, resolveManifest = language => {
   }
   const parsed = validateLayout(manifest, data.layout);
   if (parsed.errors.length) throw new Error(parsed.errors.join(" "));
-  return { name: normalizeName(data.name), language, values, assets, layout: parsed.layout, unknown: parsed.unknown };
+  const recipe = readRecipe(manifest, data);
+  return { name: normalizeName(data.name), language, values, assets, ...(recipe === undefined ? {} : { recipe }), layout: parsed.layout, unknown: parsed.unknown };
 }

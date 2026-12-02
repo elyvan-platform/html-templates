@@ -83,3 +83,63 @@ Os projetos nunca saem do browser: não há pedidos de rede com o id ou o nome, 
 Nos templates publicados em EN (ver [montra-i18n-seo.md](montra-i18n-seo.md)), o formulário tem o seletor «Idioma do conteúdo». `?lang=en` abre diretamente em inglês; sem parâmetro, PT-PT. A mesma variante determina o manifesto (`distribution/customizer/<slug>.en.json`), a base da pré-visualização e o ZIP usado na exportação. Ao trocar de idioma, os valores por omissão mudam, mas as edições explícitas, imagens e disposição mantêm-se.
 
 O idioma é guardado em `personalizacao.json`, nos projetos e no histórico (`language`). Documentos antigos sem `language` são lidos como PT-PT; um idioma inexistente para o template gera erro e preserva o projeto aberto. Apenas os campos editados são gravados como alterações, para que a mudança de idioma não fixe o texto por omissão.
+
+## Construction Estimator v1
+
+O Traço declara a capacidade `construction-estimator` v1 nos manifestos PT e
+EN. No painel da Recipe, pode alterar as medidas iniciais, o acabamento, o
+nome do cliente, as tarifas por m² e o IVA. Cada idioma tem os seus próprios
+rótulos. Ao desativar o estimador, as edições ficam guardadas e o contacto
+continua disponível. Um projeto antigo sem o bloco `recipe` abre com o
+estimador original ativo.
+
+O mesmo bloco opcional é usado no JSON de configuração e no ficheiro de
+projeto. Exemplo do bloco dentro de `personalizacao.json`:
+
+```json
+{
+  "recipe": {
+    "id": "construction-estimator",
+    "version": 1,
+    "enabled": true,
+    "fields": { "width": 6, "finish": "premium", "customer": "Ana" },
+    "parameters": { "premiumRate": "20.00", "vatRateBp": 2300 },
+    "labels": {
+      "pt-PT": { "premium": "Superior", "action": "Estimar agora" },
+      "en": { "action": "Estimate now" }
+    }
+  }
+}
+```
+
+As medidas aceitam 0,1 a 1000 metros com até duas casas decimais. Os acabamentos
+enviam `standard` ou `premium`. `standardRate` e `premiumRate` são montantes
+decimais em EUR/m², com duas casas decimais, de `"0.00"` a `"10000000.00"`.
+`vatRateBp` aceita inteiros de 0 a 10000 pontos base (2300 corresponde a 23%).
+Os rótulos aceitam as chaves `width`, `length`, `finish`, `standard`,
+`premium` e `action`. Os valores omitidos vêm da variante original. O motor
+Blocks valida e executa a composição com os parâmetros configurados.
+
+Com o exemplo e os 5 m de comprimento originais, o resultado é 738,00 EUR
+(valor líquido de 600,00 EUR e IVA de 138,00 EUR). Depois de carregar a
+variante, pode desligar a rede e descarregar o JSON e o ZIP. Ao reimportar
+`personalizacao.json` da variante correspondente, o editor repõe os campos,
+os parâmetros e os rótulos. Ao abrir o `index.html` extraído do ZIP, o
+estimador calcula localmente. O ZIP inclui as licenças e os avisos do
+template, de Blocks e de Zod mesmo com a Recipe desativada.
+
+### Integração com Blocks e Decision Studio
+
+O bundle usa a API `@blocks/headless/v1` e a composição fixada pelo SHA-256
+da #408. A geração usa o ZIP de fontes 1.0.0 preservado na release #412 e a
+composição oficial com o mesmo hash. A #412 mantém a geração da API `v1` na
+release 1.0.1. O Customizer usa o bundle local entregue no repositório, pelo
+que a disponibilidade pública da release não condiciona o editor.
+[Blocks #412](https://github.com/elyvan-platform/blocks/pull/37)
+
+Para o piloto #415, a identidade do template no JSON é
+`template: "traco-remodelacoes"` com `schemaVersion: 1` e `language: "pt-PT"`
+ou `"en"`. O exemplo acima é o bloco de configuração a incluir nesse
+envelope, junto de `values` e `assets`. Os direitos de redistribuição do
+Traço continuam a exigir verificação antes de uma publicação no Studio.
+[Decision Studio #415](https://github.com/elyvan-platform/decision-studio/pull/24)

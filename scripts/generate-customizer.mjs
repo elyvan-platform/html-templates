@@ -1,3 +1,5 @@
+import { runInNewContext } from "node:vm";
+import { finishOptions, recipeEdit, supportsRecipe } from "./customizer/recipe.mjs";
 import { contentLanguages, localizeCustomizerManifest, validateLocalizedInventory } from "./localized-content.mjs";
 import assert from "node:assert/strict";
 import { readdir, readFile, writeFile, unlink } from "node:fs/promises";
@@ -103,6 +105,23 @@ function verifyResources(slug, files) {
 export function verifyPackage(manifest, files) {
   const { slug } = manifest;
   verifyResources(slug, files);
+  if (supportsRecipe(manifest)) {
+    const html = files.get(editablePages(manifest)[0]).toString();
+    recipeEdit(html, manifest);
+    for (const asset of ["construction-recipe", "estimate"]) {
+      assert.ok(files.has(`assets/${asset}.js`) && html.includes(`src="assets/${asset}.js"`), asset);
+    }
+    const engine = runInNewContext(files.get("assets/construction-recipe.js").toString() + "\nconstructionRecipe");
+    assert.equal(engine.valid, true);
+    assert.equal(engine.id, manifest.recipe.id);
+    assert.equal(engine.version, manifest.recipe.version);
+    assert.deepEqual(Object.keys(engine.inputs).sort(), ["customer", "finish", "length", "width"]);
+    for (const key of ["width", "length"]) {
+      assert.equal(engine.inputs[key].min, 0.1);
+      assert.equal(engine.inputs[key].max, 1000);
+    }
+    assert.deepEqual([...engine.inputs.finish.options], finishOptions);
+  }
   for (const page of editablePages(manifest)) assert.ok(files.has(page), `${slug}: ${page}`);
   const defaults = validateConfig(manifest, {});
   assert.deepEqual(defaults.errors, [], slug);

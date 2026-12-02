@@ -96,7 +96,11 @@ export async function initProjects({ manifest, manifestForLanguage, getState, se
   }
 
   async function doSave({ auto, asCopy }) {
-    const { language, values, assets, layout } = getState();
+    const { language, values, assets, layout, recipe, recipeErrors } = getState();
+    if (recipeErrors?.length) {
+      say(recipeErrors.map(({ message }) => message).join(" "));
+      return false;
+    }
     const bytes = Object.fromEntries([...assets].map(([id, { type, bytes }]) => [id, { type, bytes }]));
     const thumbnail = await thumbnailFor(assets);
     const name = normalizeName(nameInput.value);
@@ -106,12 +110,13 @@ export async function initProjects({ manifest, manifestForLanguage, getState, se
       value = {
         schemaVersion: 1, id: current.id, template: manifest.slug, name, createdAt: current.createdAt,
         updatedAt: new Date().toISOString(), revision: current.revision + 1, language, values, assets: bytes,
+        ...(recipe === undefined ? {} : { recipe }),
         ...(layout && !isDefaultLayout(manifest, layout) ? { layout } : {}),
         ...(thumbnail ? { thumbnail } : {}),
       };
       expected = current.revision;
     } else {
-      value = createProject(manifest, { name: asCopy ? normalizeName(`Cópia de ${name}`) : name, language, values, assets: bytes, layout, thumbnail });
+      value = createProject(manifest, { name: asCopy ? normalizeName(`Cópia de ${name}`) : name, language, values, assets: bytes, layout, recipe, thumbnail });
     }
     try {
       await store.put(value, expected);
@@ -230,8 +235,12 @@ export async function initProjects({ manifest, manifestForLanguage, getState, se
       }
       item.append(
         button("Exportar", name, () => {
-          download(serializeProject(manifest, stored), "application/json", projectFilename(manifest, name));
-          say(`Projeto «${name}» exportado.`);
+          try {
+            download(serializeProject(manifest, stored), "application/json", projectFilename(manifest, name));
+            say(`Projeto «${name}» exportado.`);
+          } catch (error) {
+            say(describeError(error));
+          }
         }),
         button("Apagar", name, () => act(async () => {
           if (!confirm(`Apagar o projeto «${name}»? Esta ação não pode ser anulada.`)) return;

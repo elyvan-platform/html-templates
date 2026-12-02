@@ -12,7 +12,7 @@ import { catalog, supportedSlugs, validateManifest } from "../scripts/customizer
 import { verifyCatalog } from "../scripts/generate-customizer.mjs";
 import { buildStatic } from "../scripts/build-static.mjs";
 import { customizerModules, loadCustomizerManifests, renderCustomizerPage } from "../scripts/customizer-page.mjs";
-import { applyCustomization, exportConfig } from "../scripts/customizer/apply.mjs";
+import { applyCustomization, exportConfig, packageCustomization } from "../scripts/customizer/apply.mjs";
 import { readConfig, validateConfig, validateImage } from "../scripts/customizer/fields.mjs";
 import { listTemplateDirectories } from "../scripts/showcase-lib.mjs";
 import { buildTemplateZip } from "../scripts/template-package.mjs";
@@ -116,6 +116,68 @@ test("validação rejeita dados inválidos e normaliza valores válidos", () => 
   assert.throws(() => readConfig(cafe, { schemaVersion: 1, template: farm.slug }), /incompatível/);
   const config = JSON.parse(exportConfig(cafe, { name: "Novo", unknown: true }, assets));
   assert.deepEqual(readConfig(cafe, config), { values: { name: "Novo" }, images: ["about-image"], unknown: true });
+});
+
+test("Recipe: versão, capacidade e chaves permitidas no roundtrip JSON", () => {
+  const manifest = manifests.get("traco-remodelacoes");
+  const recipe = { id: "construction-estimator", version: 1, enabled: false,
+    fields: { width: 7.25, customer: '"</script>' }, parameters: { standardRate: "12.55" },
+    labels: { "pt-PT": { action: 'Calcular "</script>"' }, en: { action: "Calculate now" } } };
+  const config = JSON.parse(exportConfig(manifest, {}, new Map(), undefined, undefined, recipe));
+  assert.deepEqual(readConfig(manifest, config).recipe, recipe);
+  const old = JSON.parse(exportConfig(manifest, {}, new Map()));
+  assert.equal(Object.hasOwn(readConfig(manifest, old), "recipe"), false);
+  for (const invalid of [
+    null, undefined, { ...recipe, version: 2 }, { ...recipe, enabled: "false" },
+    { ...recipe, fields: { width: 1001 } }, { ...recipe, fields: { length: 1.001 } },
+    { ...recipe, fields: { finish: "constructor" } }, { ...recipe, fields: { customer: "" } },
+    { ...recipe, fields: { width: 4, extra: 5 } },
+    { ...recipe, parameters: { standardRate: 12.55 } }, { ...recipe, parameters: { vatRateBp: -1 } },
+    { ...recipe, labels: { en: { action: "a".repeat(121) } } },
+    { ...recipe, labels: JSON.parse('{"en":{"__proto__":"bad"}}') },
+    { ...recipe, fields: { source: "return 7" } },
+  ]) assert.throws(() => readConfig(manifest, { ...config, recipe: invalid }), /Recipe|Use/);
+  const other = manifests.get("beiral-caleiros");
+  assert.throws(() => readConfig(other, { ...config, template: other.slug }), /Recipe/);
+});
+
+test("Recipe desativada mantém o contacto, a configuração e as licenças no ZIP", async () => {
+  const manifest = manifests.get("traco-remodelacoes");
+  const files = unpack(await buildTemplateZip(templates.find(item => item.slug === manifest.slug)), manifest.slug);
+  const recipe = { id: "construction-estimator", version: 1, enabled: false,
+    fields: { customer: '"</script>' }, parameters: { standardRate: "12.55" }, labels: {} };
+  const assets = new Map();
+  const { values } = validateConfig(manifest, {});
+  const entries = packageCustomization({ manifest, files, values, assets, recipe });
+  const result = new Map(entries.map(({ name, data }) => [name.slice(manifest.slug.length + 1), Buffer.from(data)]));
+  const html = result.get("index.html").toString();
+  assert.match(html, /id="estimativa"/);
+  assert.match(html, /<fieldset disabled hidden>/);
+  assert.match(html, /<a href="#contactos">Contactar para pedir orçamento<\/a>/);
+  const mapping = html.match(/id="estimate-config">([^<]+)<\/script>/)?.[1];
+  assert.ok(mapping?.includes(String.raw`\u003c/script>`));
+  assert.equal(JSON.parse(mapping).constants.customer, recipe.fields.customer);
+  assert.deepEqual(JSON.parse(result.get("personalizacao.json")).recipe, recipe);
+  for (const name of ["LICENSE.txt", "THIRD-PARTY.md", "assets/construction-recipe.js"]) {
+    assert.deepEqual(result.get(name), files.get(name));
+  }
+
+  // The shipped Traço uses a fixed layout. Exercise the same anchors with
+  // a section manifest so recipe edits stay inside their section when moved.
+  const movable = { ...manifest, sections: [
+    { id: "servicos", label: "Serviços", start: '<section class="wrap" id="servicos" tabindex="-1">' },
+    { id: "estimativa", label: "Estimativa", start: '<section class="wrap split" id="estimativa" tabindex="-1">',
+      optional: true, nav: '<a href="#estimativa">Estimativa</a>' },
+  ] };
+  const layout = { order: ["estimativa", "servicos"], hidden: ["estimativa"], variants: {} };
+  const apply = (enabled, layout) => Buffer.from(applyCustomization({
+    manifest: movable, files, values, recipe: { ...recipe, enabled }, layout,
+  }).get("index.html")).toString();
+  const hidden = apply(true, layout);
+  assert.ok(!hidden.includes('id="estimate-form"') && !hidden.includes('href="#estimativa"'));
+  const restored = apply(true, { ...layout, hidden: [] });
+  assert.ok(restored.indexOf('id="estimate-form"') < restored.indexOf('id="servicos"'));
+  assert.ok(!restored.includes("<fieldset disabled hidden>"));
 });
 
 test("substituições são escapadas e não voltam a ser pesquisadas", async () => {
@@ -404,12 +466,67 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
     await preview.locator("#estimate-width").press("Enter");
     assert.equal(await preview.locator("#estimate-output").textContent(), money.format(300));
 
+    const action = `Calcular "${lang}" </script><script>window.injected = true</script>`;
+    await page.locator("#recipe-width").fill("6");
+    await page.locator("#recipe-finish").selectOption("premium");
+    await page.locator("#recipe-customer").fill('Ana "</script>');
+    await page.locator("#recipe-premiumRate").fill(lang === "pt-PT" ? "20,00" : "20.00");
+    await page.locator("#recipe-vatRateBp").fill("2300");
+    await page.locator(`#recipe-label-${lang}-action`).fill(action);
+    const calculate = preview.getByRole("button", { name: action, exact: true });
+    await calculate.click();
+    assert.equal(await preview.locator("#estimate-output").textContent(), money.format(738));
+    const recipeFrame = page.frames().find(frame => frame.url() === "about:srcdoc");
+    assert.equal(await recipeFrame.evaluate(() => window.injected), undefined);
+
+    await page.locator("#recipe-enabled").uncheck();
+    await calculate.waitFor({ state: "hidden" });
+    await preview.locator('#estimate-form a[href="#contactos"]').waitFor();
+    await page.locator("#history-undo").click();
+    await calculate.waitFor();
+    await page.locator("#history-redo").click();
+    await calculate.waitFor({ state: "hidden" });
+    await page.locator("#recipe-enabled").check();
+    await calculate.waitFor();
+    await page.locator("#recipe-width").fill("1001");
+    await page.locator("#recipe-width-error").filter({ hasText: /1000 m/ }).waitFor();
+    await page.locator("#export-json").click();
+    assert.equal(await page.locator("#recipe-width").getAttribute("aria-invalid"), "true");
+    assert.equal(await preview.locator("#estimate-width").inputValue(), "6");
+    await page.locator("#recipe-width").fill("6");
+    await page.locator("#recipe-width-error").filter({ hasText: /1000 m/ }).waitFor({ state: "hidden" });
+
+    await context.setOffline(true);
+    const [recipeJson] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("#export-json").click(),
+    ]);
+    const jsonBytes = await readFile(await recipeJson.path());
+    const config = JSON.parse(jsonBytes);
+    assert.deepEqual(config.recipe.fields, { width: 6, finish: "premium", customer: 'Ana "</script>' });
+    assert.equal(config.recipe.labels[lang].action, action);
+    assert.deepEqual(config.recipe.parameters, { premiumRate: "20.00", vatRateBp: 2300 });
     const [recipeZip] = await Promise.all([
       page.waitForEvent("download"),
       page.locator("#export-zip").click(),
     ]);
+    await context.setOffline(false);
     const contents = unpack(await readFile(await recipeZip.path()), recipeSlug);
+    assert.deepEqual(JSON.parse(contents.get("personalizacao.json")), config);
+    assert.match(contents.get("LICENSE.txt").toString(), /todos os direitos reservados|all rights reserved/i);
     assert.match(contents.get("THIRD-PARTY.md").toString(), /blocks contributors/);
+    await page.locator("#reset-all").click();
+    await preview.locator("#estimate-width").waitFor();
+    assert.equal(await page.locator("#recipe-width").inputValue(), "4");
+    const importRecipe = buffer => page.locator("#import-json").setInputFiles({
+      name: "recipe.json", mimeType: "application/json", buffer,
+    });
+    await importRecipe(jsonBytes);
+    await calculate.waitFor();
+    await importRecipe(Buffer.from(JSON.stringify({ ...config, recipe: { ...config.recipe, version: 2 } })));
+    await page.locator("#customizer-status").filter({ hasText: /Recipe.*(incompatível|configuration)/i }).waitFor();
+    assert.equal(await page.locator("#recipe-width").inputValue(), "6");
+
     const zipDir = path.join(dir, lang, recipeSlug);
     for (const [name, data] of contents) {
       const target = path.join(zipDir, name);
@@ -419,9 +536,13 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
     const offlineContext = await browser.newContext({ offline: true });
     try {
       const offline = await offlineContext.newPage();
+      const remote = [];
+      offline.on("request", request => { if (!request.url().startsWith("file:")) remote.push(request.url()); });
       await offline.goto(pathToFileURL(path.join(zipDir, "index.html")).href);
-      await offline.locator("#estimate-form button").click();
-      assert.equal(await offline.locator("#estimate-output").textContent(), money.format(300));
+      await offline.getByRole("button", { name: action, exact: true }).click();
+      assert.equal(await offline.locator("#estimate-output").textContent(), money.format(738));
+      assert.equal(await offline.evaluate(() => window.injected), undefined);
+      assert.deepEqual(remote, []);
       await offline.locator("#request-name").fill("Teste");
       await offline.locator("#request-area").fill("Lisboa");
       await offline.locator("#request-email").fill("teste@example.test");

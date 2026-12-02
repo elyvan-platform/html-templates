@@ -1,3 +1,4 @@
+import { readRecipe, recipeEdit } from "./recipe.mjs";
 import { entryPage, relativeFile, variantFile } from "./paths.mjs";
 import { defaultLayout, isDefaultLayout, layoutEdits, locateSections, sectionsOf, variantCss, variantOf } from "./sections.mjs";
 
@@ -59,7 +60,7 @@ function assemble(text, edits, located, layout) {
   return parts.join("");
 }
 
-export function applyCustomization({ manifest, files, values, assets = new Map(), previewSources = new Map(), layout }) {
+export function applyCustomization({ manifest, files, values, assets = new Map(), previewSources = new Map(), layout, recipe }) {
   layout ??= defaultLayout(manifest);
   const entry = entryPage(manifest);
   const stylesheet = variantFile(manifest);
@@ -97,6 +98,15 @@ export function applyCustomization({ manifest, files, values, assets = new Map()
         });
       }
     }
+  }
+  if (recipe !== undefined) {
+    recipe = readRecipe(manifest, { recipe });
+    if (!changes.has(entry)) {
+      if (!files.has(entry)) throw new Error(`Ficheiro em falta: ${entry}.`);
+      changes.set(entry, { text: decoder.decode(files.get(entry)), edits: [] });
+    }
+    const page = changes.get(entry);
+    page.edits.push(recipeEdit(page.text, manifest, recipe));
   }
   let located = [];
   if (sectionsOf(manifest).length) {
@@ -145,7 +155,8 @@ export function applyCustomization({ manifest, files, values, assets = new Map()
   return result;
 }
 
-export function exportConfig(manifest, values, assets, layout, overrides) {
+export function exportConfig(manifest, values, assets, layout, overrides, recipe) {
+  if (recipe !== undefined) recipe = readRecipe(manifest, { recipe });
   return JSON.stringify({
     schemaVersion: manifest.schemaVersion,
     template: manifest.slug,
@@ -153,6 +164,7 @@ export function exportConfig(manifest, values, assets, layout, overrides) {
     values: overrides ? Object.fromEntries(overrides.map(id => [id, values[id]])) : values,
     assets: Object.fromEntries([...assets].map(([id, { file, type, bytes }]) =>
       [id, { file, type, bytes: bytes.length }])),
+    ...(recipe === undefined ? {} : { recipe }),
     ...(isDefaultLayout(manifest, layout) ? {} : { layout }),
   }, null, 2) + "\n";
 }
@@ -170,14 +182,15 @@ function layoutSummary(manifest, layout) {
   ];
 }
 
-export function packageCustomization({ manifest, files, values, assets, layout, overrides }) {
-  const result = applyCustomization({ manifest, files, values, assets, layout });
+export function packageCustomization({ manifest, files, values, assets, layout, overrides, recipe }) {
+  const result = applyCustomization({ manifest, files, values, assets, layout, recipe });
   const changed = manifest.fields.filter(field => {
     if (field.type === "image") return assets.has(field.id);
     const imageField = manifest.fields.find(image => image.altField === field.id);
     return values[field.id] !== field.default && (!imageField || assets.has(imageField.id));
   });
   const layoutChanges = layoutSummary(manifest, layout);
+  if (recipe !== undefined) layoutChanges.push("Construction Estimator v1");
   const uploads = [...assets.values()];
   const append = (file, section) => {
     const original = result.get(file);
@@ -194,6 +207,6 @@ export function packageCustomization({ manifest, files, values, assets, layout, 
       uploads.map(({ file }) => `- \`${file}\`\n`).join(""));
   }
   for (const { file, bytes } of uploads) result.set(file, bytes);
-  result.set("personalizacao.json", encoder.encode(exportConfig(manifest, values, assets, layout, overrides)));
+  result.set("personalizacao.json", encoder.encode(exportConfig(manifest, values, assets, layout, overrides, recipe)));
   return [...result].map(([file, data]) => ({ name: `${manifest.slug}/${file}`, data }));
 }

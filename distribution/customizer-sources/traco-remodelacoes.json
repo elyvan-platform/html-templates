@@ -1,5 +1,9 @@
 {
   "schemaVersion": 1,
+  "recipe": {
+    "id": "construction-estimator",
+    "version": 1
+  },
   "slug": "traco-remodelacoes",
   "title": "Traço Remodelações",
   "layout": "fixed",

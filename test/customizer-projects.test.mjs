@@ -9,7 +9,7 @@ import { exportConfig } from "../scripts/customizer/apply.mjs";
 import { validateConfig } from "../scripts/customizer/fields.mjs";
 import {
   PROJECT_FORMAT, createProject, duplicateProject, fromBase64, inspectProject, migrateProject, normalizeName,
-  parseProjectFile, serializeProject, toBase64, validateProject,
+  parseProjectFile, projectState, serializeProject, toBase64, validateProject,
 } from "../scripts/customizer/projects.mjs";
 import { readZip } from "../scripts/zip-lib.mjs";
 
@@ -90,6 +90,27 @@ test("projetos: validateProject marca registos danificados sem lançar", () => {
     assert.equal(validateProject(manifest, value).valid, false);
     assert.equal(inspectProject(manifest, value).status, "damaged");
   }
+});
+
+test("projetos: Recipe em registos novos, legados e ficheiros portáteis", () => {
+  const traco = manifests.get("traco-remodelacoes");
+  const recipe = { id: "construction-estimator", version: 1, enabled: false,
+    fields: { width: 7.25, customer: "Ana" }, parameters: { vatRateBp: 2300 },
+    labels: { "pt-PT": { action: "Calcular agora" }, en: { action: "Calculate now" } } };
+  const old = createProject(traco);
+  assert.equal(projectState(traco, old).recipe, undefined);
+  const original = createProject(traco, { recipe });
+  const copy = duplicateProject(traco, original);
+  assert.deepEqual(copy.recipe, recipe);
+  assert.notEqual(copy.recipe.fields, original.recipe.fields);
+  assert.deepEqual(projectState(traco, original).recipe, recipe);
+  const file = serializeProject(traco, original);
+  assert.deepEqual(parseProjectFile(traco, file).recipe, recipe);
+  assert.deepEqual(parseProjectFile(traco, exportConfig(traco, {}, new Map(), undefined, undefined, recipe)).recipe, recipe);
+  const invalid = { ...original, recipe: { ...recipe, version: 2 } };
+  assert.equal(inspectProject(traco, invalid).status, "damaged");
+  assert.equal(inspectProject(traco, { ...invalid, schemaVersion: 2 }).status, "future");
+  assert.throws(() => parseProjectFile(traco, file.replace('"version": 1', '"version": 2')), /Recipe/);
 });
 
 test("projetos: browser (guardar, retomar, gerir, falhas e privacidade)", { timeout: 240000 }, async t => {
@@ -267,6 +288,36 @@ test("projetos: browser (guardar, retomar, gerir, falhas e privacidade)", { time
   await other.getByRole("button", { name: "Apagar todos os projetos deste browser" }).click();
   await other.waitForFunction(() => document.querySelectorAll("#project-list li").length === 0);
   assert.deepEqual(await idb(other, store => store.getAll()), []);
+
+  // A Recipe acompanha o projeto ao alternar idiomas, guardar e reabrir.
+  await other.goto(`${base}/personalizar/traco-remodelacoes/`);
+  await other.locator("#recipe-width").fill("6");
+  await other.locator("#recipe-premiumRate").fill("20.00");
+  await other.locator("#recipe-vatRateBp").fill("2300");
+  await other.locator("#recipe-finish").selectOption("premium");
+  await other.locator("#recipe-label-pt-PT-action").fill("Calcular o projeto");
+  await other.locator("#content-language").selectOption("en");
+  await other.locator("#recipe-label-en-action").fill("Calculate the project");
+  await other.locator("#recipe-enabled").uncheck();
+  await other.locator("#project-name").fill("Obra");
+  await other.locator("#project-save").click();
+  await other.getByRole("button", { name: "Abrir Obra" }).waitFor();
+  await other.reload();
+  await other.getByRole("button", { name: "Abrir Obra" }).click();
+  await other.waitForFunction(() => document.getElementById("recipe-width")?.value === "6");
+  assert.equal(await other.locator("#recipe-label-en-action").inputValue(), "Calculate the project");
+  assert.equal(await other.locator("#recipe-enabled").isChecked(), false);
+  await other.locator("#recipe-enabled").check();
+  const estimator = other.frameLocator("#device-frame");
+  await estimator.getByRole("button", { name: "Calculate the project" }).click();
+  assert.equal(await estimator.locator("#estimate-output").textContent(),
+    new Intl.NumberFormat("en", { style: "currency", currency: "EUR" }).format(738));
+  await other.locator("#content-language").selectOption("pt-PT");
+  await estimator.getByRole("button", { name: "Calcular o projeto" }).click();
+  await other.locator("#recipe-width").fill("0");
+  await other.locator("#project-save").click();
+  await other.locator("#projects-status").filter({ hasText: /1000 m/ }).waitFor();
+  assert.equal((await idb(other, store => store.getAll())).find(item => item.name === "Obra").recipe.fields.width, 6);
 
   // 6. Armazenamento indisponível
   const bare = await browser.newContext({ viewport: { width: 1280, height: 900 } });

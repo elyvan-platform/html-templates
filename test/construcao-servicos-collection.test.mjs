@@ -77,6 +77,24 @@ for (const [slug, name, size, input] of collection) {
         assert.equal(recipe.run({ ...input, finish: 'premium' }).outputs.total, '432.00');
         assert.equal(recipe.run({ ...input, width: '0.1', length: '0.1' }).outputs.total, '0.16');
         assert.equal(recipe.run({ ...input, width: '1000', length: '1000', finish: 'premium' }).outputs.total, '21600000.00');
+        // References from the pinned official composition, run directly via
+        // the Blocks v1 sources with the corresponding state or tax rate replaced.
+        for (const [overrides, parameters, expected] of [
+          [{}, { standardRate: '15.00' }, ['20.00', '300.00', '60.00', '360.00']],
+          [{ finish: 'premium' }, { premiumRate: '21.00' }, ['20.00', '420.00', '84.00', '504.00']],
+          [{ width: '0.1', length: '0.1' }, { vatRateBp: 1250 }, ['0.01', '0.13', '0.02', '0.15']],
+          [{ width: '6', finish: 'premium' }, { premiumRate: '20.00', vatRateBp: 2300 },
+            ['30.00', '600.00', '138.00', '738.00']],
+        ]) {
+          const result = recipe.run({ ...input, ...overrides }, parameters);
+          assert.equal(result.status, 'completed');
+          assert.deepEqual(['area', 'net', 'tax', 'total'].map(key => result.outputs[key]), expected);
+        }
+        assert.equal(recipe.run(input).outputs.total, '300.00');
+        assert.equal(recipe.run({ ...input, width: '1001' }, { standardRate: '15.00' }).status, 'failed');
+        for (const parameters of [{ premiumRate: '-5.00' }, { vatRateBp: 10001 }, JSON.parse('{"__proto__":8}')]) {
+          assert.throws(() => recipe.run(input, parameters), /Invalid Construction Estimator parameters/);
+        }
         for (const overrides of [{ width: '' }, { width: '-1' }, { width: '1001' }, { finish: 'constructor' }]) {
           assert.equal(recipe.run({ ...input, ...overrides }).status, 'failed');
         }
@@ -175,6 +193,16 @@ for (const [slug, name, size, input] of collection) {
           assert.match(await page.locator('#estimate-error').textContent(), /indisponível|unavailable/);
           assert.equal(await page.locator('#estimate-form a[href="#contactos"]').isVisible(), true);
           assert.equal(await page.locator('#request-form button').isEnabled(), true);
+          for (const [name, invalid] of [
+            ['missing', html.replace('"length":"length",', '')],
+            ['duplicate', html.replace('"length":"length"', '"length":"width"')],
+          ]) {
+            await writeFile(path.join(dir, `${name}.html`), invalid);
+            await page.goto(pathToFileURL(path.join(dir, `${name}.html`)).href);
+            assert.equal(await page.locator('#estimate-form button').isDisabled(), true);
+            assert.match(await page.locator('#estimate-error').textContent(), /indisponível|unavailable/);
+          }
+
         }
         assert.deepEqual(errors, []);
         assert.deepEqual(remote, []);

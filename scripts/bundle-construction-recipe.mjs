@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { configureComposition, validRecipeParameter } from './customizer/recipe-parameters.mjs';
 
 // Use src/ from the pinned Blocks headless source distribution, with the
 // Construction Estimator composition at recipes/construction-estimator/composition.json.
@@ -45,7 +46,14 @@ const { outputFiles } = await build({
           type, min, max, options: Object.freeze(options?.map(option => option.value) ?? [])
         })])
       ));
-      export const run = input => runComposition(definition, registry, input);
+      ${validRecipeParameter}
+      ${configureComposition}
+      export function run(input, parameters) {
+        if (parameters === undefined) return runComposition(definition, registry, input);
+        const configured = configureComposition(definition, parameters);
+        if (!validateComposition(configured, registry).ok) throw new Error("Invalid Construction Estimator composition");
+        return runComposition(configured, registry, input);
+      }
     `,
   },
   bundle: true,

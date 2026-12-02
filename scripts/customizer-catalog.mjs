@@ -1,3 +1,4 @@
+import { supportsRecipe } from "./customizer/recipe.mjs";
 import { editablePages, entryPage } from "./customizer/paths.mjs";
 import { readFileSync } from "node:fs";
 
@@ -34,6 +35,8 @@ export function validateManifest(manifest, slug) {
   const fail = detail => { throw new Error(`Manifesto inválido (${slug}): ${detail}.`); };
   if (manifest?.slug !== slug || manifest.schemaVersion !== 1 || !nonEmpty(manifest.title) ||
       !Array.isArray(manifest.fields) || !manifest.fields.length || !Array.isArray(manifest.contrast)) fail("contrato v1");
+  if (Object.hasOwn(manifest, "recipe") &&
+      (!supportsRecipe(manifest) || Object.keys(manifest.recipe).length !== 2)) fail("Recipe");
   const entry = entryPage(manifest);
   const pages = editablePages(manifest);
   if (!Array.isArray(pages) || !pages.includes(entry) || new Set(pages).size !== pages.length ||

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { manifestDir, supportedSlugs, validateManifest } from "./customizer-catalog.mjs";
 import { downloadLicenseLabel, escapeHtml, page, pageMetrics, previewStage, stage } from "./showcase-lib.mjs";
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
-export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "history.mjs", "paths.mjs", "preview.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "sections.mjs", "zip-core.mjs"];
+export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "history.mjs", "paths.mjs", "preview.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "recipe.mjs", "recipe-parameters.mjs", "recipe-editor.mjs", "sections.mjs", "zip-core.mjs"];
 
 export async function loadCustomizerManifest(slug, language = defaultContentLanguage) {
   if (!supportedSlugs.has(slug) || !contentLanguages(slug).includes(language)) return null;
@@ -90,7 +90,7 @@ export function renderCustomizerPage(template, manifest, { siteUrl = defaultSite
 .custom-layout{display:grid;grid-template-columns:minmax(17rem,23rem) minmax(0,1fr);gap:24px;align-items:start;margin:24px 0}
 .custom-form{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
 .custom-field{margin-bottom:14px}.custom-field label,.custom-field small{display:block}
-.custom-form input:not([type="checkbox"]){display:block;box-sizing:border-box;width:100%;min-width:0;margin:5px 0;padding:8px;background:var(--bg);color:var(--text);border:1px solid var(--muted);border-radius:6px;font:inherit}
+.custom-form input:not([type="checkbox"]),#recipe-editor select{display:block;box-sizing:border-box;width:100%;min-width:0;margin:5px 0;padding:8px;background:var(--bg);color:var(--text);border:1px solid var(--muted);border-radius:6px;font:inherit}
 .custom-field small,.custom-form button{font-size:.875rem}.custom-error{font-weight:700}
 .custom-group{margin:0 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-width:0}.custom-group legend{padding:0 6px;font-weight:700}
 .custom-history{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -129,6 +129,7 @@ ${variants?.en ? `<p><label for="content-language">Idioma do conteúdo</label>
 <button type="button" id="reset-sections"${manifest.sections?.length ? "" : " hidden"}>Repor secções</button> <button type="button" id="reset-all">Repor tudo</button></div>
 ${renderSections(manifest)}
 ${renderFields(manifest)}
+<fieldset class="custom-group" id="recipe-editor" hidden></fieldset>
 <p id="customizer-rights" hidden><label><input type="checkbox" id="image-rights" aria-describedby="image-rights-error"> Tenho direitos sobre as imagens carregadas</label><small id="image-rights-error" class="custom-error"></small></p>
 <p class="license-note">Licença do template · ${escapeHtml(downloadLicenseLabel(template.slug))}</p>
 <div id="customizer-errors" role="alert"></div>
