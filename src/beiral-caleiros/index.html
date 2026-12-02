@@ -6,6 +6,7 @@
   <title>Beiral Caleiros — Caleiros, algerozes e tubos de queda</title>
   <meta name="description" content="Instalação, limpeza e reparação de caleiros. Indique o comprimento e o tipo de acesso para preparar o pedido.">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/blocks-recipes.js" defer></script>
   <script src="assets/estimate.js" defer></script>
   <script src="assets/main.js" defer></script>
 </head>
@@ -61,16 +62,19 @@
       <form id="estimate-form" aria-describedby="estimate-note">
         <fieldset disabled>
           <legend>Características do trabalho</legend>
-          <div class="field"><label for="estimate-service">Tipo de serviço</label><select id="estimate-service" name="service" required><option value="install">Caleiros novos</option><option value="clean">Limpeza de caleiros</option><option value="repair">Reparação de fugas</option><option value="drain">Algerozes e tubos de queda</option></select></div>
-          <div class="field"><label for="estimate-length">Comprimento (metros lineares)</label><input id="estimate-length" name="length" type="number" min="1" max="300" value="10" required></div>
-          <div class="field"><label for="estimate-material">Material</label><select id="estimate-material" name="material" required><option value="pvc">PVC</option><option value="aluminium">Alumínio</option><option value="zinc">Zinco</option></select></div>
-          <div class="field"><label for="estimate-floors">Pisos acima do solo</label><input id="estimate-floors" name="floors" type="number" min="1" max="8" value="1" required></div>
-          <div class="field"><label for="estimate-pipes">Tubos de queda</label><input id="estimate-pipes" name="pipes" type="number" min="0" max="30" value="1" required></div>
-          <div class="field"><label for="estimate-cleanup">Incluir limpeza adicional</label><select id="estimate-cleanup" name="cleanup" required><option value="no">Não</option><option value="yes">Sim</option></select></div>
-          <button type="submit">Calcular intervalo</button>
+          <div class="field"><label for="estimate-service">Tipo de serviço</label><select id="estimate-service" name="service" aria-describedby="estimate-error" required><option value="install">Caleiros novos</option><option value="clean">Limpeza de caleiros</option><option value="repair">Reparação de fugas</option><option value="drain">Algerozes e tubos de queda</option></select></div>
+          <div class="field"><label for="estimate-length">Comprimento (metros lineares)</label><input id="estimate-length" name="length" aria-describedby="estimate-error" type="number" min="1" max="300" value="10" required></div>
+          <div class="field"><label for="estimate-material">Material</label><select id="estimate-material" name="material" aria-describedby="estimate-error" required><option value="pvc">PVC</option><option value="aluminium">Alumínio</option><option value="zinc">Zinco</option></select></div>
+          <div class="field"><label for="estimate-floors">Pisos acima do solo</label><input id="estimate-floors" name="floors" aria-describedby="estimate-error" type="number" min="1" max="8" value="1" required></div>
+          <div class="field"><label for="estimate-pipes">Tubos de queda</label><input id="estimate-pipes" name="pipes" aria-describedby="estimate-error" type="number" min="0" max="30" value="1" required></div>
+          <div class="field"><label for="estimate-cleanup">Incluir limpeza adicional</label><select id="estimate-cleanup" name="cleanup" aria-describedby="estimate-error" required><option value="no">Não</option><option value="yes">Sim</option></select></div>
+          <button type="button">Calcular total com IVA</button>
         </fieldset>
+        <p id="estimate-error" role="status"></p>
         <output id="estimate-output" aria-live="polite" aria-describedby="estimate-note"></output>
-        <p id="estimate-note">Valores fictícios e indicativos. Não é orçamento nem preço final; o valor depende de visita técnica.</p>
+        <dl id="estimate-breakdown" hidden></dl>
+        <p id="estimate-note">Estimativa ilustrativa e não vinculativa, com IVA fictício. O orçamento vinculativo exige visita técnica e confirmação do prestador.</p>
+        <script type="application/json" id="estimate-config">{"schemaVersion":1,"recipe":{"id":"gutter-service-estimator","version":1},"fields":{"service":"service","length":"length","material":"material","floors":"floors","pipes":"pipes","cleanup":"cleanup"},"constants":{"customer":"—"}}</script>
       </form>
     </section>
     <section class="band" id="pedido" tabindex="-1">

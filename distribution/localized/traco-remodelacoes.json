@@ -311,23 +311,12 @@
       }
     },
     "assets/estimate.js": {
-      "sha256": "750236eefb5a978fb9d786d4421139b9d3e3577a9432e30e68a945c9c1b240e7",
-      "messages": {
-        "invalid": {
-          "pt-PT": "Verifique as medidas e o acabamento.",
-          "en": "Check the dimensions and finish.",
-          "count": 1
-        },
-        "unavailable": {
-          "pt-PT": "Estimativa indisponível.",
-          "en": "Estimate unavailable.",
-          "count": 1
-        }
-      }
+      "sha256": "15cf96ef070fe25f3ce369ff9b152e7005522c3ee5b4ea2ba8c3bc78f9733132",
+      "messages": {}
     },
-    "assets/construction-recipe.js": {
-      "messages": {},
-      "sha256": "03dfc9bf13607d565e6d2c4ffd2bcf0cb95abb91375ff2b7c8b39a37ad533f5c"
+    "assets/blocks-recipes.js": {
+      "sha256": "7619eecbb8cf16d3dcc64ae7991ca5a2dcab39f6071ea61a48734dd7478a06a5",
+      "messages": {}
     }
   },
   "customizer": {

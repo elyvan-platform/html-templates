@@ -1,4 +1,5 @@
 import { readRecipe, recipeEdit } from "./recipe.mjs";
+import { recipeFor } from "./recipe-registry.mjs";
 import { entryPage, relativeFile, variantFile } from "./paths.mjs";
 import { defaultLayout, isDefaultLayout, layoutEdits, locateSections, sectionsOf, variantCss, variantOf } from "./sections.mjs";
 
@@ -190,7 +191,7 @@ export function packageCustomization({ manifest, files, values, assets, layout, 
     return values[field.id] !== field.default && (!imageField || assets.has(imageField.id));
   });
   const layoutChanges = layoutSummary(manifest, layout);
-  if (recipe !== undefined) layoutChanges.push("Construction Estimator v1");
+  if (recipe !== undefined) layoutChanges.push(recipeFor(manifest).title);
   const uploads = [...assets.values()];
   const append = (file, section) => {
     const original = result.get(file);
@@ -200,7 +201,10 @@ export function packageCustomization({ manifest, files, values, assets, layout, 
   append("README.md", "\n\n## Personalização\n\n" +
     (changed.length || layoutChanges.length
       ? [...changed.map(field => field.label), ...layoutChanges].map(line => `- ${line}\n`).join("") : "Configuração original.\n") +
-    "\nEste template continua a ser demonstrativo. Confirme os dados antes de o utilizar.\n");
+    "\nEste template continua a ser demonstrativo. Confirme os dados antes de o utilizar.\n" +
+    (recipeFor(manifest)
+      ? "\nA personalização não autoriza a redistribuição do template. Confirme os direitos com o titular antes de publicar ou redistribuir, incluindo no Decision Studio.\n"
+      : ""));
   if (uploads.length) {
     append("THIRD-PARTY.md", "\n\n## Conteúdo fornecido por si\n\n" +
       "O utilizador declarou que tem os direitos necessários sobre estas imagens.\n\n" +

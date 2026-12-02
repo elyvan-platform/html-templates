@@ -79,7 +79,28 @@
       "codeLicense": "todos-os-direitos-reservados"
     },
     "ar-sereno": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "bundledComponents": [
+        {
+          "file": "assets/blocks-recipes.js",
+          "sha256": "7619eecbb8cf16d3dcc64ae7991ca5a2dcab39f6071ea61a48734dd7478a06a5",
+          "credits": [
+            {
+              "name": "@blocks/headless 1.0.1",
+              "source": "https://github.com/elyvan-platform/blocks/tree/1217e37c3698f12898790f30752d2d3141e8b70e/packages/blocks/headless/releases/1.0.1",
+              "license": "MIT",
+              "licenseFile": "blocks-LICENSE.txt",
+              "noticeFile": "blocks-NOTICE.md"
+            },
+            {
+              "name": "Zod 4.6.7",
+              "source": "https://www.npmjs.com/package/zod/v/4.6.7",
+              "license": "MIT",
+              "licenseFile": "zod-LICENSE.txt"
+            }
+          ]
+        }
+      ]
     },
     "architecture-studio": {
       "codeLicense": "todos-os-direitos-reservados"
@@ -100,7 +121,28 @@
       "codeLicense": "todos-os-direitos-reservados"
     },
     "beiral-caleiros": {
-      "codeLicense": "todos-os-direitos-reservados"
+      "codeLicense": "todos-os-direitos-reservados",
+      "bundledComponents": [
+        {
+          "file": "assets/blocks-recipes.js",
+          "sha256": "7619eecbb8cf16d3dcc64ae7991ca5a2dcab39f6071ea61a48734dd7478a06a5",
+          "credits": [
+            {
+              "name": "@blocks/headless 1.0.1",
+              "source": "https://github.com/elyvan-platform/blocks/tree/1217e37c3698f12898790f30752d2d3141e8b70e/packages/blocks/headless/releases/1.0.1",
+              "license": "MIT",
+              "licenseFile": "blocks-LICENSE.txt",
+              "noticeFile": "blocks-NOTICE.md"
+            },
+            {
+              "name": "Zod 4.6.7",
+              "source": "https://www.npmjs.com/package/zod/v/4.6.7",
+              "license": "MIT",
+              "licenseFile": "zod-LICENSE.txt"
+            }
+          ]
+        }
+      ]
     },
     "cafe-aurora": {
       "codeLicense": "todos-os-direitos-reservados"
@@ -205,12 +247,12 @@
       "codeLicense": "todos-os-direitos-reservados",
       "bundledComponents": [
         {
-          "file": "assets/construction-recipe.js",
-          "sha256": "03dfc9bf13607d565e6d2c4ffd2bcf0cb95abb91375ff2b7c8b39a37ad533f5c",
+          "file": "assets/blocks-recipes.js",
+          "sha256": "7619eecbb8cf16d3dcc64ae7991ca5a2dcab39f6071ea61a48734dd7478a06a5",
           "credits": [
             {
-              "name": "@blocks/headless 1.0.0 · Construction Estimator v1",
-              "source": "https://github.com/elyvan-platform/blocks/tree/4775b278e362d79def4aa33d65034051ac4f1287",
+              "name": "@blocks/headless 1.0.1",
+              "source": "https://github.com/elyvan-platform/blocks/tree/1217e37c3698f12898790f30752d2d3141e8b70e/packages/blocks/headless/releases/1.0.1",
               "license": "MIT",
               "licenseFile": "blocks-LICENSE.txt",
               "noticeFile": "blocks-NOTICE.md"

@@ -121,8 +121,8 @@
       "en": "Fictional demo business"
     },
     "text-31": {
-      "pt-PT": "Valores fictícios e indicativos. Não é orçamento nem preço final; o valor depende de visita técnica.",
-      "en": "Fictional figures for illustration only. A quote and final price depend on a site visit."
+      "pt-PT": "Estimativa ilustrativa e não vinculativa, com IVA fictício. O orçamento vinculativo exige visita técnica e confirmação do prestador.",
+      "en": "Illustrative, non-binding estimate with fictional VAT. A binding quote requires a site visit and confirmation by the provider."
     },
     "text-32": {
       "pt-PT": "Pedir visita técnica",
@@ -197,8 +197,8 @@
       "en": "Job details"
     },
     "text-50": {
-      "pt-PT": "Calcular intervalo",
-      "en": "Calculate range"
+      "pt-PT": "Calcular total com IVA",
+      "en": "Calculate total including VAT"
     },
     "text-51": {
       "pt-PT": "Os dados ficam no navegador até abrir o rascunho na sua aplicação de email. O envio é feito por si nessa aplicação.",
@@ -271,7 +271,7 @@
   },
   "scripts": {
     "assets/main.js": {
-      "sha256": "eaa757ef9054962c5ef8642424b9c72a40c25c221fe78266359aeac922318750",
+      "sha256": "892ff4f9b406eacd73854c93617e65bef9107005807c0513aaf17d34c544ba36",
       "messages": {
         "message-1": {
           "pt-PT": "Preencha este campo.",
@@ -311,7 +311,11 @@
       }
     },
     "assets/estimate.js": {
-      "sha256": "4e31d77842706f0ad9b80560d9b9cbe738d4bc3d1c1b5056c263ed8f18feada1",
+      "sha256": "15cf96ef070fe25f3ce369ff9b152e7005522c3ee5b4ea2ba8c3bc78f9733132",
+      "messages": {}
+    },
+    "assets/blocks-recipes.js": {
+      "sha256": "7619eecbb8cf16d3dcc64ae7991ca5a2dcab39f6071ea61a48734dd7478a06a5",
       "messages": {}
     }
   },

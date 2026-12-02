@@ -6,6 +6,7 @@
   <title>Ar Sereno Climatização — Instalação e manutenção de ar condicionado</title>
   <meta name="description" content="Instalação, manutenção e diagnóstico de ar condicionado. Prepare um pedido com as características do seu espaço.">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/blocks-recipes.js" defer></script>
   <script src="assets/estimate.js" defer></script>
   <script src="assets/main.js" defer></script>
 </head>
@@ -61,15 +62,18 @@
       <form id="estimate-form" aria-describedby="estimate-note">
         <fieldset disabled>
           <legend>Características do trabalho</legend>
-          <div class="field"><label for="estimate-service">Tipo de serviço</label><select id="estimate-service" name="service" required><option value="install">Instalação split e multisplit</option><option value="maintain">Manutenção e limpeza</option><option value="repair">Diagnóstico de avarias</option><option value="replace">Substituição</option></select></div>
-          <div class="field"><label for="estimate-units">Divisões ou unidades</label><input id="estimate-units" name="units" type="number" min="1" max="20" value="1" required></div>
-          <div class="field"><label for="estimate-area">Área aproximada (m²)</label><input id="estimate-area" name="area" type="number" min="1" max="500" value="25" required></div>
-          <div class="field"><label for="estimate-prepared">Pré-instalação existente</label><select id="estimate-prepared" name="prepared" required><option value="no">Não</option><option value="yes">Sim</option></select></div>
-          <div class="field"><label for="estimate-access">Acesso à unidade exterior</label><select id="estimate-access" name="access" required><option value="easy">Acesso direto</option><option value="limited">Piso elevado ou acesso condicionado</option></select></div>
-          <button type="submit">Calcular intervalo</button>
+          <div class="field"><label for="estimate-service">Tipo de serviço</label><select id="estimate-service" name="service" aria-describedby="estimate-error" required><option value="install">Instalação split e multisplit</option><option value="maintain">Manutenção e limpeza</option><option value="repair">Diagnóstico de avarias</option><option value="replace">Substituição</option></select></div>
+          <div class="field"><label for="estimate-units">Divisões ou unidades</label><input id="estimate-units" name="units" aria-describedby="estimate-error" type="number" min="1" max="20" value="1" required></div>
+          <div class="field"><label for="estimate-area">Área aproximada (m²)</label><input id="estimate-area" name="area" aria-describedby="estimate-error" type="number" min="1" max="500" value="25" required></div>
+          <div class="field"><label for="estimate-prepared">Pré-instalação existente</label><select id="estimate-prepared" name="prepared" aria-describedby="estimate-error" required><option value="no">Não</option><option value="yes">Sim</option></select></div>
+          <div class="field"><label for="estimate-access">Acesso à unidade exterior</label><select id="estimate-access" name="access" aria-describedby="estimate-error" required><option value="easy">Acesso direto</option><option value="limited">Piso elevado ou acesso condicionado</option></select></div>
+          <button type="button">Calcular total com IVA</button>
         </fieldset>
+        <p id="estimate-error" role="status"></p>
         <output id="estimate-output" aria-live="polite" aria-describedby="estimate-note"></output>
-        <p id="estimate-note">Valores fictícios e indicativos. Não é orçamento nem preço final; o valor depende de visita técnica.</p>
+        <dl id="estimate-breakdown" hidden></dl>
+        <p id="estimate-note">Estimativa ilustrativa e não vinculativa, com IVA fictício. O orçamento vinculativo exige visita técnica e confirmação do prestador.</p>
+        <script type="application/json" id="estimate-config">{"schemaVersion":1,"recipe":{"id":"hvac-service-estimator","version":1},"fields":{"service":"service","units":"units","area":"area","prepared":"prepared","access":"access"},"constants":{"customer":"—"}}</script>
       </form>
     </section>
     <section class="band" id="pedido" tabindex="-1">

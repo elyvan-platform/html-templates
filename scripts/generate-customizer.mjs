@@ -1,5 +1,6 @@
+import { recipeFor } from "./customizer/recipe-registry.mjs";
 import { runInNewContext } from "node:vm";
-import { finishOptions, recipeEdit, supportsRecipe } from "./customizer/recipe.mjs";
+import { recipeEdit, supportsRecipe } from "./customizer/recipe.mjs";
 import { contentLanguages, localizeCustomizerManifest, validateLocalizedInventory } from "./localized-content.mjs";
 import assert from "node:assert/strict";
 import { readdir, readFile, writeFile, unlink } from "node:fs/promises";
@@ -108,19 +109,23 @@ export function verifyPackage(manifest, files) {
   if (supportsRecipe(manifest)) {
     const html = files.get(editablePages(manifest)[0]).toString();
     recipeEdit(html, manifest);
-    for (const asset of ["construction-recipe", "estimate"]) {
+    const descriptor = recipeFor(manifest);
+    for (const asset of ["blocks-recipes", "estimate"]) {
       assert.ok(files.has(`assets/${asset}.js`) && html.includes(`src="assets/${asset}.js"`), asset);
     }
-    const engine = runInNewContext(files.get("assets/construction-recipe.js").toString() + "\nconstructionRecipe");
-    assert.equal(engine.valid, true);
-    assert.equal(engine.id, manifest.recipe.id);
-    assert.equal(engine.version, manifest.recipe.version);
-    assert.deepEqual(Object.keys(engine.inputs).sort(), ["customer", "finish", "length", "width"]);
-    for (const key of ["width", "length"]) {
-      assert.equal(engine.inputs[key].min, 0.1);
-      assert.equal(engine.inputs[key].max, 1000);
+    const engine = runInNewContext(files.get("assets/blocks-recipes.js").toString() + "\nblocksRecipes");
+    assert.equal(engine.version, "1.0.1");
+    const recipe = engine.recipes[descriptor.id];
+    assert.equal(recipe.valid, true);
+    assert.equal(recipe.version, descriptor.version);
+    assert.deepEqual(Object.keys(recipe.inputs).sort(), Object.keys(descriptor.fields).sort());
+    for (const [key, spec] of Object.entries(descriptor.fields)) {
+      assert.equal(recipe.inputs[key].min, spec.min);
+      assert.equal(recipe.inputs[key].max, spec.max);
+      assert.deepEqual([...recipe.inputs[key].options], spec.options ?? []);
     }
-    assert.deepEqual([...engine.inputs.finish.options], finishOptions);
+    const example = Object.fromEntries(Object.entries(descriptor.fields).map(([key, spec]) => [key, String(spec.initial)]));
+    assert.equal(engine.run(descriptor.id, example).status, "completed");
   }
   for (const page of editablePages(manifest)) assert.ok(files.has(page), `${slug}: ${page}`);
   const defaults = validateConfig(manifest, {});

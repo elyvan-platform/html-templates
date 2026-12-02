@@ -11,9 +11,9 @@ export const recipeParameters = {
   },
 };
 
-export function validRecipeParameter(key, value) {
-  if (!Object.hasOwn(recipeParameters, key)) return false;
-  if (recipeParameters[key].format === "rate") {
+export function validRecipeParameter(key, value, specs) {
+  if (!Object.hasOwn(specs, key)) return false;
+  if (specs[key].format === "rate") {
     // Quote accepts up to 1e9 minor units. Keep the public value decimal.
     return typeof value === "string" && /^(?:0|[1-9]\d{0,7})\.\d{2}(?![\s\S])/.test(value) &&
       Number(value) <= 10000000;
@@ -21,14 +21,14 @@ export function validRecipeParameter(key, value) {
   return Number.isInteger(value) && value >= 0 && value <= 10000;
 }
 
-export function configureComposition(definition, parameters) {
+export function configureComposition(definition, parameters, specs) {
   if (parameters === null || typeof parameters !== "object" || Array.isArray(parameters) ||
-      Reflect.ownKeys(parameters).some(key => !validRecipeParameter(key, parameters[key]))) {
+      Reflect.ownKeys(parameters).some(key => !validRecipeParameter(key, parameters[key], specs))) {
     throw new Error("Invalid Construction Estimator parameters");
   }
   const copy = JSON.parse(JSON.stringify(definition));
   for (const [key, value] of Object.entries(parameters)) {
-    if (recipeParameters[key].format === "rate") copy.state[key] = value;
+    if (specs[key].format === "rate") copy.state[key] = value;
   }
   const quote = copy.steps.find(step => step.id === "quote");
   if (Object.hasOwn(parameters, "vatRateBp")) {

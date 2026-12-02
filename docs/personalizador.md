@@ -84,7 +84,15 @@ Nos templates publicados em EN (ver [montra-i18n-seo.md](montra-i18n-seo.md)), o
 
 O idioma é guardado em `personalizacao.json`, nos projetos e no histórico (`language`). Documentos antigos sem `language` são lidos como PT-PT; um idioma inexistente para o template gera erro e preserva o projeto aberto. Apenas os campos editados são gravados como alterações, para que a mudança de idioma não fixe o texto por omissão.
 
-## Construction Estimator v1
+## Recipes de serviços
+
+Os três templates da coleção partilham a edição de dados iniciais, tarifas,
+IVA, desconto e rótulos PT/EN. A Recipe fica guardada com o projeto, entra no
+histórico de desfazer e refazer e acompanha o JSON e o ZIP. O ficheiro só
+pode ser importado na variante correspondente. A personalização exige
+confirmação de direitos do titular para publicar ou redistribuir o template.
+
+### Construction Estimator v1
 
 O Traço declara a capacidade `construction-estimator` v1 nos manifestos PT e
 EN. No painel da Recipe, pode alterar as medidas iniciais, o acabamento, o
@@ -147,14 +155,69 @@ os parâmetros e os rótulos. Ao abrir o `index.html` extraído do ZIP, o
 estimador calcula localmente. O ZIP inclui as licenças e os avisos do
 template, de Blocks e de Zod mesmo com a Recipe desativada.
 
+### Ar Sereno Climatização
+
+A Recipe `hvac-service-estimator` calcula por equipamento (1–20), com área
+de 1–500 m² em instalação ou substituição. Os valores iniciais de instalação,
+substituição, manutenção e diagnóstico são 375,00, 325,00, 45,00 e 65,00 EUR
+por equipamento (`installRate`, `replaceRate`, `maintainRate`, `repairRate`).
+A área custa 2,00 EUR/m² (`areaRate`), a instalação sem pré-instalação
+acrescenta 105,00 EUR por equipamento (`pipeworkRate`) e o acesso condicionado
+acrescenta 95,00 EUR (`accessFee`).
+
+```json
+{
+  "schemaVersion": 1,
+  "template": "ar-sereno",
+  "language": "pt-PT",
+  "values": {},
+  "assets": {},
+  "recipe": {
+    "id": "hvac-service-estimator",
+    "version": 1,
+    "enabled": true,
+    "fields": { "service": "replace", "units": 2, "area": 20, "access": "limited" },
+    "parameters": { "replaceRate": "325.00", "vatRateBp": 2300, "globalDiscountBp": 1250 },
+    "labels": {}
+  }
+}
+```
+
+### Beiral Caleiros
+
+A Recipe `gutter-service-estimator` calcula por metro linear (1–300), com
+1–8 pisos e 0–30 tubos de queda. Na instalação, aplica 14,00 EUR/m para PVC,
+24,00 EUR/m para alumínio ou 34,00 EUR/m para zinco (`pvcRate`,
+`aluminiumRate`, `zincRate`). Na limpeza, reparação e drenagem aplica
+5,00, 10,00 e 12,00 EUR/m (`cleanRate`, `repairRate`, `drainRate`).
+Os suplementos iniciais são 32,00 EUR por tubo (`pipeRate`), 5,00 EUR/m por
+limpeza adicional (`cleanupRate`), 20,00 EUR por piso acima do primeiro
+(`floorRate`) e 40,00 EUR pela deslocação (`callOutFee`).
+
+```json
+{
+  "schemaVersion": 1,
+  "template": "beiral-caleiros",
+  "language": "pt-PT",
+  "values": {},
+  "assets": {},
+  "recipe": {
+    "id": "gutter-service-estimator",
+    "version": 1,
+    "enabled": true,
+    "fields": { "service": "install", "material": "aluminium", "length": 10, "pipes": 2 },
+    "parameters": { "aluminiumRate": "24.00", "vatRateBp": 2300, "globalDiscountBp": 1250 },
+    "labels": {}
+  }
+}
+```
+
 ### Integração com Blocks e Decision Studio
 
-O bundle usa a API `@blocks/headless/v1` e a composição fixada pelo SHA-256
-da #408. A geração usa o ZIP de fontes 1.0.0 preservado na release #412 e a
-composição oficial com o mesmo hash. A #412 mantém a geração da API `v1` na
-release 1.0.1. O Customizer usa o bundle local entregue no repositório, pelo
-que a disponibilidade pública da release não condiciona o editor.
-[Blocks #412](https://github.com/elyvan-platform/blocks/pull/37)
+O bundle partilhado usa os contratos v1 da release oficial
+`@blocks/headless` 1.0.1. As estimativas e a decomposição são ilustrativas.
+Um orçamento vinculativo exige avaliação e confirmação pelo prestador.
+[Reconstrução do bundle](colecao-construcao-servicos.md#reconstrução-e-integridade)
 
 Para o piloto #415, a identidade do template no JSON é
 `template: "traco-remodelacoes"` com `schemaVersion: 1` e `language: "pt-PT"`

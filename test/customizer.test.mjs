@@ -160,7 +160,7 @@ test("Recipe desativada mantém o contacto, a configuração e as licenças no Z
   assert.ok(mapping?.includes(String.raw`\u003c/script>`));
   assert.equal(JSON.parse(mapping).constants.customer, recipe.fields.customer);
   assert.deepEqual(JSON.parse(result.get("personalizacao.json")).recipe, recipe);
-  for (const name of ["LICENSE.txt", "THIRD-PARTY.md", "assets/construction-recipe.js"]) {
+  for (const name of ["LICENSE.txt", "THIRD-PARTY.md", "assets/blocks-recipes.js"]) {
     assert.deepEqual(result.get(name), files.get(name));
   }
 
@@ -596,4 +596,98 @@ test("o build estático e o servidor entregam o mesmo editor", { timeout: 150000
   assert.equal(await page.locator("#export-zip").isDisabled(), true);
   assert.equal(await page.locator("#export-json").isEnabled(), true);
   assert.deepEqual(errors, []);
+});
+
+test("Recipes de serviços: preview PT/EN, histórico e ZIP personalizado offline", { timeout: 90000 }, async t => {
+  const server = spawn(process.execPath, ["scripts/showcase-server.mjs"], {
+    env: { ...process.env, HOST: "127.0.0.1", PORT: "0" }, stdio: ["ignore", "pipe", "inherit"],
+  });
+  t.after(() => server.kill());
+  const base = await new Promise((resolve, reject) => {
+    server.stdout.on("data", data => {
+      const match = String(data).match(/http:\/\/\S+/);
+      if (match) resolve(match[0]);
+    });
+    server.once("exit", code => reject(new Error(`Servidor terminou com o código ${code}.`)));
+  });
+  const dir = await mkdtemp(path.join(os.tmpdir(), "service-recipes-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const context = await browser.newContext({ acceptDownloads: true });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  const preview = page.frameLocator("#device-frame");
+  const download = async id => {
+    const [file] = await Promise.all([page.waitForEvent("download"), page.locator(id).click()]);
+    return readFile(await file.path());
+  };
+
+  for (const [slug, rate, original, changed] of [
+    ["ar-sereno", "installRate", 651.90, 191.27],
+    ["beiral-caleiros", "pvcRate", 260.76, 94.71],
+  ]) {
+    for (const lang of ["pt-PT", "en"]) {
+      await page.goto(base + templateVariant(slug, lang).customizer);
+      const money = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR" });
+      const total = preview.locator("#estimate-output");
+      const expectPreview = value => total.filter({ hasText: money.format(value) }).waitFor();
+      await expectPreview(original);
+      await page.locator(`#recipe-${rate}`).fill(lang === "pt-PT" ? "0,50" : "0.50");
+      await expectPreview(changed);
+      await page.locator("#history-undo").click();
+      await expectPreview(original);
+      await page.locator("#history-redo").click();
+      await expectPreview(changed);
+      const json = await download("#export-json");
+      const config = JSON.parse(json);
+      assert.deepEqual(config.recipe.parameters, { [rate]: "0.50" });
+      await page.locator("#reset-all").click();
+      await expectPreview(original);
+      await page.locator("#import-json").setInputFiles({ name: "recipe.json", mimeType: "application/json", buffer: json });
+      await expectPreview(changed);
+      assert.deepEqual(await download("#export-json"), json);
+      await context.setOffline(true);
+      try {
+        const files = unpack(await download("#export-zip"), slug);
+        assert.deepEqual(JSON.parse(files.get("personalizacao.json")), config);
+        assert.match(files.get("THIRD-PARTY.md").toString(), /@blocks\/headless 1\.0\.1/);
+        const extracted = path.join(dir, slug, lang);
+        for (const [name, data] of files) {
+          const file = path.join(extracted, name);
+          await mkdir(path.dirname(file), { recursive: true });
+          await writeFile(file, data);
+        }
+        const local = await context.newPage();
+        try {
+          await local.goto(pathToFileURL(path.join(extracted, "index.html")).href);
+          await local.locator("#estimate-form button").click();
+          assert.equal(await local.locator("#estimate-output").textContent(), money.format(changed));
+        } finally {
+          await local.close();
+        }
+      } finally {
+        await context.setOffline(false);
+      }
+    }
+  }
+});
+
+test("Ar Sereno e Beiral: Recipe desativada preserva contactos e licenças", async () => {
+  for (const slug of ["ar-sereno", "beiral-caleiros"]) {
+    const manifest = manifests.get(slug);
+    const files = unpack(await buildTemplateZip(templates.find(item => item.slug === slug)), slug);
+    const { values } = validateConfig(manifest, {});
+    const recipe = { ...manifest.recipe, enabled: false, fields: {}, parameters: {}, labels: {} };
+    const entries = packageCustomization({ manifest, files, values, assets: new Map(), recipe });
+    const output = new Map(entries.map(({ name, data }) => [name.slice(slug.length + 1), Buffer.from(data)]));
+    const html = output.get("index.html").toString();
+    assert.match(html, /<form id="estimate-form"[^>]*>\s*<fieldset disabled hidden>/);
+    assert.match(html, /href="#contactos"/);
+    assert.match(html, /<form id="request-form"/);
+    assert.deepEqual(readConfig(manifest, JSON.parse(output.get("personalizacao.json"))).recipe, recipe);
+    for (const file of ["LICENSE.txt", "THIRD-PARTY.md", "assets/blocks-recipes.js"]) {
+      assert.deepEqual(output.get(file), files.get(file));
+    }
+  }
 });

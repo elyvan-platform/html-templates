@@ -149,3 +149,20 @@ código 1 e indicou o bloqueio.
 O resultado transversal fica **bloqueado** até haver evidência da
 execução do Studio e dos deployments. As referências cross-board são
 dependências documentadas.
+
+## Customizer Recipes nos três serviços
+
+Em 2026-12-02, a rota pública da release respondeu HTTP 403. O conector
+GitHub forneceu o ZIP oficial de fontes 1.0.1, o manifesto e o ficheiro
+`SHA256SUMS` da revisão `1217e37c3698f12898790f30752d2d3141e8b70e`.
+O ZIP, o manifesto e a composição Construction Estimator corresponderam
+aos hashes registados acima. O bundle comum tem SHA-256
+`7619eecbb8cf16d3dcc64ae7991ca5a2dcab39f6071ea61a48734dd7478a06a5`.
+Os hashes das composições locais estão em
+`distribution/recipes/compositions/SHA256SUMS`.
+
+A suite local cobre os limites dos formulários, as tarifas até ao máximo do
+contrato, o desconto antes do IVA, os vetores históricos do Traço e a paridade
+PT/EN entre o preview e o ZIP extraído sem rede. Também verifica o histórico
+do editor, o roundtrip de configuração e projetos e os créditos de terceiros.
+A disponibilidade da rota pública continua por verificar.

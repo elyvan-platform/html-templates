@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { before, after, test } from 'node:test';
@@ -8,6 +9,8 @@ import { runInNewContext } from 'node:vm';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 import { catalog, validateManifest } from '../scripts/customizer-catalog.mjs';
+import { recipeDescriptors } from '../scripts/customizer/recipe-registry.mjs';
+import distribution from '../distribution/manifest.json' with { type: 'json' };
 import { applyCustomization } from '../scripts/customizer/apply.mjs';
 import { templateVariant } from '../scripts/localized-content.mjs';
 import { listTemplateDirectories, renderShowcasePage, templateArea } from '../scripts/showcase-lib.mjs';
@@ -31,6 +34,22 @@ before(async () => {
 after(async () => {
   await browser?.close();
   if (tmp) await rm(tmp, { recursive: true, force: true });
+});
+
+test('manifesto oficial e composições locais correspondem aos SHA-256 registados', async () => {
+  const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+  const release = 'distribution/recipes/blocks-headless-1.0.1';
+  const sums = await readFile(`${release}/SHA256SUMS`, 'utf8');
+  assert.equal(sha256(sums), '5cfb55a06747772dbfe80887b7d9fabf1ff6ef80f5e3ab5c75a1cbe1ab09c471');
+  const manifest = await readFile(`${release}/manifest.json`);
+  assert.equal(JSON.parse(manifest).version, '1.0.1');
+  assert.ok(sums.includes(`${sha256(manifest)}  manifest.json\n`));
+  const local = 'distribution/recipes/compositions';
+  const localSums = await readFile(`${local}/SHA256SUMS`, 'utf8');
+  for (const { id } of recipeDescriptors.filter(({ id }) => id !== 'construction-estimator')) {
+    const file = `${id}.json`;
+    assert.ok(localSums.includes(`${sha256(await readFile(`${local}/${file}`))}  ${file}\n`));
+  }
 });
 
 for (const [slug, name, size, input] of collection) {
@@ -65,9 +84,21 @@ for (const [slug, name, size, input] of collection) {
       assert.match(html, /tel:\+351210000000"/);
 
       const recipePilot = slug === 'traco-remodelacoes';
+      {
+        assert.match(files.get('THIRD-PARTY.md').toString(), /@blocks\/headless 1\.0\.1[\s\S]+Copyright \(c\) 2026 blocks contributors[\s\S]+Zod 4\.6\.7/);
+        const { sha256 } = distribution.templates[slug].bundledComponents[0];
+        const bundle = files.get('assets/blocks-recipes.js');
+        assert.equal(createHash('sha256').update(bundle).digest('hex'), sha256);
+        assert.match(bundle.toString(), /^\/\* @blocks\/headless 1\.0\.1 and Zod 4\.6\.7/);
+        for (const asset of ['blocks-recipes.js', 'estimate.js']) {
+          assert.deepEqual(files.get(`assets/${asset}`), await readFile(`src/traco-remodelacoes/assets/${asset}`));
+        }
+      }
+      const descriptor = recipeDescriptors.find(item => item.slug === slug);
+      const engine = runInNewContext(files.get('assets/blocks-recipes.js').toString() + '\nblocksRecipes');
+      const recipe = engine.recipes[descriptor.id];
+      assert.equal(engine.version, '1.0.1');
       if (recipePilot) {
-        assert.match(files.get('THIRD-PARTY.md').toString(), /@blocks\/headless 1\.0\.0[\s\S]+Copyright \(c\) 2026 blocks contributors[\s\S]+Zod 4\.6\.7/);
-        const recipe = runInNewContext(files.get('assets/construction-recipe.js').toString() + '\nconstructionRecipe');
         assert.equal(recipe.valid, true);
         const example = recipe.run(input);
         assert.equal(example.status, 'completed');
@@ -113,13 +144,41 @@ for (const [slug, name, size, input] of collection) {
           assert.equal(recipe.run({ ...input, ...overrides }).status, 'failed');
         }
       } else {
-        const estimate = runInNewContext(files.get('assets/estimate.js').toString() + '\nestimateRange');
-        const range = estimate(input);
-        assert.ok(range.min > 0 && range.min < range.max);
-        assert.ok(estimate({ ...input, [size]: input[size] + 10 }).min >= range.min);
-        assert.equal(estimate({ ...input, [size]: '' }), null);
-        assert.equal(estimate({ ...input, [size]: -1 }), null);
-        assert.equal(estimate({ ...input, service: 'constructor' }), null);
+        const example = { customer: 'Ana Silva', ...Object.fromEntries(
+          Object.entries(input).map(([key, value]) => [key, String(value)])) };
+        const hvac = slug === 'ar-sereno';
+        const vectors = hvac ? [
+          [{}, {}, '639.60'],
+          [{ service: 'replace', units: '2', access: 'limited' }, { globalDiscountBp: 1250 }, '844.85'],
+          [{ service: 'maintain' }, { vatRateBp: 0 }, '45.00'],
+          [{ service: 'repair' }, { repairRate: '0.00' }, '0.00'],
+          [{ service: 'repair', units: '20' }, { repairRate: '10000000.00', vatRateBp: 10000 }, '400000000.00'],
+          [{ prepared: 'yes' }, {}, '510.45'],
+        ] : [
+          [{}, {}, '221.40'],
+          [{ material: 'aluminium', floors: '2', pipes: '2', cleanup: 'yes' }, { globalDiscountBp: 1250 }, '445.57'],
+          [{ service: 'clean' }, { vatRateBp: 0 }, '90.00'],
+          [{ service: 'repair' }, { repairRate: '0.00', callOutFee: '0.00' }, '0.00'],
+          [{ service: 'drain', length: '300' }, { drainRate: '10000000.00', callOutFee: '0.00', vatRateBp: 10000 }, '6000000000.00'],
+          [{ material: 'zinc' }, {}, '467.40'],
+        ];
+        for (const [fields, parameters, total] of vectors) {
+          const result = engine.run(descriptor.id, { ...example, ...fields }, parameters);
+          assert.equal(result.status, 'completed', JSON.stringify(result.steps));
+          assert.equal(result.outputs.total, total);
+          assert.equal(result.steps.document.output.values.fields.grandTotal, total);
+        }
+        for (const [key, spec] of Object.entries(descriptor.fields)) {
+          if (spec.min !== undefined) {
+            for (const value of [spec.min, spec.max]) {
+              assert.equal(recipe.run({ ...example, [key]: String(value) }).status, 'completed');
+            }
+            for (const value of ['', spec.min - 1, spec.max + 1, spec.min + 0.5]) {
+              assert.equal(recipe.run({ ...example, [key]: String(value) }).status, 'failed');
+            }
+          }
+          if (spec.options) assert.equal(recipe.run({ ...example, [key]: 'constructor' }).status, 'failed');
+        }
       }
 
       const suffix = language === 'en' ? '.en' : '';
@@ -179,9 +238,15 @@ for (const [slug, name, size, input] of collection) {
           assert.equal(await page.locator('#estimate-width').getAttribute('aria-invalid'), 'true');
           assert.match(await page.locator('#estimate-error').textContent(), /Verifique|Check/);
         } else {
-          assert.match(await page.locator('output').textContent(), /€.*–.*€/);
+          const money = new Intl.NumberFormat(language, { style: 'currency', currency: 'EUR' });
+          assert.equal(await page.locator('#estimate-output').textContent(), money.format(slug === 'ar-sereno' ? 651.90 : 260.76));
+          assert.match(await page.locator('#estimate-breakdown').textContent(), /IVA|VAT/);
+          await page.locator(`#estimate-${size}`).fill('');
+          await page.locator('#estimate-form button').click();
+          assert.equal(await page.locator(`#estimate-${size}`).getAttribute('aria-invalid'), 'true');
+          assert.match(await page.locator('#estimate-error').textContent(), /Verifique|Check/);
         }
-        assert.match(await page.locator('#estimate-note').textContent(), /Valores fictícios|Fictional figures/);
+        assert.match(await page.locator('#estimate-note').textContent(), /não vinculativa|non-binding/);
         const submit = page.locator('#request-form button');
         await submit.click();
         assert.equal(await page.locator(':focus').getAttribute('id'), 'request-name');

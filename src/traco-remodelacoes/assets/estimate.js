@@ -5,8 +5,26 @@
   const output = document.getElementById('estimate-output');
   const breakdown = document.getElementById('estimate-breakdown');
   const fieldset = form.querySelector('fieldset');
-  const invalid = 'Verifique as medidas e o acabamento.';
-  const unavailable = 'Estimativa indisponível.';
+  const en = document.documentElement.lang === 'en';
+  const unavailable = en ? 'Estimate unavailable.' : 'Estimativa indisponível.';
+  const units = { m2: 'm²', m: 'm', unit: en ? 'unit' : 'un.' };
+  const descriptions = {
+    'Split and multi-split installation': 'Instalação split e multisplit',
+    'Maintenance and cleaning': 'Manutenção e limpeza',
+    'Fault diagnosis': 'Diagnóstico de avarias',
+    'Replacement': 'Substituição',
+    'Installation area': 'Área de instalação',
+    'Pipework': 'Tubagem',
+    'Restricted access': 'Acesso condicionado',
+    'New gutters': 'Caleiros novos',
+    'Gutter cleaning': 'Limpeza de caleiros',
+    'Leak repairs': 'Reparação de fugas',
+    'Roof channels and downpipes': 'Algerozes e tubos de queda',
+    'Downpipes': 'Tubos de queda',
+    'Additional cleanup': 'Limpeza adicional',
+    'Additional storey': 'Piso adicional',
+    'Call-out': 'Deslocação',
+  };
 
   function connect(config, recipe) {
     if (config.schemaVersion !== 1 || !recipe?.valid ||
@@ -44,11 +62,14 @@
 
   try {
     const config = JSON.parse(document.getElementById('estimate-config').textContent);
-    const recipe = globalThis.constructionRecipe;
+    const engine = globalThis.blocksRecipes;
+    const recipe = engine?.recipes[config.recipe?.id];
+    const construction = recipe?.id === 'construction-estimator';
+    const invalid = en ? 'Check the estimator fields.' :
+      construction ? 'Verifique as medidas e o acabamento.' : 'Verifique os campos da estimativa.';
     const controls = connect(config, recipe);
     if (config.enabled === false) return;
     const locale = document.documentElement.lang;
-    const en = locale === 'en';
     if (form.dataset.preview === 'invalid') {
       message.textContent = en ? 'Check the estimator settings in the editor.' : 'Verifique as definições do estimador no editor.';
       return;
@@ -57,14 +78,20 @@
     const quantity = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
 
     function showBreakdown(result) {
-      const { rows: [line], display } = result.steps.quote.output;
-      const entries = [
+      const { rows, lines, display } = result.steps.quote.output;
+      const entries = construction ? [
         [en ? 'Quantity' : 'Quantidade', `${quantity.format(result.outputs.area)} m²`],
-        [en ? 'Rate' : 'Tarifa', `${currency.format(line.unitPrice)}/m²`],
+        [en ? 'Rate' : 'Tarifa', `${currency.format(rows[0].unitPrice)}/m²`],
+      ] : rows.flatMap((line, index) => {
+        if (line.net === '0.00') return [];
+        const label = en ? line.description : descriptions[line.description] ?? line.description;
+        return [[label, `${quantity.format(line.quantity)} ${units[lines[index].unit]} × ${currency.format(line.unitPrice)}`]];
+      });
+      entries.push(
         [en ? 'Global discount' : 'Desconto global', currency.format(display.globalDiscount)],
         [en ? 'Net' : 'Líquido', currency.format(result.outputs.net)],
-        [en ? `VAT (${line.vat})` : `IVA (${line.vat})`, currency.format(result.outputs.tax)],
-      ];
+        [en ? `VAT (${rows[0].vat})` : `IVA (${rows[0].vat})`, currency.format(result.outputs.tax)],
+      );
       for (const [label, value] of entries) {
         const term = document.createElement('dt');
         const detail = document.createElement('dd');

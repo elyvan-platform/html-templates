@@ -190,8 +190,8 @@ test("Traço PT/EN: importação versionada → Blocks → pré-visualização �
             assert.equal(await local.locator("html").getAttribute("lang"), language);
             const mapping = JSON.parse(await local.locator("#estimate-config").textContent());
             assert.deepEqual(mapping.parameters ?? {}, config.recipe.parameters);
-            const engine = runInNewContext(files.get(bundle.file).toString() + "\nconstructionRecipe");
-            const result = engine.run({ ...mapping.constants, width: String(fields.width), length: String(fields.length), finish: fields.finish }, mapping.parameters);
+            const engine = runInNewContext(files.get(bundle.file).toString() + "\nblocksRecipes");
+            const result = engine.run("construction-estimator", { ...mapping.constants, width: String(fields.width), length: String(fields.length), finish: fields.finish }, mapping.parameters);
             assert.equal(result.status, "completed");
             assert.deepEqual(["area", "net", "tax", "total"].map(key => result.outputs[key]), expected);
             if (discount) assert.equal(result.steps.quote.output.display.globalDiscount, discount);

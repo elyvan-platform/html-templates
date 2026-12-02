@@ -1,6 +1,10 @@
 {
-  "schemaVersion": 1,
   "slug": "ar-sereno",
+  "recipe": {
+    "id": "hvac-service-estimator",
+    "version": 1
+  },
+  "schemaVersion": 1,
   "title": "Ar Sereno Climatização",
   "layout": "fixed",
   "fields": [

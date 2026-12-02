@@ -1,19 +1,19 @@
-import { recipeParameters } from "./recipe-parameters.mjs";
-import { finishOptions, initialFields, initialParameters, recipeId, recipeLabels, recipeVersion, supportsRecipe, validateRecipe } from "./recipe.mjs";
+import { recipeNumberPattern, validateRecipe } from "./recipe.mjs";
+import { recipeFor } from "./recipe-registry.mjs";
 
-const fields = Object.keys(initialFields);
-const parameters = Object.keys(initialParameters);
 const languages = ["pt-PT", "en"];
 
 export function createRecipeEditor(panel) {
+  let descriptor;
   let explicit = new Set();
   panel.addEventListener("input", ({ target }) => {
     const key = target.id.slice("recipe-".length);
-    if (Object.hasOwn(recipeParameters, key)) explicit.add(key);
+    if (descriptor && Object.hasOwn(descriptor.parameters, key)) explicit.add(key);
   });
   function render(manifest, draft = {}) {
     explicit = new Set(Object.keys(draft));
-    panel.hidden = !supportsRecipe(manifest);
+    descriptor = recipeFor(manifest);
+    panel.hidden = !descriptor;
     panel.replaceChildren();
     if (panel.hidden) return;
     panel.lang = manifest.language ?? "pt-PT";
@@ -39,29 +39,32 @@ export function createRecipeEditor(panel) {
         caption.prepend(input, " ");
         row.append(caption, error);
       } else {
-        input.value = draft[id] ?? initialFields[id] ?? initialParameters[id] ?? "";
+        input.value = draft[id] ?? descriptor.fields[id]?.initial ?? descriptor.parameters[id]?.default ?? "";
         row.append(caption, input, error);
       }
       parent.append(row);
     }
 
     const legend = document.createElement("legend");
-    legend.textContent = "Construction Estimator v1";
+    legend.textContent = descriptor.title;
     panel.append(legend);
     control(panel, "enabled", en ? "Enable estimator" : "Ativar estimador", { type: "checkbox" });
-    for (const key of ["width", "length"]) {
-      control(panel, key, recipeLabels[key][en], { type: "number", min: 0.1, max: 1000, step: 0.01 });
+    for (const [key, spec] of Object.entries(descriptor.fields)) {
+      const label = descriptor.labels[key]?.[en] ?? (en ? "Customer name" : "Nome do cliente");
+      const options = spec.options
+        ? { choices: spec.options.map(value => [value, descriptor.labels[value][en]]) }
+        : spec.maxLength ? { maxlength: spec.maxLength }
+          : { type: "number", min: spec.min, max: spec.max, step: 10 ** -spec.decimals };
+      control(panel, key, label, options);
     }
-    control(panel, "finish", recipeLabels.finish[en], { choices: finishOptions.map(key => [key, recipeLabels[key][en]]) });
-    control(panel, "customer", en ? "Customer name" : "Nome do cliente", { maxlength: 200 });
     const commercial = document.createElement("fieldset");
     commercial.className = "custom-group";
     const commercialLegend = document.createElement("legend");
     commercialLegend.textContent = en ? "Pricing rules" : "Tarifas e regras comerciais";
     const units = document.createElement("p");
-    units.textContent = en ? "Measured in m². 100 basis points = 1%." : "Medição em m². 100 pontos base = 1%.";
+    units.textContent = en ? `Measured in ${descriptor.unit}. 100 basis points = 1%.` : `Medição em ${descriptor.unit}. 100 pontos base = 1%.`;
     commercial.append(commercialLegend, units);
-    for (const [key, spec] of Object.entries(recipeParameters)) {
+    for (const [key, spec] of Object.entries(descriptor.parameters)) {
       control(commercial, key, spec.labels[en], { inputmode: spec.format === "rate" ? "decimal" : "numeric" });
     }
     panel.append(commercial);
@@ -73,7 +76,7 @@ export function createRecipeEditor(panel) {
       const label = document.createElement("legend");
       label.textContent = en ? "Form labels" : "Rótulos do formulário";
       group.append(label);
-      for (const [key, translations] of Object.entries(recipeLabels)) {
+      for (const [key, translations] of Object.entries(descriptor.labels)) {
         control(group, `label-${language}-${key}`, translations[en], { maxlength: 120, placeholder: translations[en] });
       }
       panel.append(group);
@@ -86,27 +89,28 @@ export function createRecipeEditor(panel) {
     for (const input of panel.querySelectorAll("input, select")) {
       const key = input.id.slice("recipe-".length);
       const value = input.type === "checkbox" ? input.checked : input.value;
-      const fallback = key === "enabled" ? true : String(initialFields[key] ?? initialParameters[key] ?? "");
+      const fallback = key === "enabled" ? true : String(descriptor.fields[key]?.initial ?? descriptor.parameters[key]?.default ?? "");
       if (value !== fallback || (explicit.has(key) && !key.startsWith("label-"))) overrides[key] = value;
     }
     return Object.keys(overrides).length ? overrides : undefined;
   }
 
   function config(manifest, draft = snapshot()) {
-    if (!draft) return { recipe: undefined, errors: [] };
-    const recipe = { id: recipeId, version: recipeVersion, enabled: draft.enabled ?? true, fields: {}, parameters: {}, labels: {} };
-    for (const key of fields) {
+    const descriptor = recipeFor(manifest);
+    if (!draft || !descriptor) return { recipe: undefined, errors: [] };
+    const recipe = { id: descriptor.id, version: descriptor.version, enabled: draft.enabled ?? true, fields: {}, parameters: {}, labels: {} };
+    for (const [key, spec] of Object.entries(descriptor.fields)) {
       if (Object.hasOwn(draft, key)) {
-        recipe.fields[key] = key === "width" || key === "length" ? parseNumber(draft[key], /^\d+(?:\.\d{1,2})?$/) : draft[key];
+        recipe.fields[key] = spec.min !== undefined ? parseNumber(draft[key], recipeNumberPattern(spec)) : draft[key];
       }
     }
-    for (const key of parameters) {
+    for (const [key, spec] of Object.entries(descriptor.parameters)) {
       if (!Object.hasOwn(draft, key)) continue;
-      recipe.parameters[key] = recipeParameters[key].format === "basisPoints"
+      recipe.parameters[key] = spec.format === "basisPoints"
         ? parseNumber(draft[key], /^\d+(?![\s\S])/) : decimalRate(draft[key]);
     }
     for (const language of languages) {
-      for (const key of Object.keys(recipeLabels)) {
+      for (const key of Object.keys(descriptor.labels)) {
         const value = draft[`label-${language}-${key}`];
         if (value !== undefined) (recipe.labels[language] ??= {})[key] = value;
       }

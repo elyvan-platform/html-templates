@@ -28,24 +28,6 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const estimate = document.querySelector('#estimate-form');
-const output = document.querySelector('#estimate-output');
-const currency = new Intl.NumberFormat(document.documentElement.lang, {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0,
-});
-
-estimate.addEventListener('input', () => {
-  output.textContent = '';
-});
-
-estimate.addEventListener('submit', event => {
-  event.preventDefault();
-  const range = estimateRange(Object.fromEntries(new FormData(estimate)));
-  output.textContent = range ? `${currency.format(range.min)} – ${currency.format(range.max)}` : '';
-});
-
 const request = document.querySelector('#request-form');
 const status = document.querySelector('#request-status');
 const emailDraft = document.querySelector('#email-draft');
@@ -108,5 +90,4 @@ request.addEventListener('submit', event => {
   status.textContent = 'Pedido preparado — ainda não enviado';
 });
 
-estimate.querySelector('fieldset').disabled = false;
 request.querySelector('fieldset').disabled = false;

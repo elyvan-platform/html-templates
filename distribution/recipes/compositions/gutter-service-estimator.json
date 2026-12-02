@@ -1,0 +1,1126 @@
+{
+  "version": 1,
+  "id": "gutter-service-estimator",
+  "input": {
+    "service": {
+      "type": "string",
+      "required": true
+    },
+    "length": {
+      "type": "string",
+      "required": true
+    },
+    "material": {
+      "type": "string",
+      "required": true
+    },
+    "floors": {
+      "type": "string",
+      "required": true
+    },
+    "pipes": {
+      "type": "string",
+      "required": true
+    },
+    "cleanup": {
+      "type": "string",
+      "required": true
+    },
+    "customer": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "state": {
+    "pvcRate": "14.00",
+    "aluminiumRate": "24.00",
+    "zincRate": "34.00",
+    "cleanRate": "5.00",
+    "repairRate": "10.00",
+    "drainRate": "12.00",
+    "pipeRate": "32.00",
+    "cleanupRate": "5.00",
+    "floorRate": "20.00",
+    "callOutFee": "40.00"
+  },
+  "steps": [
+    {
+      "id": "form",
+      "block": {
+        "kind": "form",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "name": "service",
+            "label": "Service type",
+            "required": true,
+            "type": "select",
+            "options": [
+              {
+                "value": "install",
+                "label": "New gutters"
+              },
+              {
+                "value": "clean",
+                "label": "Gutter cleaning"
+              },
+              {
+                "value": "repair",
+                "label": "Leak repairs"
+              },
+              {
+                "value": "drain",
+                "label": "Roof channels and downpipes"
+              }
+            ]
+          },
+          {
+            "name": "length",
+            "label": "Length (linear metres)",
+            "required": true,
+            "type": "number",
+            "min": 1,
+            "max": 300
+          },
+          {
+            "name": "material",
+            "label": "Material",
+            "required": true,
+            "type": "select",
+            "options": [
+              {
+                "value": "pvc",
+                "label": "PVC"
+              },
+              {
+                "value": "aluminium",
+                "label": "Aluminium"
+              },
+              {
+                "value": "zinc",
+                "label": "Zinc"
+              }
+            ]
+          },
+          {
+            "name": "floors",
+            "label": "Storeys above ground",
+            "required": true,
+            "type": "number",
+            "min": 1,
+            "max": 8
+          },
+          {
+            "name": "pipes",
+            "label": "Downpipes",
+            "required": true,
+            "type": "number",
+            "min": 0,
+            "max": 30
+          },
+          {
+            "name": "cleanup",
+            "label": "Include additional cleaning",
+            "required": true,
+            "type": "select",
+            "options": [
+              {
+                "value": "no",
+                "label": "No"
+              },
+              {
+                "value": "yes",
+                "label": "Yes"
+              }
+            ]
+          },
+          {
+            "name": "customer",
+            "label": "Customer",
+            "required": true,
+            "type": "text",
+            "maxLength": 200
+          }
+        ]
+      },
+      "inputs": {
+        "object": {
+          "values": {
+            "object": {
+              "service": {
+                "from": "input",
+                "path": [
+                  "service"
+                ]
+              },
+              "length": {
+                "from": "input",
+                "path": [
+                  "length"
+                ]
+              },
+              "material": {
+                "from": "input",
+                "path": [
+                  "material"
+                ]
+              },
+              "floors": {
+                "from": "input",
+                "path": [
+                  "floors"
+                ]
+              },
+              "pipes": {
+                "from": "input",
+                "path": [
+                  "pipes"
+                ]
+              },
+              "cleanup": {
+                "from": "input",
+                "path": [
+                  "cleanup"
+                ]
+              },
+              "customer": {
+                "from": "input",
+                "path": [
+                  "customer"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "writes": {
+        "customer": [
+          "values",
+          "customer"
+        ]
+      }
+    },
+    {
+      "id": "calculation",
+      "block": {
+        "kind": "calculation",
+        "version": 1
+      },
+      "config": {
+        "currency": "EUR",
+        "rounding": "half-up",
+        "inputs": [
+          {
+            "id": "length",
+            "label": "Length (linear metres)",
+            "unit": "",
+            "decimals": 0,
+            "default": "10",
+            "min": "1",
+            "max": "300"
+          },
+          {
+            "id": "floors",
+            "label": "Storeys above ground",
+            "unit": "",
+            "decimals": 0,
+            "default": "1",
+            "min": "1",
+            "max": "8"
+          },
+          {
+            "id": "pipes",
+            "label": "Downpipes",
+            "unit": "",
+            "decimals": 0,
+            "default": "1",
+            "min": "0",
+            "max": "30"
+          }
+        ],
+        "formulas": [
+          {
+            "id": "extra_floors",
+            "label": "Additional storeys",
+            "unit": "",
+            "expression": "floors - 1",
+            "decimals": 0,
+            "result": true
+          }
+        ]
+      },
+      "inputs": {
+        "object": {
+          "values": {
+            "object": {
+              "length": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "length"
+                ]
+              },
+              "floors": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "floors"
+                ]
+              },
+              "pipes": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "pipes"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "service-install",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "service",
+            "label": "Service type",
+            "type": "enum",
+            "options": [
+              {
+                "value": "install",
+                "label": "New gutters"
+              },
+              {
+                "value": "clean",
+                "label": "Gutter cleaning"
+              },
+              {
+                "value": "repair",
+                "label": "Leak repairs"
+              },
+              {
+                "value": "drain",
+                "label": "Roof channels and downpipes"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "service",
+              "operator": "equals",
+              "value": "install"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "service": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "service"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "service-clean",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "service",
+            "label": "Service type",
+            "type": "enum",
+            "options": [
+              {
+                "value": "install",
+                "label": "New gutters"
+              },
+              {
+                "value": "clean",
+                "label": "Gutter cleaning"
+              },
+              {
+                "value": "repair",
+                "label": "Leak repairs"
+              },
+              {
+                "value": "drain",
+                "label": "Roof channels and downpipes"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "service",
+              "operator": "equals",
+              "value": "clean"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "service": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "service"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "service-repair",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "service",
+            "label": "Service type",
+            "type": "enum",
+            "options": [
+              {
+                "value": "install",
+                "label": "New gutters"
+              },
+              {
+                "value": "clean",
+                "label": "Gutter cleaning"
+              },
+              {
+                "value": "repair",
+                "label": "Leak repairs"
+              },
+              {
+                "value": "drain",
+                "label": "Roof channels and downpipes"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "service",
+              "operator": "equals",
+              "value": "repair"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "service": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "service"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "aluminium",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "material",
+            "label": "Material",
+            "type": "enum",
+            "options": [
+              {
+                "value": "pvc",
+                "label": "PVC"
+              },
+              {
+                "value": "aluminium",
+                "label": "Aluminium"
+              },
+              {
+                "value": "zinc",
+                "label": "Zinc"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "material",
+              "operator": "equals",
+              "value": "aluminium"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "material": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "material"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "zinc",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "material",
+            "label": "Material",
+            "type": "enum",
+            "options": [
+              {
+                "value": "pvc",
+                "label": "PVC"
+              },
+              {
+                "value": "aluminium",
+                "label": "Aluminium"
+              },
+              {
+                "value": "zinc",
+                "label": "Zinc"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "material",
+              "operator": "equals",
+              "value": "zinc"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "material": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "material"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "with-cleanup",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "cleanup",
+            "label": "Include additional cleaning",
+            "type": "enum",
+            "options": [
+              {
+                "value": "no",
+                "label": "No"
+              },
+              {
+                "value": "yes",
+                "label": "Yes"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "cleanup",
+              "operator": "equals",
+              "value": "yes"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "cleanup": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "cleanup"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "quote",
+      "block": {
+        "kind": "quote",
+        "version": 1
+      },
+      "config": {
+        "taxRates": [
+          {
+            "id": "vat23",
+            "label": "23%",
+            "rateBp": 2300
+          }
+        ],
+        "currencyDigits": 2
+      },
+      "inputs": {
+        "object": {
+          "lines": {
+            "list": [
+              {
+                "object": {
+                  "description": {
+                    "if": {
+                      "from": "step",
+                      "step": "service-install",
+                      "path": [
+                        "matched"
+                      ]
+                    },
+                    "then": {
+                      "value": "New gutters"
+                    },
+                    "else": {
+                      "if": {
+                        "from": "step",
+                        "step": "service-clean",
+                        "path": [
+                          "matched"
+                        ]
+                      },
+                      "then": {
+                        "value": "Gutter cleaning"
+                      },
+                      "else": {
+                        "if": {
+                          "from": "step",
+                          "step": "service-repair",
+                          "path": [
+                            "matched"
+                          ]
+                        },
+                        "then": {
+                          "value": "Leak repairs"
+                        },
+                        "else": {
+                          "value": "Roof channels and downpipes"
+                        }
+                      }
+                    }
+                  },
+                  "quantity": {
+                    "from": "step",
+                    "step": "calculation",
+                    "path": [
+                      "values",
+                      "length"
+                    ]
+                  },
+                  "unit": {
+                    "value": "m"
+                  },
+                  "unitPrice": {
+                    "if": {
+                      "from": "step",
+                      "step": "service-install",
+                      "path": [
+                        "matched"
+                      ]
+                    },
+                    "then": {
+                      "if": {
+                        "from": "step",
+                        "step": "aluminium",
+                        "path": [
+                          "matched"
+                        ]
+                      },
+                      "then": {
+                        "from": "state",
+                        "path": [
+                          "aluminiumRate"
+                        ]
+                      },
+                      "else": {
+                        "if": {
+                          "from": "step",
+                          "step": "zinc",
+                          "path": [
+                            "matched"
+                          ]
+                        },
+                        "then": {
+                          "from": "state",
+                          "path": [
+                            "zincRate"
+                          ]
+                        },
+                        "else": {
+                          "from": "state",
+                          "path": [
+                            "pvcRate"
+                          ]
+                        }
+                      }
+                    },
+                    "else": {
+                      "if": {
+                        "from": "step",
+                        "step": "service-clean",
+                        "path": [
+                          "matched"
+                        ]
+                      },
+                      "then": {
+                        "from": "state",
+                        "path": [
+                          "cleanRate"
+                        ]
+                      },
+                      "else": {
+                        "if": {
+                          "from": "step",
+                          "step": "service-repair",
+                          "path": [
+                            "matched"
+                          ]
+                        },
+                        "then": {
+                          "from": "state",
+                          "path": [
+                            "repairRate"
+                          ]
+                        },
+                        "else": {
+                          "from": "state",
+                          "path": [
+                            "drainRate"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "taxRateId": {
+                    "value": "vat23"
+                  }
+                }
+              },
+              {
+                "object": {
+                  "description": {
+                    "value": "Downpipes"
+                  },
+                  "quantity": {
+                    "from": "step",
+                    "step": "calculation",
+                    "path": [
+                      "values",
+                      "pipes"
+                    ]
+                  },
+                  "unit": {
+                    "value": "unit"
+                  },
+                  "unitPrice": {
+                    "from": "state",
+                    "path": [
+                      "pipeRate"
+                    ]
+                  },
+                  "taxRateId": {
+                    "value": "vat23"
+                  }
+                }
+              },
+              {
+                "object": {
+                  "description": {
+                    "value": "Additional cleanup"
+                  },
+                  "quantity": {
+                    "from": "step",
+                    "step": "calculation",
+                    "path": [
+                      "values",
+                      "length"
+                    ]
+                  },
+                  "unit": {
+                    "value": "m"
+                  },
+                  "unitPrice": {
+                    "if": {
+                      "from": "step",
+                      "step": "with-cleanup",
+                      "path": [
+                        "matched"
+                      ]
+                    },
+                    "then": {
+                      "from": "state",
+                      "path": [
+                        "cleanupRate"
+                      ]
+                    },
+                    "else": {
+                      "value": "0.00"
+                    }
+                  },
+                  "taxRateId": {
+                    "value": "vat23"
+                  }
+                }
+              },
+              {
+                "object": {
+                  "description": {
+                    "value": "Additional storey"
+                  },
+                  "quantity": {
+                    "from": "step",
+                    "step": "calculation",
+                    "path": [
+                      "values",
+                      "extra_floors"
+                    ]
+                  },
+                  "unit": {
+                    "value": "unit"
+                  },
+                  "unitPrice": {
+                    "from": "state",
+                    "path": [
+                      "floorRate"
+                    ]
+                  },
+                  "taxRateId": {
+                    "value": "vat23"
+                  }
+                }
+              },
+              {
+                "object": {
+                  "description": {
+                    "value": "Call-out"
+                  },
+                  "quantity": {
+                    "value": "1"
+                  },
+                  "unit": {
+                    "value": "unit"
+                  },
+                  "unitPrice": {
+                    "from": "state",
+                    "path": [
+                      "callOutFee"
+                    ]
+                  },
+                  "taxRateId": {
+                    "value": "vat23"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "document",
+      "block": {
+        "kind": "document",
+        "version": 1
+      },
+      "config": {
+        "title": "Illustrative gutter service estimate",
+        "locale": "en-US",
+        "currency": "EUR",
+        "page": {
+          "size": "A4"
+        },
+        "sections": [
+          {
+            "id": "client",
+            "title": "Customer",
+            "blocks": [
+              {
+                "id": "client-fields",
+                "kind": "fields",
+                "fields": [
+                  {
+                    "name": "client",
+                    "label": "Name",
+                    "type": "text",
+                    "required": true,
+                    "maxLength": 200
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "items",
+            "title": "Work",
+            "blocks": [
+              {
+                "id": "lines",
+                "kind": "table",
+                "minRows": 1,
+                "columns": [
+                  {
+                    "key": "description",
+                    "header": "Description",
+                    "width": 0.4
+                  },
+                  {
+                    "key": "quantity",
+                    "header": "Qty",
+                    "format": "number",
+                    "width": 0.1
+                  },
+                  {
+                    "key": "unitPrice",
+                    "header": "Unit price",
+                    "format": "money",
+                    "width": 0.2
+                  },
+                  {
+                    "key": "vat",
+                    "header": "VAT",
+                    "width": 0.1
+                  },
+                  {
+                    "key": "net",
+                    "header": "Net",
+                    "format": "money",
+                    "width": 0.2
+                  }
+                ],
+                "totals": [
+                  {
+                    "label": "Net total",
+                    "column": "net"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "summary",
+            "title": "Summary",
+            "blocks": [
+              {
+                "id": "summary-fields",
+                "kind": "fields",
+                "fields": [
+                  {
+                    "name": "discount",
+                    "label": "Discount",
+                    "type": "money"
+                  },
+                  {
+                    "name": "vatTotal",
+                    "label": "VAT total",
+                    "type": "money"
+                  },
+                  {
+                    "name": "grandTotal",
+                    "label": "Estimated total",
+                    "type": "money"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": {
+        "object": {
+          "fields": {
+            "object": {
+              "client": {
+                "from": "state",
+                "path": [
+                  "customer"
+                ]
+              },
+              "discount": {
+                "from": "step",
+                "step": "quote",
+                "path": [
+                  "display",
+                  "globalDiscount"
+                ]
+              },
+              "vatTotal": {
+                "from": "step",
+                "step": "quote",
+                "path": [
+                  "display",
+                  "tax"
+                ]
+              },
+              "grandTotal": {
+                "from": "step",
+                "step": "quote",
+                "path": [
+                  "display",
+                  "total"
+                ]
+              }
+            }
+          },
+          "tables": {
+            "object": {
+              "lines": {
+                "from": "step",
+                "step": "quote",
+                "path": [
+                  "rows"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "net": {
+      "from": "step",
+      "step": "quote",
+      "path": [
+        "display",
+        "net"
+      ]
+    },
+    "tax": {
+      "from": "step",
+      "step": "quote",
+      "path": [
+        "display",
+        "tax"
+      ]
+    },
+    "total": {
+      "from": "step",
+      "step": "quote",
+      "path": [
+        "display",
+        "total"
+      ]
+    },
+    "document": {
+      "from": "step",
+      "step": "document",
+      "path": [
+        "document"
+      ]
+    }
+  }
+}

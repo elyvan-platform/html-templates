@@ -1,0 +1,1096 @@
+{
+  "version": 1,
+  "id": "hvac-service-estimator",
+  "input": {
+    "service": {
+      "type": "string",
+      "required": true
+    },
+    "units": {
+      "type": "string",
+      "required": true
+    },
+    "area": {
+      "type": "string",
+      "required": true
+    },
+    "prepared": {
+      "type": "string",
+      "required": true
+    },
+    "access": {
+      "type": "string",
+      "required": true
+    },
+    "customer": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "state": {
+    "installRate": "375.00",
+    "replaceRate": "325.00",
+    "maintainRate": "45.00",
+    "repairRate": "65.00",
+    "areaRate": "2.00",
+    "pipeworkRate": "105.00",
+    "accessFee": "95.00"
+  },
+  "steps": [
+    {
+      "id": "form",
+      "block": {
+        "kind": "form",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "name": "service",
+            "label": "Service type",
+            "required": true,
+            "type": "select",
+            "options": [
+              {
+                "value": "install",
+                "label": "Split and multi-split installation"
+              },
+              {
+                "value": "maintain",
+                "label": "Maintenance and cleaning"
+              },
+              {
+                "value": "repair",
+                "label": "Fault diagnosis"
+              },
+              {
+                "value": "replace",
+                "label": "Replacement"
+              }
+            ]
+          },
+          {
+            "name": "units",
+            "label": "Rooms or units",
+            "required": true,
+            "type": "number",
+            "min": 1,
+            "max": 20
+          },
+          {
+            "name": "area",
+            "label": "Approximate area (m²)",
+            "required": true,
+            "type": "number",
+            "min": 1,
+            "max": 500
+          },
+          {
+            "name": "prepared",
+            "label": "Existing pipework",
+            "required": true,
+            "type": "select",
+            "options": [
+              {
+                "value": "no",
+                "label": "No"
+              },
+              {
+                "value": "yes",
+                "label": "Yes"
+              }
+            ]
+          },
+          {
+            "name": "access",
+            "label": "Access to the outdoor unit",
+            "required": true,
+            "type": "select",
+            "options": [
+              {
+                "value": "easy",
+                "label": "Direct access"
+              },
+              {
+                "value": "limited",
+                "label": "Upper floor or restricted access"
+              }
+            ]
+          },
+          {
+            "name": "customer",
+            "label": "Customer",
+            "required": true,
+            "type": "text",
+            "maxLength": 200
+          }
+        ]
+      },
+      "inputs": {
+        "object": {
+          "values": {
+            "object": {
+              "service": {
+                "from": "input",
+                "path": [
+                  "service"
+                ]
+              },
+              "units": {
+                "from": "input",
+                "path": [
+                  "units"
+                ]
+              },
+              "area": {
+                "from": "input",
+                "path": [
+                  "area"
+                ]
+              },
+              "prepared": {
+                "from": "input",
+                "path": [
+                  "prepared"
+                ]
+              },
+              "access": {
+                "from": "input",
+                "path": [
+                  "access"
+                ]
+              },
+              "customer": {
+                "from": "input",
+                "path": [
+                  "customer"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "writes": {
+        "customer": [
+          "values",
+          "customer"
+        ]
+      }
+    },
+    {
+      "id": "calculation",
+      "block": {
+        "kind": "calculation",
+        "version": 1
+      },
+      "config": {
+        "currency": "EUR",
+        "rounding": "half-up",
+        "inputs": [
+          {
+            "id": "units",
+            "label": "Rooms or units",
+            "unit": "",
+            "decimals": 0,
+            "default": "1",
+            "min": "1",
+            "max": "20"
+          },
+          {
+            "id": "area",
+            "label": "Approximate area (m²)",
+            "unit": "",
+            "decimals": 0,
+            "default": "25",
+            "min": "1",
+            "max": "500"
+          }
+        ],
+        "formulas": [
+          {
+            "id": "equipment",
+            "label": "Equipment",
+            "unit": "",
+            "expression": "units",
+            "decimals": 0,
+            "result": true
+          }
+        ]
+      },
+      "inputs": {
+        "object": {
+          "values": {
+            "object": {
+              "units": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "units"
+                ]
+              },
+              "area": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "area"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "service-install",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "service",
+            "label": "Service type",
+            "type": "enum",
+            "options": [
+              {
+                "value": "install",
+                "label": "Split and multi-split installation"
+              },
+              {
+                "value": "maintain",
+                "label": "Maintenance and cleaning"
+              },
+              {
+                "value": "repair",
+                "label": "Fault diagnosis"
+              },
+              {
+                "value": "replace",
+                "label": "Replacement"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "service",
+              "operator": "equals",
+              "value": "install"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "service": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "service"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "service-replace",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "service",
+            "label": "Service type",
+            "type": "enum",
+            "options": [
+              {
+                "value": "install",
+                "label": "Split and multi-split installation"
+              },
+              {
+                "value": "maintain",
+                "label": "Maintenance and cleaning"
+              },
+              {
+                "value": "repair",
+                "label": "Fault diagnosis"
+              },
+              {
+                "value": "replace",
+                "label": "Replacement"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "service",
+              "operator": "equals",
+              "value": "replace"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "service": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "service"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "service-maintain",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "service",
+            "label": "Service type",
+            "type": "enum",
+            "options": [
+              {
+                "value": "install",
+                "label": "Split and multi-split installation"
+              },
+              {
+                "value": "maintain",
+                "label": "Maintenance and cleaning"
+              },
+              {
+                "value": "repair",
+                "label": "Fault diagnosis"
+              },
+              {
+                "value": "replace",
+                "label": "Replacement"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "service",
+              "operator": "equals",
+              "value": "maintain"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "service": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "service"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "installation-area",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "service",
+            "label": "Service type",
+            "type": "enum",
+            "options": [
+              {
+                "value": "install",
+                "label": "Split and multi-split installation"
+              },
+              {
+                "value": "maintain",
+                "label": "Maintenance and cleaning"
+              },
+              {
+                "value": "repair",
+                "label": "Fault diagnosis"
+              },
+              {
+                "value": "replace",
+                "label": "Replacement"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "or",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "service",
+              "operator": "equals",
+              "value": "install"
+            },
+            {
+              "kind": "condition",
+              "id": "condition-1",
+              "field": "service",
+              "operator": "equals",
+              "value": "replace"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "service": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "service"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "needs-pipework",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "service",
+            "label": "Service type",
+            "type": "enum",
+            "options": [
+              {
+                "value": "install",
+                "label": "Split and multi-split installation"
+              },
+              {
+                "value": "maintain",
+                "label": "Maintenance and cleaning"
+              },
+              {
+                "value": "repair",
+                "label": "Fault diagnosis"
+              },
+              {
+                "value": "replace",
+                "label": "Replacement"
+              }
+            ]
+          },
+          {
+            "id": "prepared",
+            "label": "Existing pipework",
+            "type": "enum",
+            "options": [
+              {
+                "value": "no",
+                "label": "No"
+              },
+              {
+                "value": "yes",
+                "label": "Yes"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "service",
+              "operator": "equals",
+              "value": "install"
+            },
+            {
+              "kind": "condition",
+              "id": "condition-1",
+              "field": "prepared",
+              "operator": "equals",
+              "value": "no"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "service": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "service"
+                ]
+              },
+              "prepared": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "prepared"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "limited-access",
+      "block": {
+        "kind": "rules",
+        "version": 1
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "access",
+            "label": "Access to the outdoor unit",
+            "type": "enum",
+            "options": [
+              {
+                "value": "easy",
+                "label": "Direct access"
+              },
+              {
+                "value": "limited",
+                "label": "Upper floor or restricted access"
+              }
+            ]
+          }
+        ],
+        "rule": {
+          "kind": "group",
+          "id": "root",
+          "combinator": "and",
+          "children": [
+            {
+              "kind": "condition",
+              "id": "condition-0",
+              "field": "access",
+              "operator": "equals",
+              "value": "limited"
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "object": {
+          "facts": {
+            "object": {
+              "access": {
+                "from": "step",
+                "step": "form",
+                "path": [
+                  "values",
+                  "access"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "quote",
+      "block": {
+        "kind": "quote",
+        "version": 1
+      },
+      "config": {
+        "taxRates": [
+          {
+            "id": "vat23",
+            "label": "23%",
+            "rateBp": 2300
+          }
+        ],
+        "currencyDigits": 2
+      },
+      "inputs": {
+        "object": {
+          "lines": {
+            "list": [
+              {
+                "object": {
+                  "description": {
+                    "if": {
+                      "from": "step",
+                      "step": "service-install",
+                      "path": [
+                        "matched"
+                      ]
+                    },
+                    "then": {
+                      "value": "Split and multi-split installation"
+                    },
+                    "else": {
+                      "if": {
+                        "from": "step",
+                        "step": "service-replace",
+                        "path": [
+                          "matched"
+                        ]
+                      },
+                      "then": {
+                        "value": "Replacement"
+                      },
+                      "else": {
+                        "if": {
+                          "from": "step",
+                          "step": "service-maintain",
+                          "path": [
+                            "matched"
+                          ]
+                        },
+                        "then": {
+                          "value": "Maintenance and cleaning"
+                        },
+                        "else": {
+                          "value": "Fault diagnosis"
+                        }
+                      }
+                    }
+                  },
+                  "quantity": {
+                    "from": "step",
+                    "step": "calculation",
+                    "path": [
+                      "values",
+                      "equipment"
+                    ]
+                  },
+                  "unit": {
+                    "value": "unit"
+                  },
+                  "unitPrice": {
+                    "if": {
+                      "from": "step",
+                      "step": "service-install",
+                      "path": [
+                        "matched"
+                      ]
+                    },
+                    "then": {
+                      "from": "state",
+                      "path": [
+                        "installRate"
+                      ]
+                    },
+                    "else": {
+                      "if": {
+                        "from": "step",
+                        "step": "service-replace",
+                        "path": [
+                          "matched"
+                        ]
+                      },
+                      "then": {
+                        "from": "state",
+                        "path": [
+                          "replaceRate"
+                        ]
+                      },
+                      "else": {
+                        "if": {
+                          "from": "step",
+                          "step": "service-maintain",
+                          "path": [
+                            "matched"
+                          ]
+                        },
+                        "then": {
+                          "from": "state",
+                          "path": [
+                            "maintainRate"
+                          ]
+                        },
+                        "else": {
+                          "from": "state",
+                          "path": [
+                            "repairRate"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "taxRateId": {
+                    "value": "vat23"
+                  }
+                }
+              },
+              {
+                "object": {
+                  "description": {
+                    "value": "Installation area"
+                  },
+                  "quantity": {
+                    "from": "step",
+                    "step": "calculation",
+                    "path": [
+                      "values",
+                      "area"
+                    ]
+                  },
+                  "unit": {
+                    "value": "m2"
+                  },
+                  "unitPrice": {
+                    "if": {
+                      "from": "step",
+                      "step": "installation-area",
+                      "path": [
+                        "matched"
+                      ]
+                    },
+                    "then": {
+                      "from": "state",
+                      "path": [
+                        "areaRate"
+                      ]
+                    },
+                    "else": {
+                      "value": "0.00"
+                    }
+                  },
+                  "taxRateId": {
+                    "value": "vat23"
+                  }
+                }
+              },
+              {
+                "object": {
+                  "description": {
+                    "value": "Pipework"
+                  },
+                  "quantity": {
+                    "from": "step",
+                    "step": "calculation",
+                    "path": [
+                      "values",
+                      "equipment"
+                    ]
+                  },
+                  "unit": {
+                    "value": "unit"
+                  },
+                  "unitPrice": {
+                    "if": {
+                      "from": "step",
+                      "step": "needs-pipework",
+                      "path": [
+                        "matched"
+                      ]
+                    },
+                    "then": {
+                      "from": "state",
+                      "path": [
+                        "pipeworkRate"
+                      ]
+                    },
+                    "else": {
+                      "value": "0.00"
+                    }
+                  },
+                  "taxRateId": {
+                    "value": "vat23"
+                  }
+                }
+              },
+              {
+                "object": {
+                  "description": {
+                    "value": "Restricted access"
+                  },
+                  "quantity": {
+                    "value": "1"
+                  },
+                  "unit": {
+                    "value": "unit"
+                  },
+                  "unitPrice": {
+                    "if": {
+                      "from": "step",
+                      "step": "limited-access",
+                      "path": [
+                        "matched"
+                      ]
+                    },
+                    "then": {
+                      "from": "state",
+                      "path": [
+                        "accessFee"
+                      ]
+                    },
+                    "else": {
+                      "value": "0.00"
+                    }
+                  },
+                  "taxRateId": {
+                    "value": "vat23"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "document",
+      "block": {
+        "kind": "document",
+        "version": 1
+      },
+      "config": {
+        "title": "Illustrative air conditioning estimate",
+        "locale": "en-US",
+        "currency": "EUR",
+        "page": {
+          "size": "A4"
+        },
+        "sections": [
+          {
+            "id": "client",
+            "title": "Customer",
+            "blocks": [
+              {
+                "id": "client-fields",
+                "kind": "fields",
+                "fields": [
+                  {
+                    "name": "client",
+                    "label": "Name",
+                    "type": "text",
+                    "required": true,
+                    "maxLength": 200
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "items",
+            "title": "Work",
+            "blocks": [
+              {
+                "id": "lines",
+                "kind": "table",
+                "minRows": 1,
+                "columns": [
+                  {
+                    "key": "description",
+                    "header": "Description",
+                    "width": 0.4
+                  },
+                  {
+                    "key": "quantity",
+                    "header": "Qty",
+                    "format": "number",
+                    "width": 0.1
+                  },
+                  {
+                    "key": "unitPrice",
+                    "header": "Unit price",
+                    "format": "money",
+                    "width": 0.2
+                  },
+                  {
+                    "key": "vat",
+                    "header": "VAT",
+                    "width": 0.1
+                  },
+                  {
+                    "key": "net",
+                    "header": "Net",
+                    "format": "money",
+                    "width": 0.2
+                  }
+                ],
+                "totals": [
+                  {
+                    "label": "Net total",
+                    "column": "net"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "summary",
+            "title": "Summary",
+            "blocks": [
+              {
+                "id": "summary-fields",
+                "kind": "fields",
+                "fields": [
+                  {
+                    "name": "discount",
+                    "label": "Discount",
+                    "type": "money"
+                  },
+                  {
+                    "name": "vatTotal",
+                    "label": "VAT total",
+                    "type": "money"
+                  },
+                  {
+                    "name": "grandTotal",
+                    "label": "Estimated total",
+                    "type": "money"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": {
+        "object": {
+          "fields": {
+            "object": {
+              "client": {
+                "from": "state",
+                "path": [
+                  "customer"
+                ]
+              },
+              "discount": {
+                "from": "step",
+                "step": "quote",
+                "path": [
+                  "display",
+                  "globalDiscount"
+                ]
+              },
+              "vatTotal": {
+                "from": "step",
+                "step": "quote",
+                "path": [
+                  "display",
+                  "tax"
+                ]
+              },
+              "grandTotal": {
+                "from": "step",
+                "step": "quote",
+                "path": [
+                  "display",
+                  "total"
+                ]
+              }
+            }
+          },
+          "tables": {
+            "object": {
+              "lines": {
+                "from": "step",
+                "step": "quote",
+                "path": [
+                  "rows"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "net": {
+      "from": "step",
+      "step": "quote",
+      "path": [
+        "display",
+        "net"
+      ]
+    },
+    "tax": {
+      "from": "step",
+      "step": "quote",
+      "path": [
+        "display",
+        "tax"
+      ]
+    },
+    "total": {
+      "from": "step",
+      "step": "quote",
+      "path": [
+        "display",
+        "total"
+      ]
+    },
+    "document": {
+      "from": "step",
+      "step": "document",
+      "path": [
+        "document"
+      ]
+    }
+  }
+}

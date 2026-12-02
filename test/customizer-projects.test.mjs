@@ -332,3 +332,21 @@ test("projetos: browser (guardar, retomar, gerir, falhas e privacidade)", { time
   await nostore.frameLocator("#device-frame").getByRole("link", { name: "Sem projetos, início" }).waitFor();
   await nostore.waitForFunction(() => !document.querySelector("#export-zip").disabled);
 });
+
+for (const [slug, fields, parameters] of [
+  ["ar-sereno", { service: "repair", units: 20 }, { repairRate: "0.00", vatRateBp: 0 }],
+  ["beiral-caleiros", { material: "zinc", pipes: 0 }, { zincRate: "34.50", globalDiscountBp: 1250 }],
+]) {
+  test(`projetos: Recipe ${slug} sobrevive à exportação e reabertura`, () => {
+    const service = manifests.get(slug);
+    const recipe = { ...service.recipe, enabled: false, fields, parameters,
+      labels: { "pt-PT": { action: "Estimar agora" }, en: { action: "Estimate now" } } };
+    const project = createProject(service, { recipe });
+    const parsed = parseProjectFile(service, serializeProject(service, project));
+    assert.deepEqual(projectState(service, parsed).recipe, recipe);
+    assert.deepEqual(duplicateProject(service, parsed).recipe, recipe);
+    assert.equal(projectState(service, createProject(service)).recipe, undefined);
+    const traco = manifests.get("traco-remodelacoes");
+    assert.throws(() => createProject(service, { recipe: { ...recipe, ...traco.recipe } }), /Recipe/);
+  });
+}

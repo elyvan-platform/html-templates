@@ -1,6 +1,10 @@
 {
-  "schemaVersion": 1,
   "slug": "beiral-caleiros",
+  "recipe": {
+    "id": "gutter-service-estimator",
+    "version": 1
+  },
+  "schemaVersion": 1,
   "title": "Beiral Caleiros",
   "layout": "fixed",
   "fields": [

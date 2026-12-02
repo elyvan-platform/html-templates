@@ -564,7 +564,7 @@ async function activateVariant(next) {
       files = recipePackages.get(next) ?? await loadZip(next);
       if (!recipePackages.has(next)) {
         const html = files.get(entryPage(nextManifest));
-        if (!html || !files.has("assets/estimate.js") || !files.has("assets/construction-recipe.js")) {
+        if (!html || !files.has("assets/estimate.js") || !files.has("assets/blocks-recipes.js")) {
           throw new Error("O ZIP da Recipe está incompleto.");
         }
         recipeEdit(new TextDecoder().decode(html), nextManifest);

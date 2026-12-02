@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { manifestDir, supportedSlugs, validateManifest } from "./customizer-catalog.mjs";
 import { downloadLicenseLabel, escapeHtml, page, pageMetrics, previewStage, stage } from "./showcase-lib.mjs";
 import { siteUrl as defaultSiteUrl } from "./site-config.mjs";
-export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "history.mjs", "paths.mjs", "preview.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "recipe.mjs", "recipe-parameters.mjs", "recipe-editor.mjs", "sections.mjs", "zip-core.mjs"];
+export const customizerModules = ["apply.mjs", "editor.mjs", "fields.mjs", "history.mjs", "paths.mjs", "preview.mjs", "project-store.mjs", "projects-ui.mjs", "projects.mjs", "recipe.mjs", "recipe-parameters.mjs", "recipe-editor.mjs", "recipe-construction.mjs", "recipe-hvac.mjs", "recipe-gutter.mjs", "recipe-registry.mjs", "sections.mjs", "zip-core.mjs"];
 
 export async function loadCustomizerManifest(slug, language = defaultContentLanguage) {
   if (!supportedSlugs.has(slug) || !contentLanguages(slug).includes(language)) return null;

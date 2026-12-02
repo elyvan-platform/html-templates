@@ -1,0 +1,48 @@
+{
+	"name": "@blocks/headless",
+	"version": "1.0.1",
+	"apiGeneration": "v1",
+	"license": "MIT",
+	"files": {
+		"tarball": "blocks-headless-1.0.1.tgz",
+		"source": "blocks-headless-1.0.1-source.zip",
+		"checksums": "SHA256SUMS"
+	},
+	"exports": {
+		"./v1/rules": {
+			"types": "./lib/headless/v1/rules.d.ts",
+			"import": "./lib/headless/v1/rules.js",
+			"source": "./src/headless/v1/rules.ts"
+		},
+		"./v1/calculation": {
+			"types": "./lib/headless/v1/calculation.d.ts",
+			"import": "./lib/headless/v1/calculation.js",
+			"source": "./src/headless/v1/calculation.ts"
+		},
+		"./v1/composition": {
+			"types": "./lib/headless/v1/composition.d.ts",
+			"import": "./lib/headless/v1/composition.js",
+			"source": "./src/headless/v1/composition.ts"
+		},
+		"./v1/validation": {
+			"types": "./lib/headless/v1/validation.d.ts",
+			"import": "./lib/headless/v1/validation.js",
+			"source": "./src/headless/v1/validation.ts"
+		},
+		"./v1/quote": {
+			"types": "./lib/headless/v1/quote.d.ts",
+			"import": "./lib/headless/v1/quote.js",
+			"source": "./src/headless/v1/quote.ts"
+		},
+		"./v1/quote/contract": {
+			"types": "./lib/headless/v1/quote/contract.d.ts",
+			"import": "./lib/headless/v1/quote/contract.js",
+			"source": "./src/headless/v1/quote/contract.ts"
+		},
+		"./v1/document": {
+			"types": "./lib/headless/v1/document.d.ts",
+			"import": "./lib/headless/v1/document.js",
+			"source": "./src/headless/v1/document.ts"
+		}
+	}
+}
