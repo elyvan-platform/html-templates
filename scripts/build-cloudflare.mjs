@@ -25,8 +25,8 @@ async function main() {
   }
   console.log(`Build Cloudflare (${mode}): ${seo.siteUrl}`);
   // Previews nunca medem, para não poluir os dados; em produção só com variáveis explícitas.
-  const metrics = publicBuild ? resolveMetricsConfig(process.env) : { enabled: false };
-  if (metrics.enabled) console.log(`Medição ativa: endpoint=${metrics.endpoint ?? "—"} cf=${metrics.cfToken ? "sim" : "não"}`);
+  const metrics = publicBuild ? resolveMetricsConfig(process.env, seo) : { enabled: false };
+  if (metrics.enabled) console.log(`Medição ativa: endpoint=${metrics.endpoint ?? "—"}`);
   await buildStatic({ publicBuild, metrics });
 }
 

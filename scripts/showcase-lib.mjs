@@ -176,7 +176,6 @@ const clientScript = readFileSync(new URL('./showcase/ui.js', import.meta.url), 
 const metricsScript = readFileSync(new URL('./showcase/metrics.js', import.meta.url), 'utf8');
 
 // Com medição inativa os helpers devolvem '' e a página fica byte-idêntica à versão sem métricas.
-// Só o cliente próprio (endpoint) cria atributos e feedback; o token CF só acrescenta o beacon de visitas.
 export const metricAttrs = (metrics, event, slug) =>
   metrics?.enabled && metrics.endpoint ? ` data-metric="${event}" data-metric-slug="${escapeHtml(slug)}"` : '';
 
@@ -185,17 +184,15 @@ export const pageMetrics = (metrics, kind, slug = null) => (metrics?.enabled ? {
 
 function feedbackBlock(lang, metrics) {
   if (!metrics?.enabled || !metrics.endpoint || !metrics.feedback) return '';
-  const options = [['useful', 'feedbackUseful'], ['not_useful', 'feedbackNotUseful'], ['using', 'feedbackUsing']];
-  return `<section class="feedback" data-metrics-feedback-block aria-labelledby="feedback-title"><h2 id="feedback-title">${t(lang, 'feedbackQuestion')}</h2><div class="viewer-nav">${options.map(([value, key]) => `<button type="button" data-metrics-feedback="${value}">${t(lang, key)}</button>`).join('')}</div><p role="status" data-metrics-thanks hidden>${t(lang, 'feedbackThanks')}</p></section>`;
+  const options = [['useful', 'feedbackUseful'], ['not_useful', 'feedbackNotUseful'], ['using_now', 'feedbackUsing']];
+  return `<section class="feedback" data-metrics-feedback-block aria-labelledby="feedback-title"><h2 id="feedback-title">${t(lang, 'feedbackQuestion')}</h2><div class="viewer-nav">${options.map(([value, key]) => `<button type="button" data-metrics-feedback="${value}" disabled>${t(lang, key)}</button>`).join('')}</div><p data-metrics-blocked hidden>${t(lang, 'feedbackBlocked')}</p><p role="status" data-metrics-thanks hidden>${t(lang, 'feedbackThanks')}</p></section>`;
 }
 
 function metricsMarkup(lang, metrics) {
-  const own = Boolean(metrics.endpoint);
-  const config = own ? JSON.stringify({ endpoint: metrics.endpoint, kind: metrics.kind, slug: metrics.slug, lang }).replace(/</g, '\\u003c') : '';
-  const notice = own ? `<p class="metrics-notice"><small>${t(lang, 'metricsNotice')} <button type="button" data-metrics-optout>${t(lang, 'metricsOptOut')}</button></small></p>` : '';
-  const cf = metrics.cfToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: metrics.cfToken })}'></script>` : '';
-  const scripts = own ? `<script type="application/json" id="metrics-config">${config}</script><script>${metricsScript}</script>` : '';
-  return { notice, scripts: scripts + cf };
+  const config = JSON.stringify({ endpoint: metrics.endpoint, kind: metrics.kind, slug: metrics.slug, lang }).replace(/</g, '\\u003c');
+  const notice = `<p class="metrics-notice"><small>${t(lang, 'metricsNotice')} <button type="button" data-metrics-optout hidden>${t(lang, 'metricsOptOut')}</button></small></p>`;
+  const scripts = `<script type="application/json" id="metrics-config">${config}</script><script>${metricsScript}</script>`;
+  return { notice, scripts };
 }
 
 export function templateArea(template) {

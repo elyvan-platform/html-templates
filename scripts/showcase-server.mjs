@@ -1,5 +1,5 @@
 import { contentLanguages, defaultContentLanguage, readVariantFile } from "./localized-content.mjs";
-import { createReadStream } from "node:fs";
+import { createReadStream, realpathSync } from "node:fs";
 import { promises as fs } from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -26,24 +26,38 @@ const host = process.env.HOST || "0.0.0.0";
 
 const siteConfig = resolveSiteConfig();
 
-// Medição desligada por omissão. METRICS_STORE ativa o coletor local e o cliente (endpoint /metrics,
-// ou METRICS_ENDPOINT se definido). Ver docs/metricas.md.
-const metricsStore = process.env.METRICS_STORE?.trim() || null;
-const metricsConfig = resolveMetricsConfig({
-  ...process.env,
-  METRICS_ENDPOINT: process.env.METRICS_ENDPOINT || (metricsStore ? "/metrics" : undefined),
+const metricsStore = process.env.METRICS_STORE?.trim();
+const metricsConfig = resolveMetricsConfig({ METRICS_FEEDBACK: process.env.METRICS_FEEDBACK }, {
+  localCollector: Boolean(metricsStore),
 });
-// O servidor local inclui o portal para revisão, independentemente do modo de publicação.
 const seo = { ...siteConfig, metrics: metricsConfig, includePortal: true };
-const collector = metricsStore
-  ? createMetricsCollector({
-    storeFile: path.resolve(metricsStore),
-    slugs: (await listTemplateDirectories()).map(template => template.slug),
-    allowedOrigins: [siteConfig.siteUrl],
-  })
-  : null;
-for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.once(signal, () => { (collector ? collector.flush() : Promise.resolve()).finally(() => process.exit(0)); });
+const metricsOrigins = [siteConfig.siteUrl];
+if (process.env.METRICS_ORIGIN) metricsOrigins.push(process.env.METRICS_ORIGIN);
+const collector = metricsStore ? createMetricsCollector({
+  storeFile: privateStorePath(metricsStore),
+  slugs: (await listTemplateDirectories()).map(template => template.slug),
+  allowedOrigins: metricsOrigins,
+}) : null;
+if (collector) await collector.ready;
+
+function privateStorePath(file) {
+  const resolved = path.resolve(file);
+  // Resolve existing ancestors, including symlinks, before accepting a new path.
+  function canonical(target) {
+    try { return realpathSync(target); }
+    catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      return path.join(canonical(path.dirname(target)), path.basename(target));
+    }
+  }
+  const store = canonical(resolved);
+  for (const publicDir of [srcDir, path.join(rootDir, "dist")]) {
+    const rel = path.relative(canonical(publicDir), store);
+    if (!rel || (!rel.startsWith(`..${path.sep}`) && rel !== ".." && !path.isAbsolute(rel))) {
+      throw new Error("METRICS_STORE deve ficar fora das raízes públicas.");
+    }
+  }
+  return store;
 }
 
 const mimeTypes = new Map([
@@ -156,7 +170,6 @@ const server = http.createServer(async (request, response) => {
         "content-length": zip.length,
       });
       response.end(zip);
-      collector?.countDownload(template.slug, language);
       return;
     }
 
@@ -191,7 +204,19 @@ const server = http.createServer(async (request, response) => {
   }
 });
 
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.once(signal, () => {
+    server.close(async () => {
+      try { if (collector) await collector.flush(); }
+      catch { process.exitCode = 1; }
+    });
+  });
+}
+
 server.listen(port, host, () => {
+  const address = server.address();
+  const localHost = host.includes(":") ? `[${host}]` : host;
+  metricsOrigins.push(`http://${localHost}:${address.port}`);
   console.log(`[showcase] server running at http://${host}:${server.address().port}`);
 });
 

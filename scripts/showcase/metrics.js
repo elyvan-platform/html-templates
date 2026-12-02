@@ -1,48 +1,67 @@
-// Medição agregada e anónima (ver docs/metricas.md). Só é incluído quando a medição está ativa.
 (() => {
   const OPT_OUT_KEY = 'metrics-opt-out';
-  const node = document.querySelector('#metrics-config');
-  if (!node) return;
-  let config;
-  try { config = JSON.parse(node.textContent); } catch { return; }
+  const config = JSON.parse(document.querySelector('#metrics-config').textContent);
   const optOutButton = document.querySelector('[data-metrics-optout]');
+  const feedback = document.querySelectorAll('[data-metrics-feedback]');
   let optedOut = false;
-  try { optedOut = localStorage.getItem(OPT_OUT_KEY) === '1'; } catch {}
-  const blocked = () => optedOut || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  if (optOutButton) {
-    optOutButton.hidden = blocked();
-    optOutButton.addEventListener('click', () => {
-      optedOut = true;
-      try { localStorage.setItem(OPT_OUT_KEY, '1'); } catch {}
-      optOutButton.hidden = true;
-      document.querySelectorAll('[data-metrics-feedback]').forEach(button => { button.disabled = true; });
-    });
-  }
-  function send(event, extra = {}) {
-    if (blocked() || !config.endpoint) return;
-    const payload = JSON.stringify({ event, lang: config.lang, ...extra });
+  let answered = false;
+
+  function blocked() {
     try {
-      if (navigator.sendBeacon && navigator.sendBeacon(config.endpoint, payload)) return;
-      fetch(config.endpoint, { method: 'POST', body: payload, keepalive: true, credentials: 'omit', headers: { 'content-type': 'text/plain' } }).catch(() => {});
+      return optedOut || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1'
+        || window.doNotTrack === '1' || localStorage.getItem(OPT_OUT_KEY) === '1';
+    } catch { return true; }
+  }
+
+  function updateControls() {
+    const off = blocked();
+    optOutButton.hidden = off;
+    const message = document.querySelector('[data-metrics-blocked]');
+    if (message) message.hidden = !off;
+    feedback.forEach(button => { button.disabled = off || answered; });
+  }
+  updateControls();
+  optOutButton.addEventListener('click', () => {
+    optedOut = true;
+    try { localStorage.setItem(OPT_OUT_KEY, '1'); } catch {}
+    updateControls();
+  });
+  window.addEventListener('storage', updateControls);
+
+  function send(event, fields) {
+    if (blocked()) return;
+    try {
+      fetch(config.endpoint, {
+        method: 'POST', body: JSON.stringify({ event, lang: config.lang, ...fields }),
+        keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+        mode: 'same-origin', redirect: 'error', headers: { 'content-type': 'text/plain' },
+      }).catch(() => {});
     } catch {}
   }
-  const pageEvent = config.kind === 'guide' ? 'guide_view' : 'page_view';
-  send(pageEvent, { kind: config.kind, ...(config.slug ? { slug: config.slug } : {}) });
-  document.addEventListener('click', event => {
-    const target = event.target instanceof Element ? event.target.closest('[data-metric]') : null;
-    if (target) send(target.dataset.metric, { slug: target.dataset.metricSlug });
+
+  send(config.kind === 'guide' ? 'guide_view' : 'page_view', {
+    kind: config.kind, ...(config.slug ? { slug: config.slug } : {}),
   });
-  window.addEventListener('elyvan:metric', event => {
-    const detail = event.detail || {};
-    if (typeof detail.event === 'string') send(detail.event, detail.slug ? { slug: detail.slug } : {});
-  });
-  // Estado do feedback só em memória: não é guardado nem associado a ninguém.
-  document.querySelectorAll('[data-metrics-feedback]').forEach(button => {
-    button.addEventListener('click', () => {
-      send('feedback', { slug: config.slug, value: button.dataset.metricsFeedback });
-      document.querySelectorAll('[data-metrics-feedback]').forEach(other => { other.disabled = true; });
-      const thanks = document.querySelector('[data-metrics-thanks]');
-      if (thanks) thanks.hidden = false;
+  for (const action of document.querySelectorAll('[data-metric]')) {
+    const { metric, metricSlug } = action.dataset;
+    if (metric === 'demo_open' || metric === 'download_click') {
+      action.addEventListener('click', () => send(metric, { slug: metricSlug }));
+    }
+  }
+  if (config.kind === 'customizer') {
+    window.addEventListener('elyvan:metric', event => {
+      if (event.detail?.event === 'customizer_download') send('customizer_download', { slug: config.slug });
     });
-  });
+  }
+  for (const button of feedback) {
+    const value = button.dataset.metricsFeedback;
+    if (!['useful', 'not_useful', 'using_now'].includes(value)) continue;
+    button.addEventListener('click', () => {
+      if (blocked() || answered) return;
+      send('feedback', { slug: config.slug, value });
+      answered = true;
+      updateControls();
+      document.querySelector('[data-metrics-thanks]').hidden = false;
+    });
+  }
 })();

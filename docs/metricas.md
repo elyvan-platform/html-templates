@@ -1,67 +1,36 @@
-# Métricas de adoção e feedback (piloto)
+# Métricas do piloto #410
 
-Piloto de medição agregada e respeitadora de privacidade para o HTML Templates. **Desligado por omissão**: sem variáveis de ambiente o HTML gerado não tem script, atributos `data-metric` nem widget de feedback (há um teste que o garante). Nada está ativado em produção.
+O servidor Node do HTML Templates permite contar visitas, ações de catálogo e feedback voluntário com um ficheiro de agregados diários UTC por projeto e ambiente. A configuração local reutiliza o servidor existente. A medição pública está desativada.
 
-## Perguntas que o piloto responde
-- Quantas visitas têm a montra, os viewers, o guia e o personalizador?
-- Que templates são mais explorados (abrir site/preview) e descarregados?
-- Quem escolhe voluntariamente dizer que achou o template útil ou que o está a usar?
+## Configuração
 
-## Níveis: observado ≠ adoção real
+- **Ensaio local.** Execute `METRICS_STORE=.metrics/test-html-templates.json npm run dev` e abra `http://127.0.0.1:4321`. A variável ativa a rota existente `/metrics` e o cliente. `METRICS_FEEDBACK=0` oculta o formulário. O coletor aceita o Origin do endereço de escuta, a origem configurada do site e, se necessário, uma origem explícita em `METRICS_ORIGIN` (esquema, host e porta, sem barra final). O cabeçalho Host do pedido não autoriza origens.
+- **Build público.** Deixe `METRICS_ENDPOINT`, `METRICS_APPROVED_ENDPOINT` e `CF_WEB_ANALYTICS_TOKEN` por definir. Após aprovação, `METRICS_ENDPOINT` pode indicar o caminho ou URL de um coletor já operacional em `SITE_URL`. O operador confirma o URL HTTPS exato em `METRICS_APPROVED_ENDPOINT`. Confirme primeiro o encaminhamento de POST sem redirecionamento. O build estático não cria essa rota. O token Cloudflare por si só é inerte. Mantenha desligada a injeção automática na conta Cloudflare.
+- **Relatório.** Execute `npm run metrics:report -- --store <ficheiro> --days 1 --environment "TESTE LOCAL — HTML Templates"`. Indique o ambiente do ficheiro consultado. O relatório limita a leitura a 90 dias UTC e filtra a cópia lida, para evitar que um segundo processo sobrescreva eventos do coletor.
 
-| Nível | Eventos | Significado |
-|---|---|---|
-| N0 Visita | `page_view` | Página carregada com JS e sem GPC/DNT/opt-out |
-| N1 Exploração | `demo_open`, `guide_view` | Interesse |
-| N2 Intenção | `download_click` (cliente), `download_served` (servidor, conta mesmo sem JS), `customizer_download` | Obteve o ficheiro; não prova uso |
-| N3 Adoção declarada | `feedback` com `value=using` | Autodeclaração, não verificável |
-| N4 Adoção verificada | — | **Não mensurável** sem recolha invasiva; fora do piloto |
+## Dados e privacidade
 
-«Instalação» não se aplica ao HTML Templates (não há pacote instalável); é uma métrica dos outros projetos, onde exista registo público (ver `docs/metricas-integracao.md`).
+- A finalidade é avaliar a descoberta de templates públicos, a intenção de obter um ZIP, exportações e feedback fechado. O cliente envia apenas os campos enumerados `event`, `kind`, `slug` (catálogo público), `lang` e `value`, conforme o evento. O pedido é de mesma origem, sem credenciais, cabeçalho Referer ou redirecionamento. URL da página, query, texto livre, conteúdo editado ou exportado e identificadores de visitantes ficam fora do payload.
+- GPC, DNT e a opção «Desativar medição neste browser» impedem o envio. A preferência guarda apenas um valor em armazenamento local por origem. O coletor também respeita os cabeçalhos GPC e DNT. O servidor continua a servir ZIPs e o editor continua a exportar com a medição desativada. As respostas de feedback disponíveis são «Útil», «Pouco útil» e «Estou a usar».
+- Limites iniciais por coletor: 512 bytes por corpo, 60 admissões por minuto com rajada de 10, oito corpos em leitura simultânea e cinco segundos para receber o corpo. Excesso de orçamento ou concorrência recebe 429 com `Retry-After`. Um emissor pode consumir a capacidade comum. O coletor não mantém chaves por IP ou visitante.
+- Os destinatários dos agregados são os operadores autorizados. Restrinja acesso ao ficheiro, relatórios e cópias. Use um único processo escritor por ficheiro e mantenha o ficheiro fora das raízes servidas. O coletor escreve em série por substituição atómica, poda no arranque e à meia-noite UTC, e mantém o dia atual e os 89 anteriores. Operacionalmente, quando o processo ficar parado, elimine o ficheiro se já não for necessário ou volte a iniciá-lo para persistir a poda. Aplique a mesma data de expiração às cópias, snapshots e relatórios e elimine temporários abandonados. Verifique os erros de gravação do processo.
+- O coletor não regista IP, user-agent, cookies, cabeçalhos ou corpo do pedido. O proxy e o alojamento podem fazer registos independentes. Antes de ativar, inventarie esses logs e destinatários, desative a captura de payloads, queries e cabeçalhos desnecessários e confirme os controlos de acesso, transferência e eliminação.
+- Interesse legítimo é uma hipótese a validar pelo responsável do tratamento. Registe a finalidade, necessidade, ponderação e informação ao visitante. Avalie se as regras aplicáveis ao terminal, ao alojamento ou ao fornecedor exigem consentimento prévio. Caso o exijam, implemente esse controlo antes de ativar. A publicação requer acesso autorizado e aprovação de privacidade registada por projeto. [RGPD, art. 6.º](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/), [Lei n.º 41/2004, art. 5.º](https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2004-106523049).
 
-## Payload (exato)
-JSON enviado por `POST` (`text/plain`, ≤ 512 bytes). Qualquer chave fora da lista é rejeitada.
+## Avaliação Cloudflare Free — 2026-12-02
 
-```json
-{ "event": "page_view|demo_open|guide_view|download_click|download_served|customizer_download|feedback",
-  "kind": "showcase|viewer|customizer|guide|portal",   // só page_view / guide_view
-  "slug": "<slug de template existente>",              // obrigatório em demo/download/feedback
-  "lang": "pt-PT|en",
-  "value": "useful|not_useful|using" }                 // só feedback
-```
+**Web Analytics** é gratuito, adequado para visitas a páginas públicas e não oferece eventos próprios. A documentação descreve URL/referrer no RUM, um identificador por carregamento e envios também à saída da página. A FAQ indica que a query não é registada, com sete dias de dados sem amostragem e acesso a dados dos últimos seis meses. Antes de considerar ativação manual, valide no browser o payload real (URL, query e referrer), a retenção/eliminações, e zero comunicações após opt-out mesmo ao sair da página. A preferência local não controla um beacon do fornecedor já executado. Por isso, o piloto mantém o beacon desativado, incluindo no modo com apenas token. Exclua editores e páginas com conteúdo de utilizador. Reporte visitas Cloudflare separadamente de `page_view`. [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/), [FAQ](https://developers.cloudflare.com/web-analytics/faq/), [campos RUM](https://developers.cloudflare.com/speed/observatory/rum-beacon/).
 
-O servidor guarda apenas contadores diários por chave `event|kind|slug|lang|value` (`{ "version": 1, "days": { "AAAA-MM-DD": { chave: n } } }`).
+| Produto | Limites Free documentados |
+| --- | --- |
+| Workers | 100 000 invocações/dia por conta, 10 ms de CPU e 50 subpedidos por invocação. Conte pedidos que chegam ao Worker mesmo quando o coletor rejeita o evento, além de relatórios e limpeza. Ao atingir o limite diário, a invocação pode ser recusada. [Limites Workers](https://developers.cloudflare.com/workers/platform/limits/) |
+| KV | 100 000 leituras, 1 000 escritas, 1 000 eliminações e 1 000 listagens por dia, 1 GB de armazenamento e uma escrita por segundo na mesma chave. Ler, incrementar e escrever concorrentemente pode perder eventos. Orçamente listagem, eliminação ou TTL e leituras de relatório. Operações acima da quota falham. [Preços KV](https://developers.cloudflare.com/kv/platform/pricing/), [Limites KV](https://developers.cloudflare.com/kv/platform/limits/) |
+| D1 | 5 milhões de linhas lidas e 100 000 escritas por dia, 5 GB por conta, 500 MB por base, 10 bases e sete dias de Time Travel. Um incremento SQL pode ser atómico. Conte linhas varridas, índices, relatórios e expiração com DELETE. Valide o impacto das cópias de recuperação na eliminação. [Preços D1](https://developers.cloudflare.com/d1/platform/pricing/), [Limites D1](https://developers.cloudflare.com/d1/platform/limits/) |
 
-## O que não se recolhe
-Conteúdo de projetos (o personalizador só emite o slug, nunca o JSON exportado nem os valores editados), texto livre, IP, user-agent, referrer, URL completo, query, hora do evento, cookies, identificadores, fingerprinting (ecrã, canvas, etc.). O `slug` e o `kind` vêm da configuração da página, não de `location`.
+Como cenário de capacidade, três coletores com o limite do piloto admitem até cerca de 259 200 pedidos/dia no total (86 400 por projeto, mais rajadas iniciais) e uma rajada inicial agregada de 30, com até 24 corpos em leitura simultânea. Esse teto de admissões já supera Workers Free antes de contar rejeições ou consumo da conta. Com um incremento por pedido, supera também as escritas D1 mesmo antes de índices e limpeza, e excede largamente KV. O teto é um exercício, não uma previsão de tráfego. Para reconsiderar, some por projeto os pedidos diários e o pico esperado, incluindo rejeições, compare com a quota restante depois do consumo da conta, estime as linhas/chaves distintas por dia vezes 90 e reserve capacidade para relatório, expiração e picos. Sem medições de tráfego, consumo partilhado e margem verificável, a variante Worker/KV/D1 fica desativada.
 
-## Consentimento
-- Sem cookies nem identificadores. `localStorage` só guarda a preferência de opt-out (`metrics-opt-out=1`).
-- Nada é enviado com `navigator.globalPrivacyControl === true`, `navigator.doNotTrack === "1"` ou opt-out.
-- Aviso no rodapé com o botão «Desativar medição neste browser».
-- Base legal (interesse legítimo; medição agregada sem acesso a identificadores): **a validar pelo responsável**. Este documento não afirma conformidade legal.
-- O contador `download_served` do servidor não depende de JS; não lê IP nem UA, mas também não pode respeitar GPC/DNT (é só uma contagem do ficheiro pedido).
+## Interpretação e ensaio
 
-## Retenção
-90 dias de agregados diários, apagados automaticamente a cada escrita. Para apagar tudo, remova o ficheiro do store.
+Uma visualização ou abertura de demo mede atividade. Um clique no ZIP sinaliza intenção, uma exportação concluída sinaliza a ação no editor e uma entrega histórica `download_served` indica um envio pelo servidor. Os contadores podem incluir repetições e não estimam utilizadores únicos. N3 conta apenas a resposta atual `using_now`. A resposta antiga `using` continua legível como «Uso ou intenção» e a satisfação aparece à parte. N4, adoção verificada, fica sem medição.
 
-## Ativar
-- **Dev / self-host**: `METRICS_STORE=.metrics/aggregate.json npm run dev`. Liga o coletor em `POST /metrics`, o cliente e a contagem de downloads. `METRICS_ENDPOINT` pode sobrepor o endpoint.
-- **Build estático** (`npm run build`, só em build público; previews nunca medem): `METRICS_ENDPOINT=/caminho` ou `https://coletor.dominio.pt/caminho`. O coletor (`scripts/metrics/collector.mjs`) tem de ser alojado por quem decidir; **até lá, a produção estática fica sem métricas de eventos**. O coletor aceita `Origin` do próprio host ou do `SITE_URL`.
-- **Cloudflare Web Analytics** (opcional, gratuito, sem cookies, só visitas): `CF_WEB_ANALYTICS_TOKEN` (32 hex) fornecido pelo titular da conta. Carrega `static.cloudflareinsights.com` e não mede eventos personalizados. Não foram adicionados Workers, KV nem Analytics Engine.
-- `METRICS_FEEDBACK=0` desliga o bloco de feedback. O feedback só tem três respostas fechadas; `feedbackUrl` é `null` — nenhum formulário externo ou link para issues sem autorização.
-
-## Relatório
-`npm run metrics:report -- --store .metrics/aggregate.json [--days 30] [--out relatorio.md]` gera Markdown com níveis, top 10 por `download_served` e `demo_open`, feedback, rácios indicativos e a secção «Limites e interpretação».
-
-## Limites
-- N4 não medido. Bloqueadores, GPC/DNT, opt-out e sem-JS subcontam; bots e repetições sobrecontam (sem identificador não há deduplicação).
-- O coletor não tem autenticação nem rate limit (decisão consciente para não guardar IP); mitiga-se com allowlist de eventos/slugs e tamanho máximo.
-- `download_served` ≠ uso. `guide_view` não regista o template escolhido na query.
-- Num servidor com vários processos, cada um escreve no seu store: use um só processo por ficheiro.
-
-## Checklist de ativação em produção
-1. Autorização do titular do projeto/conta.
-2. Aviso de privacidade e base legal revistos.
-3. Coletor alojado e `METRICS_ENDPOINT` definido (e, se aplicável, token CF).
-4. Rever o relatório com a leitura de níveis acima.
+**TESTE LOCAL — HTML Templates, 2026-12-02.** No Chromium, com um ficheiro temporário exclusivo, a abertura do viewer `cafe-aurora`, o clique num ZIP descarregado e a resposta «Estou a usar» produziram, no relatório UTC de um dia, uma visualização, um clique e uma declaração N3. Entregas históricas ficaram a zero. Os totais mantiveram-se após repetir a descarga com opt-out na página e após recarregar. Os valores do ensaio são independentes da atividade pública.

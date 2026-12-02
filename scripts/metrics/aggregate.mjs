@@ -10,10 +10,11 @@ export const dayOf = (date = new Date()) => date.toISOString().slice(0, 10);
 // Aceita apenas chaves e valores da allowlist; qualquer outra coisa devolve null.
 export function normalizeEvent(raw, { slugs = [] } = {}) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  if (typeof raw.event !== "string") return null;
   const spec = Object.hasOwn(EVENTS, raw.event) ? EVENTS[raw.event] : null;
   if (!spec) return null;
   const allowed = new Set(["event", ...spec.fields]);
-  if (Object.keys(raw).some(key => !allowed.has(key))) return null;
+  if (Object.keys(raw).some(key => !allowed.has(key) || raw[key] === null)) return null;
   const known = new Set(slugs);
   const slug = raw.slug ?? null;
   if (slug !== null && (typeof slug !== "string" || !known.has(slug))) return null;
@@ -51,22 +52,26 @@ export function pruneStore(store, today = dayOf(), retentionDays = RETENTION_DAY
 }
 
 function validStore(data) {
-  return data?.version === 1 && data.days && typeof data.days === "object";
+  const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  return data?.version === 1 && object(data.days)
+    && Object.values(data.days).every(bucket => object(bucket)
+      && Object.values(bucket).every(count => Number.isSafeInteger(count) && count >= 0));
 }
 
 export function loadStoreSync(file) {
   try {
     const data = JSON.parse(readFileSync(file, "utf8"));
-    if (validStore(data)) return data;
+    if (!validStore(data)) throw new Error("Formato de agregados inválido.");
+    return data;
   } catch (error) {
-    if (error.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
+    if (error.code === "ENOENT") return emptyStore();
+    throw new Error("Não foi possível ler o ficheiro de agregados.", { cause: error });
   }
-  return emptyStore();
 }
 
 export async function saveStore(file, store) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(store));
+  await fs.writeFile(tmp, JSON.stringify(store), { mode: 0o600 });
   await fs.rename(tmp, file);
 }

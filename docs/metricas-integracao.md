@@ -1,25 +1,11 @@
-# Integração das métricas noutros projetos (Blocks, Decision Studio)
+# Configuração por projeto
 
-Este guia descreve como replicar o piloto de `docs/metricas.md`. **Nada foi alterado nesses repositórios**; não se assumem permissões, tokens ou contas partilhadas. Cada repositório ativa a medição por PR próprio, com autorização do respetivo responsável.
+As origens públicas constam de [Portal dos projetos](portal-projetos.md). Endpoints, tokens e permissões devem ser fornecidos pelo responsável de cada projeto, com aprovação registada antes de qualquer ativação pública. Os cliques no portal contam apenas como atividade no portal.
 
-## Contrato de evento
-Mesma taxonomia de níveis (N0–N3 medidos, N4 não medido) e mesma allowlist de campos: `event`, `kind`, `slug`, `lang`, `value`. Em cada repo adapte `EVENTS`/`PAGE_KINDS` em `config.mjs` aos seus eventos e use um coletor/store por projeto (o projeto fica implícito no coletor; alternativamente, um campo `project` fixo na config).
+| Projeto e origem | Estado das fontes | Configuração e ações |
+| --- | --- | --- |
+| HTML Templates · `https://html-templates.elyvan-platform.workers.dev/` | Coletor Node local verificado. Coletor público e Cloudflare desativados. | `METRICS_STORE=.metrics/test-html-templates.json npm run dev`, sem token CF. Use slugs do catálogo e verifique abertura de demo, clique no ZIP e feedback fechado no viewer. Deixe as variáveis do build público por definir até aprovação. |
+| Blocks · `https://blocks.elyvan-platform.workers.dev/` | Coletor e Cloudflare sem ativação por este piloto. Fonte pública de distribuição por confirmar. | No repositório de destino, escolha um ficheiro lógico próprio por ambiente, por exemplo `blocks-local.json`, e uma lista fechada de IDs públicos de blocos. Conte abertura de demo/documentação como exploração e cópia ou descarga como intenção. Confirme os controlos de privacidade no destino. Apresente eventuais estatísticas de distribuição com fonte e período próprios. |
+| Decision Studio · `https://decision-studio.elyvan-platform.workers.dev/` | Coletor e Cloudflare sem ativação por este piloto. O SDK privado não fornece contagem pública de instalações confirmada. | No repositório de destino, escolha um ficheiro lógico próprio por ambiente, por exemplo `decision-studio-local.json`. Use eventos fixos para abertura de exemplo público e exportação concluída e feedback fechado ao nível do produto. Exclua editor do beacon e exclua nomes, IDs de decisões, inputs, resultados, ficheiros e conteúdo exportado dos eventos. |
 
-## Módulos a copiar
-- `scripts/metrics/config.mjs`, `aggregate.mjs`, `collector.mjs`
-- `scripts/showcase/metrics.js` (cliente: GPC/DNT, opt-out, `sendBeacon`)
-- `scripts/metrics-report.mjs`
-- Strings de aviso/opt-out/feedback e os testes de `test/metrics.test.mjs` (privacidade, allowlist, retenção).
-
-`config.mjs` usa `publicOrigin` de `scripts/site-config.mjs`; copie-o ou adapte a validação do endpoint.
-
-## Mapeamento sugerido
-| Projeto | Exploração (N1) | Intenção (N2) | Instalação |
-|---|---|---|---|
-| Blocks | abrir demo/documentação | cópia/descarga de um bloco | downloads npm ou GitHub releases, se houver registo público — **por confirmar no repo de destino** |
-| Decision Studio | abrir demo/exemplo | exportação/descarga de resultados (nunca o seu conteúdo) | idem — **por confirmar no repo de destino** |
-
-«Instalação» é um dado externo (registo público), não um evento de cliente; reporte-o à parte e rotule-o como N2.
-
-## Regras a manter
-Sem conteúdo de projetos, sem texto livre, sem cookies/identificadores, sem fingerprinting, GPC/DNT respeitados, retenção de 90 dias, desligado por omissão, sem formulários externos sem autorização.
+Para Blocks e Decision Studio, use a configuração desta matriz como referência de implementação no repositório correspondente. Adapte o contrato enumerado de `scripts/metrics/config.mjs`, o cliente e os testes ao catálogo público disponível. Valide GPC, DNT, opt-out, retenção e limites antes de ativar. Use um ficheiro por projeto e ambiente, com um processo escritor por ficheiro. Consulte [Métricas do piloto](metricas.md) para a configuração do coletor, os critérios de privacidade e a avaliação das quotas.

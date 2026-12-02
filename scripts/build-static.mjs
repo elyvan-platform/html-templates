@@ -67,7 +67,7 @@ export async function checkAssetLimits(dir, { maxFiles = CF_MAX_FILES, maxBytes 
 }
 
 export async function buildStatic({ outDir = "dist", publicBuild = false, origin, includePortal = portalPublish, metrics = { enabled: false } } = {}) {
-  const seo = { ...resolveSiteConfig({ publicBuild, origin }), metrics, includePortal };
+  const seo = { ...resolveSiteConfig({ publicBuild, origin }), metrics: publicBuild ? metrics : undefined, includePortal };
   const out = path.resolve(rootDir, outDir);
   const isSameOrParent = (target) => {
     const rel = path.relative(out, target);
